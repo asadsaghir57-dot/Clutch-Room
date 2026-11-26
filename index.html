@@ -1030,6 +1030,25 @@ h1,h2,h3,.disp{font-family:var(--g-sans);text-transform:none;font-weight:600;let
   .g-art-side{position:static;}
 }
 
+/* G sport hub header */
+.hub-head{padding:8px 0 0;border-bottom:0;}
+.g-hub{background:#0F0F0F;color:#F2F1EE;border-radius:6px;padding:44px 48px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:end;}
+.g-hub-main{display:flex;flex-direction:column;gap:18px;min-width:0;}
+.g-hub .g-crumb{color:rgba(255,255,255,.5);}
+.g-hub .g-eyebrow{color:#B9B7AE;}
+.g-hub h1{font-size:clamp(48px,7vw,104px);line-height:.92;letter-spacing:-0.045em;color:#fff;}
+.g-hub p{margin:0;font-size:19px;line-height:1.45;color:#C9C7C1;max-width:46ch;}
+.g-hub-latest{display:flex;flex-direction:column;gap:0;}
+.g-hub-latest .g-eyebrow{margin-bottom:6px;}
+.g-hub-latest a{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid #2B2A26;}
+.g-hub-latest a .t{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;color:#F2F1EE;}
+.g-hub-latest a .m{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:#8F8D87;}
+.g-hub-latest a:hover .t{color:#fff;text-decoration:underline;}
+.hub-head .league-chips{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;}
+.hub-head .chip{font-family:var(--g-sans);font-size:11.5px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;border-radius:0;padding:11px 18px;border:1.5px solid var(--line);background:transparent;color:var(--ink-muted);}
+.hub-head .chip.on{background:var(--g-black);color:var(--paper);border-color:var(--g-black);}
+@media (max-width:860px){ .g-hub{grid-template-columns:1fr;gap:28px;padding:28px 22px;} }
+
 /* scores band */
 .g-band{background:#0F0F0F;color:#EDECE6;margin-top:96px;}
 .g-band .wrap{padding-top:72px;padding-bottom:72px;}
@@ -1083,15 +1102,15 @@ footer{margin-top:96px;}
 <script>
 const SPORTS = [
   {id:'football', name:'Football', accent:'court', heat:92,
-    headline:'Manchester United Come Back From Two Goals Down Twice to Draw Aston Villa 4-4 in Premier League Thriller',
-    status:'PREMIER LEAGUE MATCHWEEK 10 (SUN): MANCHESTER UNITED COME BACK FROM TWO GOALS DOWN TWICE TO DRAW ASTON VILLA 4-4 AT OLD TRAFFORD — ALYSSON (1\') AND NICOLAS JACKSON (4\') PUT VILLA 2-0 UP IN THE FASTEST START TO A GAME IN PREMIER LEAGUE HISTORY, BRUNO FERNANDES PENALTY (16\') AND A YOURI TIELEMANS STOPPAGE-TIME EQUALIZER (44\') LEVELED IT AT THE BREAK, A JOHN MCGINN PENALTY (48\') AND LEON GORETZKA (53\') PUT VILLA BACK AHEAD 4-2, BEFORE JOSHUA ZIRKZEE (92\') AND PATRICK DORGU\'S 96TH-MINUTE HEADER OFF A CORNER RESCUED A POINT FOR UNITED, WHO STAY 18TH HAVING WON JUST ONE OF THEIR OPENING 10 LEAGUE GAMES · LIVERPOOL BEAT CRYSTAL PALACE 3-1 AT SELHURST PARK (MAC ALLISTER, WIRTZ, ISAK; NKETIAH PENALTY) · SUNDERLAND BEAT CHELSEA 1-0 (LE FÉE PENALTY), THEIR FIRST WIN SINCE AUGUST 30, OFF THE BOTTOM OF THE TABLE · BRIGHTON BEAT 10-MAN BRENTFORD 2-0 (GÓMEZ, GROSS PENALTY; THIAGO SENT OFF) TO MOVE 2ND, ABOVE MANCHESTER CITY · BOURNEMOUTH BEAT IPSWICH 2-1 (EVANILSON, OWN GOAL; CLARKE PENALTY) FOR AN 8TH STRAIGHT WIN, A CLUB RECORD · ARSENAL BEAT SLAVIA PRAGUE 2-1 AT FORTUNA ARENA TO CLOSE OUT UCL MD4 (MADUEKE 9\', GYÖKERES 38\') — THEIR THIRD WIN IN FOUR CHAMPIONS LEAGUE MATCHES THIS SEASON · MANCHESTER UNITED COME BACK FROM 2-0 DOWN TO BEAT ROMA 3-2 AT OLD TRAFFORD, MATHEUS CUNHA SCORES TWICE LATE AND IS SENT OFF · BARCELONA ROUT ASTON VILLA 3-0 AT CAMP NOU (YAMAL, RAPHINHA BRACE) · BAYERN MUNICH BEAT ATLÉTICO MADRID 2-0 AT THE METROPOLITANO (KARL, LAIMER) · KAI HAVERTZ SCORES THE ONLY GOAL AS ARSENAL BEAT LIVERPOOL 1-0 AT ANFIELD — ARSENAL\'S FIRST LEAGUE WIN THERE SINCE 2012 AND MIKEL ARTETA\'S FIRST AS A MANAGER — MOVING TO 24 POINTS AND 3 CLEAR OF MANCHESTER CITY AT THE TOP; IN LA LIGA, BARCELONA ROUTED ALAVÉS 6-1 TO RETAKE TOP SPOT A WEEK AFTER LOSING EL CLÁSICO · LA LIGA MATCHDAY 12: BARCELONA WIN 2-1 AT ATLÉTICO MADRID\'S METROPOLITANO, ENDING ATLÉTICO\'S SEVEN-GAME WINNING RUN — BARCELONA NOW TOP ON 33 POINTS FROM 12 GAMES, 3 CLEAR OF REAL MADRID, WITH ATLÉTICO DROPPING TO 3RD ON 28 · INTERNATIONAL BREAK: NO PREMIER LEAGUE, LA LIGA OR CHAMPIONS LEAGUE ACTION UNTIL PREMIER LEAGUE MATCHWEEK 11 (NOV 21-23), LA LIGA MATCHDAY 13 (NOV 20-23) AND UCL MATCHDAY 5 (NOV 24-25) · MANCHESTER UNITED REPORTEDLY REACH A VERBAL AGREEMENT WITH USMNT HEAD COACH MAURICIO POCHETTINO TO BECOME THEIR NEXT MANAGER, CONTINGENT ON MICHAEL CARRICK\'S REMOVAL — NOT YET OFFICIALLY ANNOUNCED', deep:'full',
+    headline:'Liverpool Thrash 10-Man United 4-0 in Pochettino\'s First Game as Arsenal Are Held at Newcastle',
+    status:'Premier League MW11: Liverpool 4-0 Man Utd · Newcastle 2-2 Arsenal · Chelsea 1-4 Leeds',
     sub:'Premier League · Champions League · La Liga',
     leagues:['All','Champions League','Premier League','La Liga'], live:false},
   {id:'mlb', name:'MLB', accent:'court', heat:20,
     headline:'Brewers Beat Rays 4-1 in Game 5, Win First World Series Title',
     status:'MISIOROWSKI FIRES 5.2 SCORELESS BEFORE EXITING WITH A CALF CRAMP, MEGILL CLOSES WITH A SIX-OUT SAVE AS MILWAUKEE BEATS TAMPA BAY 4-1 TO WIN THE WORLD SERIES 4 GAMES TO 1 — THE FRANCHISE\'S FIRST TITLE · OFFSEASON: CY YOUNG AWARDS GO TO YANKEES RHP CAM SCHLITTLER (AL) AND BREWERS RHP JACOB MISIOROWSKI (NL) — A WORLD SERIES MVP WINNING THE NL AWARD TOO · RELIEVER OF THE YEAR GOES TO BLUE JAYS CLOSER LOUIS VARLAND (AL) AND PADRES CLOSER MASON MILLER (NL), UNANIMOUS IN HIS LEAGUE · GOLD GLOVES (NOV 1): GUARDIANS RHP TANNER BIBEE BECOMES THE FIRST ROOKIE PITCHER EVER TO WIN ONE; OTHER WINNERS INCLUDE YANKEES LF CODY BELLINGER, BRAVES 1B MATT OLSON (HIS 4TH) AND CUBS CF PETE CROW-ARMSTRONG — MVP DUE THURSDAY NIGHT', deep:'full', sub:'Postseason coverage, pitching matchups and roster watch', live:false},
   {id:'nfl', name:'NFL', accent:'away', heat:76,
-    headline:'Washington Beats NY Giants 24-21 to Open Week 10',
+    headline:'Caleb Williams Hits Odunze With 3 Seconds Left as Bears Beat Lions 39-35 on Thanksgiving',
     status:'WEEK 10 (THU): WASHINGTON BEATS NY GIANTS 24-21, COMMANDERS IMPROVE TO 3-5-1 AS GIANTS FALL TO 5-3-1; NEW ENGLAND AT DETROIT (MUNICH) AND THE REST OF THE SUNDAY/MONDAY SLATE STILL TO COME · WEEK 9: MONDAY NIGHT FOOTBALL: BUFFALO BEATS MINNESOTA 23-6 AT U.S. BANK STADIUM — JAMES COOK RUSHES 31 TIMES FOR 107 YARDS, JOSH ALLEN HITS KELEKI LATU FOR A TOUCHDOWN LATE IN THE FIRST HALF, AND TYLER BASS MAKES THREE FIELD GOALS AS THE BILLS IMPROVE TO 7-1 — CARSON WENTZ, STARTING FOR AN INJURED KYLER MURRAY, THROWS TWO INTERCEPTIONS AND IS PULLED LATE AS MINNESOTA\'S OFFENSE MANAGES JUST 178 YARDS, VIKINGS FALL TO 6-2 · WEEK 9 (SUN): HOUSTON ROUTS THE WINLESS LA CHARGERS 44-22 AT SOFI STADIUM — C.J. STROUD THROWS 5 TOUCHDOWN PASSES TO FOUR DIFFERENT RECEIVERS (XAVIER HUTCHINSON, TANK DELL, KAYSHON BOUTTE TWICE, NICO COLLINS), TEXANS IMPROVE TO 3-5 AS THE CHARGERS FALL TO 0-8, THE LEAGUE\'S ONLY WINLESS TEAM · GREEN BAY BEATS NEW ENGLAND 45-27 AT GILLETTE STADIUM — JORDAN LOVE THROWS FOR 372 YARDS AND 3 TDS AND ADDS A 13-YARD RUSHING SCORE FOR THE 100TH TOUCHDOWN PASS OF HIS CAREER, PACKERS FORCE 4 TURNOVERS (INCLUDING TWO XAVIER MCKINNEY INTERCEPTIONS) TO IMPROVE TO 6-3, PATRIOTS FALL TO 5-4 · SAN FRANCISCO ROUTS LAS VEGAS 38-17 — BROCK PURDY THROWS TWO TOUCHDOWNS AND RUNS FOR ANOTHER, 49ERS FORCE FIVE SECOND-HALF TAKEAWAYS TO IMPROVE TO 7-1, RAIDERS FALL TO 4-5 · SEATTLE BEATS ARIZONA 17-3 AT LUMEN FIELD WITH DREW LOCK FILLING IN FOR AN INJURED SAM DARNOLD AND AJ BARNER SCORING TWICE, SEAHAWKS\' 11TH STRAIGHT WIN OVER THE CARDINALS, IMPROVE TO 5-4 AS ARIZONA FALLS TO 3-6 · DALLAS BEATS INDIANAPOLIS 27-23 — THE COLTS TIED IT 20-20 AND THEN LED 23-20 ON TWO LATE SPENCER SHRADER FIELD GOALS, BUT JAVONTE WILLIAMS\' 1-YARD TD WITH 1:08 LEFT PUT DALLAS BACK AHEAD AND CALEB DOWNS SEALED IT WITH AN INTERCEPTION — CEEDEE LAMB CAUGHT 10 FOR 195 YARDS AND A SCORE, COWBOYS IMPROVE TO 4-5, COLTS FALL TO 2-7 · DETROIT BEATS MIAMI 19-9 — MIAMI\'S ZANE GONZALEZ SHANKED A 38-YARD FIELD GOAL OFF THE UPRIGHT ON THE LAST PLAY OF THE FIRST HALF WITH THE LIONS AHEAD 6-3, DETROIT PULLED AWAY LATE BEHIND JAHMYR GIBBS AND JAKE BATES, LIONS WIN THEIR THIRD STRAIGHT · NEW ORLEANS BEATS CLEVELAND 23-22 IN OVERTIME FOR THEIR FIRST HOME WIN OF THE SEASON — SHEDEUR SANDERS, STARTING FOR AN INJURED DESHAUN WATSON, THREW A 64-YARD TD TO KC CONCEPCION FOR A LATE 13-9 BROWNS LEAD, HAROLD FANNIN JR.\'S TD CATCH WITH ABOUT A MINUTE LEFT CUT IT TO 22-21 BUT THE 2-POINT CONVERSION FAILED, ANDRE SZMYT\'S 51-YARD FIELD GOAL FORCED OT, AND JUWAN JOHNSON\'S 15-YARD TD CATCH WON IT FOR THE SAINTS (3-5), BROWNS FALL TO 5-4 · DENVER BEATS CAROLINA 26-21, BO NIX THROWS TWO TOUCHDOWNS AS THE BRONCOS EXTEND THEIR NFL-RECORD STREAK TO 16 STRAIGHT ONE-SCORE WINS, IMPROVE TO 7-2 · KANSAS CITY ROUTS THE NY JETS 35-12 TO IMPROVE TO 6-2 DESPITE PATRICK MAHOMES TAKING A SCARY HIT TO HIS THROWING ELBOW, WHICH HE PLAYED THROUGH · NY GIANTS BEAT PHILADELPHIA 19-11 AT LINCOLN FINANCIAL FIELD FOR THEIR FIRST WIN THERE SINCE 2013, JAMEIS WINSTON RELIEVING AN INJURED J.J. MCCARTHY · LA RAMS BEAT WASHINGTON 20-13 · CINCINNATI BEAT ATLANTA 34-17 AT SANTIAGO BERNABÉU IN MADRID — JOE BURROW WENT 24-OF-29 FOR 271 YARDS AND 3 TOUCHDOWN PASSES PLUS A RUSHING TD, JA\'MARR CHASE CAUGHT 10 FOR 155 YARDS AND A SCORE, BARRETT CARTER\'S INTERCEPTION OF MICHAEL PENIX JR. WITH JUST OVER 4 MINUTES LEFT SEALED IT DESPITE BIJAN ROBINSON\'S 100 YARDS AND A TD ON THE GROUND — BENGALS WIN THEIR 4TH STRAIGHT TO IMPROVE TO 6-2, FALCONS FALL TO 3-6 · CHICAGO BEATS TAMPA BAY 27-24 ON SUNDAY NIGHT FOOTBALL — CAIRO SANTOS\' WALK-OFF 38-YARD FIELD GOAL CAPS A COMEBACK FROM A LATE BUCKY IRVING-LED 24-24 TIE, CALEB WILLIAMS THROWS 4 INTERCEPTIONS BUT JAYLON JOHNSON\'S PICK-SIX HELPS OFFSET IT, BEARS IMPROVE TO 7-2 AND GO INTO THEIR BYE · JACKSONVILLE BEAT BALTIMORE 33-10 ON THURSDAY NIGHT FOOTBALL, THIRD-STRING QB JOE FAGNANO THREW TWO INTERCEPTIONS IN HIS FIRST NFL START FOR THE RAVENS, TREVOR LAWRENCE THREW FOR 242 YARDS AND A TD AS THE JAGUARS IMPROVED TO 6-2 AND BALTIMORE FELL TO 4-5', deep:'none', sub:'National Football League', live:false},
   {id:'tennis', name:'Tennis', accent:'court', heat:67,
     headline:'Carlos Alcaraz Beats Ben Shelton 7-6(5), 7-5 to Win the Rolex Paris Masters',
@@ -1401,7 +1420,7 @@ const FIXTURES = {
       {away:'CIN', home:'WSH', status:'FINAL', score:'20-22'},
     ], note:'Bye: Falcons, Browns, Packers, Rams, Patriots, Seahawks'},
     {week:'Week 12 · Nov 26-30', games:[
-      {away:'CHI', home:'DET', status:'THU · 1:00 PM ET'},
+      {away:'CHI', home:'DET', status:'FINAL', score:'39-35'},
       {away:'PHI', home:'DAL', status:'THU · 4:30 PM ET'},
       {away:'KC', home:'BUF', status:'THU · 8:20 PM ET'},
       {away:'GB', home:'LAR', status:'FINAL', score:'13-26'},
@@ -1560,17 +1579,17 @@ const FIXTURES = {
       {away:'IPS', home:'BOU', status:'FINAL', score:'1-2'},
     ]},
     {week:'Matchweek 11 · Nov 21-23', games:[
-      {away:'MUN', home:'LIV', status:'SAT NOV 21'},
-      {away:'ARS', home:'NEW', status:'SAT NOV 21'},
-      {away:'FUL', home:'MCI', status:'SAT NOV 21'},
-      {away:'SUN', home:'AVL', status:'SAT NOV 21'},
-      {away:'NFO', home:'BOU', status:'SAT NOV 21'},
-      {away:'LEE', home:'CHE', status:'SUN NOV 22'},
-      {away:'CRY', home:'COV', status:'SUN NOV 22'},
-      {away:'IPS', home:'TOT', status:'SUN NOV 22'},
-      {away:'BHA', home:'HUL', status:'SUN NOV 22'},
-      {away:'EVE', home:'BRE', status:'MON NOV 23'},
-    ], note:'International break; action resumes Nov 21'},
+      {away:'MUN', home:'LIV', status:'FINAL', score:'0-4'},
+      {away:'ARS', home:'NEW', status:'FINAL', score:'2-2'},
+      {away:'FUL', home:'MCI', status:'FINAL', score:'1-1'},
+      {away:'SUN', home:'AVL', status:'FINAL', score:'0-0'},
+      {away:'NFO', home:'BOU', status:'FINAL', score:'0-2'},
+      {away:'LEE', home:'CHE', status:'FINAL', score:'4-1'},
+      {away:'CRY', home:'COV', status:'FINAL', score:'2-3'},
+      {away:'IPS', home:'TOT', status:'FINAL', score:'0-2'},
+      {away:'BHA', home:'HUL', status:'FINAL', score:'0-2'},
+      {away:'EVE', home:'BRE', status:'FINAL', score:'0-4'},
+    ]},
   ]},
 };
 
@@ -2147,26 +2166,26 @@ const FOOTBALL_STANDINGS = {
     {abbr:'SLO', team:'Slovan Bratislava', gp:5, w:0, d:0, l:5, gf:1, ga:19, pts:0},
   ]},
   epl: {label:'Premier League', zones:[[1,4,'Champions League'],[5,5,'Europa League'],[18,20,'Relegation']], rows:[
-    {abbr:'MCI', team:'Manchester City', gp:7, w:7, d:0, l:0, gf:19, ga:7, pts:21},
-    {abbr:'ARS', team:'Arsenal', gp:7, w:6, d:0, l:1, gf:11, ga:5, pts:18},
-    {abbr:'BHA', team:'Brighton & Hove Albion', gp:7, w:5, d:1, l:1, gf:23, ga:5, pts:16},
-    {abbr:'CHE', team:'Chelsea', gp:7, w:4, d:1, l:2, gf:17, ga:13, pts:13},
-    {abbr:'LIV', team:'Liverpool', gp:7, w:3, d:3, l:1, gf:9, ga:8, pts:12},
-    {abbr:'BRE', team:'Brentford', gp:7, w:2, d:4, l:1, gf:13, ga:8, pts:10},
-    {abbr:'LEE', team:'Leeds United', gp:7, w:2, d:4, l:1, gf:9, ga:6, pts:10},
-    {abbr:'EVE', team:'Everton', gp:7, w:2, d:4, l:1, gf:8, ga:7, pts:10},
-    {abbr:'HUL', team:'Hull City', gp:7, w:2, d:3, l:2, gf:8, ga:7, pts:9},
-    {abbr:'IPS', team:'Ipswich Town', gp:7, w:3, d:0, l:4, gf:11, ga:15, pts:9},
-    {abbr:'NEW', team:'Newcastle United', gp:7, w:2, d:2, l:3, gf:10, ga:14, pts:8},
-    {abbr:'AVL', team:'Aston Villa', gp:7, w:2, d:2, l:3, gf:7, ga:11, pts:8},
-    {abbr:'MUN', team:'Manchester United', gp:7, w:1, d:4, l:2, gf:10, ga:10, pts:7},
-    {abbr:'CRY', team:'Crystal Palace', gp:7, w:2, d:1, l:4, gf:9, ga:17, pts:7},
-    {abbr:'BOU', team:'AFC Bournemouth', gp:7, w:1, d:3, l:3, gf:9, ga:13, pts:6},
-    {abbr:'TOT', team:'Tottenham Hotspur', gp:7, w:1, d:3, l:3, gf:6, ga:10, pts:6},
-    {abbr:'COV', team:'Coventry City', gp:7, w:2, d:0, l:5, gf:6, ga:14, pts:6},
-    {abbr:'FUL', team:'Fulham', gp:7, w:1, d:2, l:4, gf:7, ga:10, pts:5},
-    {abbr:'NFO', team:'Nottingham Forest', gp:7, w:1, d:2, l:4, gf:5, ga:9, pts:5},
-    {abbr:'SUN', team:'Sunderland', gp:7, w:1, d:1, l:5, gf:6, ga:14, pts:4},
+    {abbr:'ARS', team:'Arsenal', gp:11, w:9, d:1, l:1, gf:17, ga:7, pts:28},
+    {abbr:'BHA', team:'Brighton & Hove Albion', gp:11, w:7, d:1, l:3, gf:26, ga:9, pts:22},
+    {abbr:'MCI', team:'Manchester City', gp:11, w:7, d:1, l:3, gf:22, ga:14, pts:22},
+    {abbr:'LIV', team:'Liverpool', gp:11, w:6, d:3, l:2, gf:18, ga:10, pts:21},
+    {abbr:'BOU', team:'AFC Bournemouth', gp:11, w:5, d:3, l:3, gf:18, ga:14, pts:18},
+    {abbr:'BRE', team:'Brentford', gp:11, w:4, d:5, l:2, gf:20, ga:11, pts:17},
+    {abbr:'LEE', team:'Leeds United', gp:11, w:4, d:5, l:2, gf:14, ga:9, pts:17},
+    {abbr:'CHE', team:'Chelsea', gp:11, w:5, d:1, l:5, gf:20, ga:20, pts:16},
+    {abbr:'EVE', team:'Everton', gp:11, w:4, d:4, l:3, gf:12, ga:14, pts:16},
+    {abbr:'TOT', team:'Tottenham Hotspur', gp:11, w:4, d:3, l:4, gf:12, ga:11, pts:15},
+    {abbr:'HUL', team:'Hull City', gp:11, w:3, d:5, l:3, gf:13, ga:11, pts:14},
+    {abbr:'AVL', team:'Aston Villa', gp:11, w:3, d:5, l:3, gf:14, ga:17, pts:14},
+    {abbr:'NEW', team:'Newcastle United', gp:11, w:3, d:4, l:4, gf:15, ga:18, pts:13},
+    {abbr:'COV', team:'Coventry City', gp:11, w:4, d:0, l:7, gf:13, ga:21, pts:12},
+    {abbr:'FUL', team:'Fulham', gp:11, w:2, d:5, l:4, gf:11, ga:13, pts:11},
+    {abbr:'IPS', team:'Ipswich Town', gp:11, w:3, d:2, l:6, gf:15, ga:22, pts:11},
+    {abbr:'NFO', team:'Nottingham Forest', gp:11, w:2, d:3, l:6, gf:9, ga:15, pts:9},
+    {abbr:'SUN', team:'Sunderland', gp:11, w:2, d:3, l:6, gf:8, ga:17, pts:9},
+    {abbr:'MUN', team:'Manchester United', gp:11, w:1, d:5, l:5, gf:14, ga:23, pts:8},
+    {abbr:'CRY', team:'Crystal Palace', gp:11, w:2, d:1, l:8, gf:12, ga:27, pts:7},
   ]},
   laliga: {label:'La Liga', zones:[[1,5,'Champions League'],[6,6,'Europa League'],[7,7,'Conference League'],[10,10,'Europa League'],[18,20,'Relegation']], rows:[
     {abbr:'BAR', team:'Barcelona', gp:13, w:12, d:0, l:1, gf:51, ga:15, pts:36},
@@ -2223,9 +2242,9 @@ const NFL_STANDINGS = [
     {abbr:'PHI', name:'Philadelphia Eagles', w:3, l:7, t:0, pct:'.300'},
   ]},
   {name:'NFC North', teams:[
-    {abbr:'CHI', name:'Chicago Bears', w:8, l:2, t:0, pct:'.800'},
+    {abbr:'CHI', name:'Chicago Bears', w:9, l:2, t:0, pct:'.818'},
     {abbr:'MIN', name:'Minnesota Vikings', w:7, l:3, t:0, pct:'.700'},
-    {abbr:'DET', name:'Detroit Lions', w:8, l:2, t:0, pct:'.800'},
+    {abbr:'DET', name:'Detroit Lions', w:8, l:3, t:0, pct:'.727'},
     {abbr:'GB', name:'Green Bay Packers', w:6, l:6, t:0, pct:'.500'},
   ]},
   {name:'NFC South', teams:[
@@ -4978,6 +4997,32 @@ const ARTICLES = [
     ],
     related:'ucl-md4-tuesday-recap',
   },
+  {id:'epl-mw11-pochettino-debut', sport:'football', league:'Premier League', cat:'recap',
+    headline:'Liverpool Thrash 10-Man United 4-0 in Pochettino\'s First Game as Arsenal Are Held at Newcastle',
+    dek:'Leny Yoro was sent off after eight minutes at Anfield and Liverpool were 2-0 up five minutes later. Elsewhere, Arsenal came from behind to draw 2-2 at St James\' Park and Leeds hit four at Stamford Bridge.',
+    byline:'Clutch Room Football Desk', mins:5, time:'Nov 27, 2026',
+    qa:[['What happened at Anfield?','Liverpool beat Manchester United 4-0 on Nov 22 in Mauricio Pochettino\'s first game in charge of United. Leny Yoro was sent off in the 8th minute; Szoboszlai, Wirtz, Ngumoha and Víctor Muñoz scored.'],
+        ['Where does the table stand?','Arsenal lead on 28 points from 11 games, six clear of Manchester City and Brighton. United are 19th on 8 points with one win all season.']],
+    body:[
+      'Mauricio Pochettino\'s first afternoon as Manchester United manager lasted eight minutes before it went wrong. Leny Yoro was shown a straight red card, Dominik Szoboszlai curled the resulting free kick into the bottom corner two minutes later, and by the 13th minute Florian Wirtz had finished from close range after Rio Ngumoha\'s cross. The game was over before most of the crowd had settled.',
+      'Liverpool added two more in the second half. Ngumoha scored himself in the 66th minute at the end of a fast break started by Bradley Barcola, and Víctor Muñoz made it four in the 82nd from a Wirtz through ball. United, who sacked Michael Carrick before the international break, are 19th with one win from 11 league games and only goal difference keeping Crystal Palace below them.',
+      'At the top, Arsenal dropped points for only the second time this season. Eberechi Eze gave them the lead at Newcastle in the 33rd minute, but Harvey Barnes equalised after half-time and Malick Thiaw put Newcastle ahead from a corner. Noni Madueke\'s 78th-minute finish, set up by Martin Ødegaard, rescued a 2-2 draw. Arsenal are six points clear on 28.',
+      'The biggest away win of the weekend came at Stamford Bridge. Chelsea led through Emmanuel Emegha, but Noah Okafor scored twice, Dominic Calvert-Lewin converted a penalty and Brenden Aaronson added a fourth in stoppage time as Leeds won 4-1. Brentford beat Everton by the same margin on Monday, Tottenham beat Ipswich 2-0, and Manchester City were held 1-1 at home by Fulham.',
+    ],
+    related:'manutd-astonvilla-mw10-analysis',
+  },
+  {id:'nfl-week12-bears-lions-thanksgiving', sport:'nfl', cat:'recap',
+    headline:'Caleb Williams Hits Rome Odunze With 3 Seconds Left as Bears Stun Lions 39-35 on Thanksgiving',
+    dek:'Chicago never led until the final play of their comeback at Ford Field, overcoming Jahmyr Gibbs\' 205 rushing yards and three touchdowns to move to 9-2 atop the NFC North.',
+    byline:'Clutch Room NFL Desk', mins:4, time:'Nov 26, 2026',
+    qa:[['What was the final score?','Chicago Bears 39, Detroit Lions 35 at Ford Field on Thanksgiving, Nov 26.'],
+        ['How did Chicago win it?','Caleb Williams threw a 6-yard touchdown to Rome Odunze with 3 seconds left — Chicago\'s first lead of the game. Williams finished 30 of 44 for 345 yards and two touchdowns.']],
+    body:[
+      'Detroit led for 59 minutes and 57 seconds. Jahmyr Gibbs ran for 205 yards and three touchdowns, including a 70-yard burst early in the fourth quarter that made it 35-24, and the Lions looked set to move level with Chicago at the top of the NFC North.',
+      'Instead Caleb Williams answered twice. A 41-yard touchdown to Rome Odunze, followed by Williams running in the two-point conversion himself, cut it to 35-32 with 7:20 left. On the final drive he found Odunze again from 6 yards with 3 seconds on the clock for Chicago\'s first lead of the afternoon. Williams finished 30 of 44 for 345 yards and two scores; D\'Andre Swift added 97 receiving yards and a 30-yard rushing touchdown.',
+      'Jared Goff threw for 313 yards for Detroit and Amon-Ra St. Brown caught seven passes for 146, but a missed extra point after Gibbs\' long run proved costly. The Bears move to 9-2 and a game clear of the 8-3 Lions in the division.',
+    ],
+  },
 ];
 
 /* ---------------- insider wire (illustrative — credits real outlets, not fabricated individual quotes) ---------------- */
@@ -5887,6 +5932,8 @@ const FEATURED_ID = 'barca-villarreal-sabah-comeback';
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 const ARTICLE_IMG = {
+  'epl-mw11-pochettino-debut':{crests:['LIV','MUN'], bg:'#C8102E'},
+  'nfl-week12-bears-lions-thanksgiving':{src:'assets/photos/nfl/CHI.webp', cut:true, bg:'#0B162A'},
   'barca-villarreal-sabah-comeback':{src:'assets/photos/yamal.jpg', pos:'50% 18%', hero:'64% 18%'},
   'ucl-md4-tuesday-recap':{src:'assets/photos/raphinha.jpg', pos:'50% 18%'},
   'ucl-md3-tuesday-recap':{src:'assets/photos/yamal.jpg', pos:'50% 18%'},
@@ -6105,6 +6152,20 @@ function renderHome(){
   ${footer()}`;
 }
 
+/* G sport-hub header: black panel with the sport's lead line and its three newest stories
+   (replaces the old all-caps status dump). */
+function gHubHead(s){
+  const latest = [...ARTICLES].reverse().filter(a=>a.sport===s.id && a.cat!=='debate').slice(0,3);
+  return `<div class="g-hub">
+    <div class="g-hub-main">
+      <nav class="g-crumb" aria-label="Breadcrumb"><a href="#/">Clutch Room</a><span>/</span><span>${s.name}</span></nav>
+      <span class="g-eyebrow">${s.live?'<span class="pip" style="background:#E2453B"></span>Live · ':'<span class="pip"></span>'}${s.sub}</span>
+      <h1>${s.name}</h1>
+      ${s.headline ? `<p>${s.headline}</p>` : ''}
+    </div>
+    ${latest.length ? `<div class="g-hub-latest"><span class="g-eyebrow">Latest</span>${latest.map(a=>`<a href="#/article/${a.id}"><span class="t">${a.headline}</span><span class="m">${(CAT[a.cat]&&CAT[a.cat].label)||a.cat} · ${a.time}</span></a>`).join('')}</div>` : ''}
+  </div>`;
+}
 function renderHub(sport){
   const s = sportById(sport);
   const arts = ARTICLES.filter(a=>a.sport===sport);
@@ -6114,9 +6175,7 @@ function renderHub(sport){
   ${masthead({sport:sport})}
   <main class="wrap" style="--accent:var(--${s.accent})">
     <div class="hub-head">
-      <h1 class="disp">${s.name}</h1>
-      <div class="sport-sub mono">${s.sub}</div>
-      <div class="hub-status">${heatMeter(s.heat)}<span class="mono" style="font-size:11px;color:var(--ink-muted);">${s.status}</span></div>
+      ${gHubHead(s)}
       ${s.leagues ? `<div class="league-chips">${s.leagues.map((l,i)=>`<span class="chip ${i===0?'on':''}" data-league="${l}" role="button" tabindex="0" aria-pressed="${i===0?'true':'false'}" onclick="filterLeague('${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${l}</span>`).join('')}</div>` : ''}
     </div>
     ${rails.map(r=>`
@@ -6260,9 +6319,7 @@ function renderLightHub(sport){
   ${masthead({sport:sport})}
   <main class="wrap" style="--accent:var(--${s.accent})">
     <div class="hub-head">
-      <h1 class="disp">${s.name}</h1>
-      <div class="sport-sub mono">${s.sub}</div>
-      <div class="hub-status">${heatMeter(s.heat)}<span class="mono" style="font-size:11px;color:var(--ink-muted);">${s.status}</span></div>
+      ${gHubHead(s)}
     </div>
     ${sport==='cricket' ? renderCricketWidgets() : ''}
     <div id="rail-preview">
@@ -6285,9 +6342,7 @@ function renderNFLHub(){
   ${masthead({sport:'nfl'})}
   <main class="wrap" style="--accent:var(--${s.accent})">
     <div class="hub-head">
-      <h1 class="disp">${s.name}</h1>
-      <div class="sport-sub mono">${s.sub}</div>
-      <div class="hub-status">${heatMeter(s.heat)}<span class="mono" style="font-size:11px;color:var(--ink-muted);">${s.status}</span></div>
+      ${gHubHead(s)}
     </div>
     ${['recap','preview','injury','debate'].map(c=>({c, items:[...ARTICLES.filter(a=>a.sport==='nfl' && a.cat===c)].reverse()})).filter(r=>r.items.length).map(r=>`
       <div id="rail-${r.c}">
@@ -6396,9 +6451,7 @@ function renderPlaceholderHub(sport){
   ${masthead({sport:sport})}
   <main class="wrap" style="--accent:var(--${s.accent})">
     <div class="hub-head">
-      <h1 class="disp">${s.name}</h1>
-      <div class="sport-sub mono">${s.sub}</div>
-      <div class="hub-status">${heatMeter(s.heat)}<span class="mono" style="font-size:11px;color:var(--ink-muted);">${s.status}</span></div>
+      ${gHubHead(s)}
     </div>
     <div class="ph-skel">
       <div class="disp">${quiet ? 'NOTHING MAJOR THIS WEEK' : 'HUB IN PRODUCTION'}</div>

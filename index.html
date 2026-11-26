@@ -987,6 +987,17 @@ h1,h2,h3,.disp{font-family:var(--g-sans);text-transform:none;font-weight:600;let
   .g-float{padding:0 22px 22px;}
 }
 
+.g-hero-cut{position:absolute;right:6%;bottom:0;height:100%;max-height:440px;width:auto;max-width:46%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));}
+.g-team-ghost{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:min(520px,44%);opacity:.12;filter:grayscale(1) brightness(2);pointer-events:none;}
+.g-team-hero.is-light .g-team-ghost{filter:grayscale(1);opacity:.1;}
+.g-who{position:absolute;right:24px;top:24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(0,0,0,.25);padding:6px 10px;border-radius:4px;}
+.g-team-hero.is-light .g-who{color:#3A3A38;background:rgba(0,0,0,.06);}
+@media (max-width:760px){
+  .g-hero-cut{position:relative;right:auto;align-self:flex-end;height:260px;max-width:90%;margin:0 auto;order:-1;}
+  .g-team-ghost{display:none;}
+  .g-who{top:12px;right:12px;}
+}
+
 /* scores band */
 .g-band{background:#0F0F0F;color:#EDECE6;margin-top:96px;}
 .g-band .wrap{padding-top:72px;padding-bottom:72px;}
@@ -2349,6 +2360,102 @@ function footballTeamSchedule(abbr){
 /* ---------- G team pages: shared hero, form, result tiles ---------- */
 const TEAM_HERO_COLORS = { RMA:'#F5F4F0', ARS:'#C8102E', ATM:'#CB3524', MCI:'#6CABDD', GS:'#A90432', RBL:'#DD0741', BVB:'#FDE100', DOR:'#FDE100' };
 const TEAM_PHOTO = { BAR:{src:'assets/photos/yamal.jpg', pos:'50% 14%', bg:'#0B1730'} };
+/* Hero cutouts: one verified star per club (TheSportsDB, player confirmed at that club) and
+   each NFL team's starting / leading QB (ESPN). Files live in assets/photos/{fb,nfl}/<ABBR>.webp. */
+const FB_STAR = {
+  AEK:'Mijat Gaćinović',
+  ALA:'Lucas Boyé',
+  ARS:'Bukayo Saka',
+  ATM:'Julián Álvarez',
+  BAY:'Harry Kane',
+  BET:'Isco',
+  BHA:'Kaoru Mitoma',
+  BOD:'Jens Petter Hauge',
+  BOU:'Evanilson',
+  BRE:'Igor Thiago',
+  BVB:'Serhou Guirassy',
+  CEL:'Iago Aspas',
+  CHE:'Cole Palmer',
+  COM:'Nico Paz',
+  COV:'Haji Wright',
+  CRY:'Adam Wharton',
+  DEP:'Yeremay Hernández',
+  ESP:'Javi Puado',
+  EVE:'Jordan Pickford',
+  FEY:'Anis Hadj Moussa',
+  FUL:'Alex Iwobi',
+  GET:'Borja Mayoral',
+  GS:'Victor Osimhen',
+  INT:'Lautaro Martínez',
+  IPS:'Leif Davis',
+  LEE:'Ethan Ampadu',
+  LEN:'Florian Thauvin',
+  LEV:'Iván Romero',
+  LIL:'Hákon Arnar Haraldsson',
+  LIV:'Florian Wirtz',
+  MCI:'Erling Haaland',
+  MUN:'Bruno Fernandes',
+  NAP:'Scott McTominay',
+  NFO:'Morgan Gibbs-White',
+  OSA:'Ante Budimir',
+  POR:'Alan Varela',
+  PSG:'Ousmane Dembélé',
+  PSV:'Ivan Perišić',
+  RAC:'Andrés Martín',
+  RAY:'Isi Palazón',
+  RBL:'David Raum',
+  RMA:'Kylian Mbappé',
+  ROM:'Paulo Dybala',
+  SEV:'Rubén Vargas',
+  SHK:'Artem Bondarenko',
+  SLA:'Lukáš Provod',
+  SOC:'Mikel Oyarzabal',
+  SUN:'Granit Xhaka',
+  TOT:'James Maddison',
+  VAL:'Hugo Duro',
+  VFB:'Deniz Undav',
+  VIL:'Gerard Moreno',
+};
+const NFL_QB = {
+  ARI:'Carson Beck',
+  ATL:'Michael Penix Jr.',
+  BAL:'Lamar Jackson',
+  BUF:'Josh Allen',
+  CAR:'Bryce Young',
+  CHI:'Caleb Williams',
+  CIN:'Joe Burrow',
+  CLE:'Deshaun Watson',
+  DAL:'Dak Prescott',
+  DEN:'Bo Nix',
+  DET:'Jared Goff',
+  GB:'Jordan Love',
+  HOU:'C.J. Stroud',
+  IND:'Anthony Richardson Sr.',
+  JAX:'Trevor Lawrence',
+  KC:'Patrick Mahomes',
+  LAC:'Justin Herbert',
+  LAR:'Matthew Stafford',
+  LV:'Fernando Mendoza',
+  MIA:'Malik Willis',
+  MIN:'Kyler Murray',
+  NE:'Drake Maye',
+  NO:'Tyler Shough',
+  NYG:'Jameis Winston',
+  NYJ:'Geno Smith',
+  PHI:'Jalen Hurts',
+  PIT:'Mason Rudolph',
+  SEA:'Sam Darnold',
+  SF:'Brock Purdy',
+  TB:'Baker Mayfield',
+  TEN:'Cam Ward',
+  WSH:'Jayden Daniels',
+};
+function teamHeroPhoto(sport, abbr){
+  if(sport==='football' && TEAM_PHOTO[abbr]) return TEAM_PHOTO[abbr];
+  if(sport==='football' && FB_STAR[abbr]) return {src:`assets/photos/fb/${abbr}.webp`, cut:true, who:FB_STAR[abbr], role:'Star player'};
+  if(sport==='nfl' && NFL_QB[abbr]) return {src:`assets/photos/nfl/${abbr}.webp`, cut:true, who:NFL_QB[abbr], role:'Quarterback'};
+  return null;
+}
 const NFL_TEAM_COLORS = {
   ARI:'#97233F', ATL:'#A71930', BAL:'#241773', BUF:'#00338D', CAR:'#0085CA', CHI:'#0B162A', CIN:'#141414', CLE:'#311D00',
   DAL:'#041E42', DEN:'#0A2343', DET:'#0076B6', GB:'#203731', HOU:'#03202F', IND:'#002C5F', JAX:'#006778', KC:'#E31837',
@@ -2395,13 +2502,14 @@ function gResultTile(g, scope, abbr, label){
   return `<div class="g-tile">${inner}</div>`;
 }
 function gTeamHero({sport, sportLabel, abbr, name, logo, eyebrow, bg, cards}){
-  const photo = TEAM_PHOTO[abbr];
-  const base = photo ? photo.bg : (bg || '#0F0F0F');
-  const light = !photo && gIsLight(base);
+  const photo = teamHeroPhoto(sport, abbr);
+  const base = (photo && photo.bg) ? photo.bg : (bg || '#0F0F0F');
+  const light = (!photo || photo.cut) && gIsLight(base);
   return `<section class="g-hero g-team-hero ${light?'is-light':''} ${photo?'has-photo':''}" style="background:${base}">
     <div class="g-hero-top">
-    ${photo ? `<img class="g-hero-img" src="${photo.src}" alt="" style="object-position:${photo.pos}">`
-            : (logo ? `<img class="g-team-crest" src="${logo}" alt="" aria-hidden="true">` : '')}
+    ${photo && photo.cut ? `${logo?`<img class="g-team-ghost" src="${logo}" alt="" aria-hidden="true">`:''}<img class="g-hero-cut" src="${photo.src}" alt="${photo.who}"><span class="g-who">${photo.role} · ${photo.who}</span>`
+      : photo ? `<img class="g-hero-img" src="${photo.src}" alt="" style="object-position:${photo.pos}">`
+      : (logo ? `<img class="g-team-crest" src="${logo}" alt="" aria-hidden="true">` : '')}
     <div class="g-hero-body">
       <nav class="g-crumb" aria-label="Breadcrumb"><a href="#/">Clutch Room</a><span>/</span><a href="#/sport/${sport}">${sportLabel}</a><span>/</span><span>${name}</span></nav>
       <div class="g-team-id">${(logo && photo)?`<img src="${logo}" alt="">`:''}<span class="g-eyebrow"><span class="pip"></span>${eyebrow}</span></div>

@@ -899,8 +899,71 @@ h1,h2,h3,.disp{font-family:var(--g-sans);text-transform:none;font-weight:600;let
 
 .g-media.cut img{object-fit:contain;object-position:50% 100%;padding-top:14%;box-sizing:border-box;}
 .g-media.crest{display:flex;align-items:center;justify-content:center;gap:9%;}
-.g-media.crest img{width:30%;height:auto;max-height:56%;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25));}
-.g-card:hover .g-media.crest img{transform:scale(1.05);}
+.g-media.crest .disc{width:34%;aspect-ratio:1;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s ease;}
+.g-media.crest .disc img{width:66%;height:66%;object-fit:contain;}
+.g-card:hover .g-media.crest .disc{transform:scale(1.05);}
+
+/* G team pages */
+.g-team{padding-top:8px;}
+.g-team-hero{min-height:520px;}
+.g-team-hero .g-hero-body{padding:40px 56px 190px;max-width:760px;gap:18px;}
+.g-team-hero h1{font-size:clamp(48px,7vw,104px);line-height:0.92;letter-spacing:-0.045em;}
+.g-team-crest{position:absolute;right:6%;top:50%;transform:translateY(-58%);width:min(420px,40%);height:auto;opacity:.9;filter:drop-shadow(0 20px 40px rgba(0,0,0,.3));}
+.g-crumb{display:flex;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.g-crumb a{color:rgba(255,255,255,.85);}
+.g-crumb a:hover{color:#fff;text-decoration:underline;}
+.g-team-id{display:flex;align-items:center;gap:14px;margin-top:40px;}
+.g-team-id img{width:44px;height:44px;object-fit:contain;}
+.g-team-hero .g-eyebrow{color:rgba(255,255,255,.75);}
+.g-team-hero.is-light{color:#0F0F0F;}
+.g-team-hero.is-light h1{color:#0F0F0F;}
+.g-team-hero.is-light .g-crumb,.g-team-hero.is-light .g-crumb a,.g-team-hero.is-light .g-eyebrow{color:rgba(15,15,15,.7);}
+.g-form{display:flex;gap:6px;}
+.g-form .f{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;border-radius:4px;}
+.g-form .f-w{background:#1F7A3F;color:#fff;}
+.g-form .f-d{background:rgba(255,255,255,.25);color:#fff;}
+.g-form .f-l{background:#fff;color:#B3261E;}
+.g-fcard:not(.navy):not(.club) .g-form .f-d{background:#E3E2DD;color:#3A3A38;}
+.g-fcard:not(.navy):not(.club) .g-form .f-l{background:#F7E3E1;}
+.g-note{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);}
+.g-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-top:32px;}
+.g-tile{background:var(--paper-raised);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s ease,transform .15s ease;}
+.g-tile:hover{border-color:var(--ink);}
+.g-tile .tm:hover .nm{text-decoration:underline;color:var(--ink);}
+.g-tile .more:hover{text-decoration:underline;}
+.g-tile .top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.g-tile .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-muted);}
+.g-tile .res{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;}
+.g-tile .r-w{background:#1F7A3F;color:#fff;}
+.g-tile .r-d{background:#E3E2DD;color:#3A3A38;}
+.g-tile .r-l{background:#B3261E;color:#fff;}
+.g-tile .tm{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:500;color:var(--ink-muted);}
+.g-tile .tm.w{color:var(--ink);font-weight:600;}
+.g-tile .tm .nm{display:flex;align-items:center;gap:10px;}
+.g-tile .tm img{width:26px;height:26px;object-fit:contain;}
+.g-tile .tm .pt{font-family:'JetBrains Mono',monospace;}
+.g-tile .more{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--court);margin-top:auto;}
+.g-std,.g-leaders,.g-stats{margin-top:32px;}
+.g-std{border-radius:6px;padding:8px 20px;}
+.g-leaders{background:var(--paper-raised);border:1px solid var(--line);border-radius:6px;padding:4px 22px;}
+.g-leaders .team-stat-row .val{font-family:var(--g-sans);font-weight:600;font-size:24px;letter-spacing:-0.02em;}
+.g-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+.g-stats>div{background:var(--paper-raised);padding:24px;display:flex;flex-direction:column;gap:8px;}
+.g-stats .v{font-size:40px;font-weight:600;letter-spacing:-0.03em;line-height:1;}
+.g-stats .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-muted);}
+.g-team .inj-grid{margin-top:32px;gap:16px;}
+.g-team .inj-card{border-radius:6px;background:var(--paper-raised);}
+.g-team .inj-card-body{padding:18px 20px;gap:16px;}
+.g-team .inj-photo{width:80px;height:80px;border-radius:4px;background:#0B1730;}
+.g-team .inj-name{font-family:var(--g-sans);font-size:18px;letter-spacing:-0.015em;}
+.g-team .inj-reason{font-family:var(--g-sans);font-size:14px;}
+.g-team .inj-pill{border-radius:4px;text-transform:uppercase;letter-spacing:0.06em;font-size:10px;padding:4px 8px;}
+@media (max-width:760px){
+  .g-team-hero .g-hero-body{padding:24px 22px 22px;}
+  .g-team-crest{position:relative;right:auto;top:auto;transform:none;width:160px;margin:24px 22px 0;order:-1;}
+  .g-team-id{margin-top:20px;}
+  .g-team .inj-grid{grid-template-columns:1fr;}
+}
 
 /* scores band */
 .g-band{background:#0F0F0F;color:#EDECE6;margin-top:96px;}
@@ -908,10 +971,12 @@ h1,h2,h3,.disp{font-family:var(--g-sans);text-transform:none;font-weight:600;let
 .g-band .g-head{margin-top:0;}
 .g-band h2{color:#fff;}
 .g-band .g-eyebrow{color:#8F8D87;}
-.g-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:#2B2A26;border:1px solid #2B2A26;margin-top:36px;}
+.g-scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2B2A26;border:1px solid #2B2A26;margin-top:36px;}
 .g-score{background:#0F0F0F;padding:24px;display:flex;flex-direction:column;gap:16px;}
 .g-score .st{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#8F8D87;display:flex;align-items:center;gap:8px;}
 .g-score .st.live{color:#E2453B;}
+.g-score .tm:hover{color:#fff;}
+.g-score .tm:hover .nm{text-decoration:underline;}
 .g-score .tm{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px;font-weight:500;color:#B9B7AE;}
 .g-score .tm.w{color:#fff;font-weight:600;}
 .g-score .tm .nm{display:flex;align-items:center;gap:10px;}
@@ -931,7 +996,9 @@ h1,h2,h3,.disp{font-family:var(--g-sans);text-transform:none;font-weight:600;let
 .wire{margin-top:28px;}
 footer{margin-top:96px;}
 
+@media (max-width:1100px){ .g-scores{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:760px){
+  .g-scores{grid-template-columns:1fr;}
   .masthead-top{padding:16px 20px;}
   .wrap{padding:0 20px;}
   .g-hero{min-height:0;flex-direction:column;}
@@ -2257,6 +2324,76 @@ function footballTeamSchedule(abbr){
   });
   return rows;
 }
+/* ---------- G team pages: shared hero, form, result tiles ---------- */
+const TEAM_PHOTO = { BAR:{src:'assets/photos/yamal.jpg', pos:'50% 14%', bg:'#0B1730'} };
+const NFL_TEAM_COLORS = {
+  ARI:'#97233F', ATL:'#A71930', BAL:'#241773', BUF:'#00338D', CAR:'#0085CA', CHI:'#0B162A', CIN:'#141414', CLE:'#311D00',
+  DAL:'#041E42', DEN:'#0A2343', DET:'#0076B6', GB:'#203731', HOU:'#03202F', IND:'#002C5F', JAX:'#006778', KC:'#E31837',
+  LAC:'#0067A6', LAR:'#003594', LV:'#111111', MIA:'#00747B', MIN:'#4F2683', NE:'#002244', NO:'#141414', NYG:'#0B2265',
+  NYJ:'#125740', PHI:'#004C54', PIT:'#141414', SF:'#AA0000', SEA:'#002244', TB:'#B30A0A', TEN:'#0C2340', WSH:'#5A1414',
+};
+function gIsLight(hex){
+  const h = (hex||'').replace('#',''); if(h.length!==6) return false;
+  const [r,g,b] = [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4));
+  return 0.2126*r+0.7152*g+0.0722*b > 0.32;
+}
+function gOrd(n){ const v=n%100; return n+(['th','st','nd','rd'][(v-20)%10]||['th','st','nd','rd'][v]||'th'); }
+/* W/D/L from this team's point of view for a finished fixture (score is away-home). */
+function gResultFor(g, abbr){
+  if(!g.score) return null;
+  const [a,h] = g.score.split('-').map(Number);
+  const mine = g.away===abbr ? a : h, theirs = g.away===abbr ? h : a;
+  return mine>theirs ? 'W' : mine<theirs ? 'L' : 'D';
+}
+function gFormChips(results, abbr){
+  const last = results.slice(0,5).map(g=>gResultFor(g,abbr)).filter(Boolean);
+  if(!last.length) return '';
+  return `<span class="g-form">${last.map(r=>`<span class="f f-${r.toLowerCase()}" title="${r==='W'?'Win':r==='L'?'Loss':'Draw'}">${r}</span>`).join('')}</span>`;
+}
+function gMatchId(g){
+  if(typeof MATCH_STATS==='undefined') return null;
+  return Object.keys(MATCH_STATS).find(id=>MATCH_STATS[id].home.abbr===g.home && MATCH_STATS[id].away.abbr===g.away) || null;
+}
+function gResultTile(g, scope, abbr, label){
+  const played = !!g.score;
+  const [ap,hp] = played ? g.score.split('-').map(Number) : [null,null];
+  const res = played ? gResultFor(g, abbr) : null;
+  const row = (t, pts, win) => {
+    const logo = teamLogo(scope, t);
+    const href = scope==='nfl' ? `#/nfl-team/${t}` : `#/football-team/${t}`;
+    return `<a class="tm ${win?'w':''} ${t===abbr?'me':''}" href="${href}"><span class="nm">${logo?`<img src="${logo}" alt="" loading="lazy">`:''}${t}</span><span class="pt">${played?pts:''}</span></a>`;
+  };
+  const mid = scope==='football' ? gMatchId(g) : null;
+  const inner = `
+    <span class="top"><span class="lbl">${label||g.week||''}</span>${res?`<span class="res r-${res.toLowerCase()}">${res}</span>`:`<span class="lbl">${g.status}</span>`}</span>
+    ${row(g.away, ap, played && ap>hp)}
+    ${row(g.home, hp, played && hp>ap)}
+    ${mid?`<a class="more" href="#/match/${mid}">Match centre ↗</a>`:''}`;
+  return `<div class="g-tile">${inner}</div>`;
+}
+function gTeamHero({sport, sportLabel, abbr, name, logo, eyebrow, bg, cards}){
+  const photo = TEAM_PHOTO[abbr];
+  const base = photo ? photo.bg : (bg || '#0F0F0F');
+  const light = !photo && gIsLight(base);
+  return `<section class="g-hero g-team-hero ${light?'is-light':''}" style="background:${base}">
+    ${photo ? `<img class="g-hero-img" src="${photo.src}" alt="" style="object-position:${photo.pos}">`
+            : (logo ? `<img class="g-team-crest" src="${logo}" alt="" aria-hidden="true">` : '')}
+    <div class="g-hero-body">
+      <nav class="g-crumb" aria-label="Breadcrumb"><a href="#/">Clutch Room</a><span>/</span><a href="#/sport/${sport}">${sportLabel}</a><span>/</span><span>${name}</span></nav>
+      <div class="g-team-id">${logo?`<img src="${logo}" alt="">`:''}<span class="g-eyebrow"><span class="pip"></span>${eyebrow}</span></div>
+      <h1>${name}</h1>
+    </div>
+    <div class="g-float">${cards}</div>
+  </section>`;
+}
+function gTeamNews(terms){
+  const re = new RegExp(terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'i');
+  const list = [...ARTICLES].reverse().filter(a=>a.cat!=='debate' && re.test(a.headline+' '+(a.dek||''))).slice(0,3);
+  if(!list.length) return '';
+  return `<div class="g-head"><div><span class="g-eyebrow">In the news</span><h2>Latest stories.</h2></div></div>
+    <div class="g-grid">${list.map(gStoryCard).join('')}</div>`;
+}
+
 function renderFootballTeamPage(abbr){
   const standings = footballTeamLookup(abbr);
   const schedule = footballTeamSchedule(abbr);
@@ -2267,35 +2404,26 @@ function renderFootballTeamPage(abbr){
   const logo = teamLogo('football', abbr);
   const results = schedule.filter(g => g.status.indexOf('FINAL') === 0).reverse();
   const upcoming = schedule.filter(g => g.status.indexOf('FINAL') !== 0);
-  const scheduleRow = g => fxRowMarkup(g, 'football');
-  /* BAR uses the exact navy/blue gradient sampled from fcbarcelona.com's own panel
-     chrome (rgb(21,66,132) -> rgb(24,23,51)); other teams fall back to their own
-     TEAM_COLORS pair, or a generic dark navy when no secondary color is set. */
-  const TEAM_HERO_OVERRIDE = { BAR: ['#154284', '#181733'] };
-  const isDark = !!TEAM_HERO_OVERRIDE[abbr];
-  const [heroC1, heroC2] = TEAM_HERO_OVERRIDE[abbr] || [TEAM_COLORS[abbr] || '#0B1C3D', TEAM_COLORS_SECONDARY[abbr] || '#050B1A'];
+  const short = c => c.replace('UEFA ','').replace(' — League Phase','');
+  const cards = [
+    ...standings.map((s,i)=>`<div class="g-fcard ${i===1?'navy':''}"><span class="lbl">${short(s.competition)}</span><span class="row"><span class="big">${gOrd(s.position)}</span><span class="sm">${s.row.pts} pts · ${s.row.w}–${s.row.d}–${s.row.l}</span></span></div>`),
+    results.length ? `<div class="g-fcard club" style="background:${TEAM_COLORS[abbr]||'#A50044'}"><span class="lbl">Last ${Math.min(5,results.length)}</span>${gFormChips(results, abbr)}<span class="sm">Most recent first</span></div>` : '',
+  ].join('');
+  const compLabel = g => (FIXTURES[g.scope] ? short(FIXTURES[g.scope].label) : '') + ' · ' + g.week.split('·')[0].trim();
+  const terms = abbr==='BAR' ? ['Barcelona','Barça'] : [name];
   return `
   ${masthead({sport:'football'})}
-  ${isDark ? `<div class="team-page-dark" style="background:linear-gradient(247deg, ${heroC1}, ${heroC2});">` : ''}
-  <div class="team-hero"${isDark ? '' : ` style="background:linear-gradient(160deg, ${heroC1}, ${heroC2});"`}>
-    <div class="wrap">
-      <div class="breadcrumb team-hero-crumb"><a href="#/">Clutch Room</a> / <a href="#/sport/football">Football</a> / ${name}</div>
-      <div class="hub-head" style="border-bottom:none;">
-        <div style="display:flex;align-items:center;gap:16px;">
-          ${logo ? `<img src="${logo}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none;">` : ''}
-          <div>
-            <h1 class="disp team-hero-name" style="font-size:38px;">${name}</h1>
-            <div class="sport-sub mono team-hero-sub">${standings.map(s=>`${s.competition} · #${s.position} · ${s.row.w}-${s.row.d}-${s.row.l}`).join(' · ')}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <main class="wrap" style="--accent:var(--court);">
+  <main class="wrap g-team" style="--accent:var(--court);">
+    ${gTeamHero({sport:'football', sportLabel:'Football', abbr, name, logo,
+      eyebrow: standings.map(s=>short(s.competition)).join(' · ') || 'Football', bg: TEAM_COLORS[abbr], cards})}
 
-    ${standings.length ? `<div class="div-section">
-      <div class="div-section-head"><h3 class="disp">Standings</h3></div>
-      <div class="std-card">
+    ${results.length ? `<div class="g-head"><div><span class="g-eyebrow">01 / Results</span><h2>Form guide.</h2></div><span class="g-note">Most recent first</span></div>
+      <div class="g-tiles">${results.slice(0,8).map(g=>gResultTile(g,'football',abbr,compLabel(g))).join('')}</div>` : ''}
+
+    ${renderTeamInjuries(abbr)}
+
+    ${standings.length ? `<div class="g-head"><div><span class="g-eyebrow">03 / Standings</span><h2>Where they stand.</h2></div></div>
+      <div class="std-card g-std">
       <div class="std-table">
         <div class="std-row std-head"><span class="std-pos"></span><span class="std-team">Competition</span><span class="tnum std-col-gp">GP</span><span class="tnum std-col-wdl">W</span><span class="tnum std-col-wdl">D</span><span class="tnum std-col-wdl">L</span><span class="tnum std-col-wdl">GD</span><span class="tnum std-pts">Pts</span></div>
         ${standings.map(s=>`<div class="std-row">
@@ -2305,22 +2433,13 @@ function renderFootballTeamPage(abbr){
           <span class="tnum std-col-wdl">${(s.row.gf-s.row.ga)>0?'+':''}${s.row.gf-s.row.ga}</span><span class="tnum std-pts">${s.row.pts}</span>
         </div>`).join('')}
       </div>
-      </div>
-    </div>` : ''}
+      </div>` : ''}
 
-    ${renderTeamInjuries(abbr)}
+    ${upcoming.length ? `<div class="g-head"><div><span class="g-eyebrow">04 / Fixtures</span><h2>Up next.</h2></div></div>
+      <div class="g-tiles">${upcoming.map(g=>gResultTile(g,'football',abbr,compLabel(g))).join('')}</div>` : ''}
 
-    ${results.length ? `<div class="div-section">
-      <div class="div-section-head"><h3 class="disp">Results</h3><span class="sub">Most recent first</span></div>
-      <div class="std-card"><div class="fx-wrap">${results.map(scheduleRow).join('')}</div></div>
-    </div>` : ''}
-
-    ${upcoming.length ? `<div class="div-section">
-      <div class="div-section-head"><h3 class="disp">Upcoming</h3></div>
-      <div class="std-card"><div class="fx-wrap">${upcoming.map(scheduleRow).join('')}</div></div>
-    </div>` : ''}
+    ${gTeamNews(terms)}
   </main>
-  ${TEAM_HERO_OVERRIDE[abbr] ? `</div>` : ''}
   ${footer()}`;
 }
 function renderNFLTeamPage(abbr){
@@ -2334,49 +2453,44 @@ function renderNFLTeamPage(abbr){
   const record = `${team.w}-${team.l}${team.t ? '-'+team.t : ''}`;
   const gp = stats.defense.gp;
   const ptsPerG = (stats.defense.pts/gp).toFixed(1);
+  const games = nflTeamSchedule(abbr);
+  const results = games.filter(g=>g.status.indexOf('FINAL')===0).reverse();
+  const upcoming = games.filter(g=>g.status.indexOf('FINAL')!==0);
+  const div = NFL_STANDINGS.find(d=>d.name===divName);
+  const divRank = div ? [...div.teams].sort((a,b)=>parseFloat(b.pct)-parseFloat(a.pct)).findIndex(t=>t.abbr===abbr)+1 : 0;
+  const cards = [
+    `<div class="g-fcard"><span class="lbl">${divName}</span><span class="row"><span class="big">${record}</span><span class="sm">${divRank?gOrd(divRank)+' in division':''}</span></span></div>`,
+    results.length ? `<div class="g-fcard navy"><span class="lbl">Last ${Math.min(5,results.length)}</span>${gFormChips(results, abbr)}<span class="sm">Most recent first</span></div>` : '',
+    `<div class="g-fcard club" style="background:${NFL_TEAM_COLORS[abbr]||'#0F0F0F'}"><span class="lbl">Defense</span><span class="row"><span class="big">${ptsPerG}</span><span class="sm">pts/game allowed</span></span></div>`,
+  ].join('');
   return `
   ${masthead({sport:'nfl'})}
-  <main class="wrap" style="--accent:var(--court);">
-    <div class="breadcrumb"><a href="#/">Clutch Room</a> / <a href="#/sport/nfl">NFL</a> / ${team.name}</div>
-    <div class="hub-head">
-      <div style="display:flex;align-items:center;gap:16px;">
-        ${logo ? `<img src="${logo}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none;">` : ''}
-        <div>
-          <h1 class="disp" style="font-size:38px;">${team.name}</h1>
-          <div class="sport-sub mono">${divName} · ${record} · ${team.pct} PCT</div>
-        </div>
-      </div>
+  <main class="wrap g-team" style="--accent:var(--court);">
+    ${gTeamHero({sport:'nfl', sportLabel:'NFL', abbr, name:team.name, logo, eyebrow:`${divName} · ${team.pct} pct`, bg:NFL_TEAM_COLORS[abbr], cards})}
+
+    ${results.length ? `<div class="g-head"><div><span class="g-eyebrow">01 / Results</span><h2>Form guide.</h2></div><span class="g-note">Most recent first</span></div>
+      <div class="g-tiles">${results.slice(0,8).map(g=>gResultTile(g,'nfl',abbr,g.week.split('·')[0].trim())).join('')}</div>` : ''}
+
+    ${upcoming.length ? `<div class="g-head"><div><span class="g-eyebrow">02 / Fixtures</span><h2>Up next.</h2></div></div>
+      <div class="g-tiles">${upcoming.map(g=>gResultTile(g,'nfl',abbr,g.week.split('·')[0].trim())).join('')}</div>` : ''}
+
+    <div class="g-head"><div><span class="g-eyebrow">03 / Season leaders</span><h2>Who's driving it.</h2></div><span class="g-note">Through Week 7 · 2026</span></div>
+    <div class="g-leaders">
+      ${teamStatRow('QB Yards', stats.passing.name, stats.passing.yards.toLocaleString()+' yds')}
+      ${teamStatRow('Rushing Yards', stats.rushing.name, stats.rushing.yards.toLocaleString()+' yds')}
+      ${teamStatRow('Receiving Yards', stats.receiving.name, stats.receiving.yards.toLocaleString()+' yds')}
     </div>
 
-    <div class="div-section">
-      <div class="div-section-head"><h3 class="disp">Season Leaders</h3><span class="sub">Through Week 7 · 2026</span></div>
-      <div>
-        ${teamStatRow('QB Yards', stats.passing.name, stats.passing.yards.toLocaleString()+' yds')}
-        ${teamStatRow('Rushing Yards', stats.rushing.name, stats.rushing.yards.toLocaleString()+' yds')}
-        ${teamStatRow('Receiving Yards', stats.receiving.name, stats.receiving.yards.toLocaleString()+' yds')}
-      </div>
+    <div class="g-head"><div><span class="g-eyebrow">04 / Defense</span><h2>What they allow.</h2></div><span class="g-note">${gp} games · ${ptsPerG} pts/g</span></div>
+    <div class="g-stats">
+      <div><span class="v">${stats.defense.totalYds.toLocaleString()}</span><span class="k">Total yds allowed</span></div>
+      <div><span class="v">${stats.defense.passYds.toLocaleString()}</span><span class="k">Pass yds allowed</span></div>
+      <div><span class="v">${stats.defense.rushYds.toLocaleString()}</span><span class="k">Rush yds allowed</span></div>
+      <div><span class="v">${stats.defense.pts}</span><span class="k">Points allowed</span></div>
     </div>
+    <p class="fixtures-fallback" style="display:block;margin-top:16px;">Stats sourced from ESPN's 2026 NFL team and player stat pages.</p>
 
-    <div class="div-section">
-      <div class="div-section-head"><h3 class="disp">Team Defense</h3><span class="sub">${gp} games played · ${ptsPerG} pts/g allowed</span></div>
-      <div class="team-stat-strip">
-        <div><div class="v">${stats.defense.totalYds.toLocaleString()}</div><div class="k">Total Yds Allowed</div></div>
-        <div><div class="v">${stats.defense.passYds.toLocaleString()}</div><div class="k">Pass Yds Allowed</div></div>
-        <div><div class="v">${stats.defense.rushYds.toLocaleString()}</div><div class="k">Rush Yds Allowed</div></div>
-        <div><div class="v">${stats.defense.pts}</div><div class="k">Points Allowed</div></div>
-      </div>
-    </div>
-    ${(() => {
-      const games = nflTeamSchedule(abbr);
-      if(!games.length) return '';
-      return `<div class="div-section">
-        <div class="div-section-head"><h3 class="disp">Schedule</h3><span class="sub">Every ${team.name} game on the fixtures board</span></div>
-        <div class="fx-wrap">
-          ${games.map(g=>fxRowMarkup(g, 'nfl')).join('')}
-        </div>
-      </div>`;
-    })()}
-    <p class="fixtures-fallback" style="margin-top:8px;">Stats sourced from ESPN's 2026 NFL team and player stat pages.</p>
+    ${gTeamNews([team.name, team.name.split(' ').slice(-1)[0]])}
   </main>
   ${footer()}`;
 }
@@ -5633,7 +5747,11 @@ const SPORT_COVER = {
 function gMedia(a){
   const im = ARTICLE_IMG[a.id];
   if(im && im.cut) return `<div class="g-media cut" style="background:${im.bg}"><img src="${im.src}" alt="" loading="lazy"></div>`;
-  if(im && im.crests) return `<div class="g-media crest" style="background:${im.bg}">${im.crests.map(c=>{const l=teamLogo('football',c);return l?`<img src="${l}" alt="" loading="lazy">`:''}).join('')}</div>`;
+  if(im && im.crests){
+    const cols = im.crests.map(c=>TEAM_COLORS[c]||im.bg);
+    const bg = cols.length>1 ? `linear-gradient(118deg, ${cols[0]} 0 50%, ${cols[1]} 50% 100%)` : cols[0];
+    return `<div class="g-media crest" style="background:${bg}">${im.crests.map(c=>{const l=teamLogo('football',c);return l?`<span class="disc"><img src="${l}" alt="" loading="lazy"></span>`:''}).join('')}</div>`;
+  }
   if(im) return `<div class="g-media"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></div>`;
   const sp = sportById(a.sport);
   return `<div class="g-media" style="background:${SPORT_COVER[a.sport]||'#0F0F0F'}"><div class="g-cover">
@@ -5670,10 +5788,10 @@ function gScoresBand(){
   const games = [...wk.games].sort((a,b)=>{
     const r = g => live(g)?0 : g.status.indexOf('FINAL')===0?1 : 2;
     return r(a)-r(b);
-  }).slice(0,4);
+  }).slice(0,8);
   const row = (abbr, pts, win, played) => {
     const logo = teamLogo('nfl', abbr);
-    return `<div class="tm ${win?'w':''}"><span class="nm">${logo?`<img src="${logo}" alt="" loading="lazy">`:''}${abbr}</span><span class="pt ${played?'':'na'}">${played?pts:'—'}</span></div>`;
+    return `<a class="tm ${win?'w':''}" href="#/nfl-team/${abbr}"><span class="nm">${logo?`<img src="${logo}" alt="" loading="lazy">`:''}${abbr}</span><span class="pt ${played?'':'na'}">${played?pts:'—'}</span></a>`;
   };
   return `<section class="g-band"><div class="wrap">
     <div class="g-head">
@@ -5793,7 +5911,7 @@ function renderHome(){
   ${gScoresBand()}
 
   <main class="wrap">
-    <div class="bento-head"><div><span class="g-eyebrow">03 / Every sport</span><h2 style="margin-top:14px">Ranked by heat, not alphabet.</h2></div><span class="sub">${primary.length} sports leading right now</span></div>
+    <div class="bento-head"><div><span class="g-eyebrow">03 / Every sport</span><h2 style="margin-top:14px">Every sport.</h2></div><span class="sub">${primary.length} sports leading right now</span></div>
     <div class="bento">
       ${primary.map((s,i)=>sportTileHtml(s,i)).join('')}
     </div>
@@ -6138,6 +6256,7 @@ const TEAM_COLORS = {
   GS:'#FFCD00', FEY:'#ED1C24', COM:'#003DA5', LASK:'#102B4E', ROM:'#8E1F2F',
   SLB:'#1C4E9E', STU:'#E32219', VFB:'#E32219', DOR:'#F5C400', BVB:'#F5C400', NAP:'#12A0D7', BOD:'#7A5C00',
   SHK:'#D9590A', FEN:'#1C3A6E', LIL:'#C8102E', PSV:'#ED1B2F', BET:'#00954C', AVL:'#670E36',
+  CRY:'#1B458F', SUN:'#EB172B', CHE:'#034694',
 };
 /* Secondary club color, used only for the split accent bar on the team injury table.
    Only populated for teams we've built the injury feature for — falls back to a solid
@@ -6166,8 +6285,7 @@ function renderTeamInjuries(abbr){
   if(!list || !list.length) return '';
   const c1 = TEAM_COLORS[abbr] || 'var(--court)';
   const c2 = TEAM_COLORS_SECONDARY[abbr] || c1;
-  return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">Injuries</h3></div>
+  return `<div class="g-head"><div><span class="g-eyebrow">02 / Injuries</span><h2>Who's out.</h2></div><span class="g-note">${list.length} player${list.length===1?'':'s'}</span></div>
     <div class="inj-grid">
       ${list.map(p => `<div class="inj-card">
         <div class="inj-accent"><span style="background:${c1}"></span><span style="background:${c2}"></span></div>
@@ -6180,8 +6298,7 @@ function renderTeamInjuries(abbr){
           </div>
         </div>
       </div>`).join('')}
-    </div>
-  </div>`;
+    </div>`;
 }
 const MATCH_STATS = {
   'clasico-oct25-2026': {

@@ -6,7 +6,7 @@
 <title>Clutch Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FFFFFF;
@@ -807,6 +807,141 @@ footer p{font-size:12.5px;color:var(--ink-muted);max-width:52ch;line-height:1.6;
   .f1-podium-row .d{width:auto;flex:1 1 auto;min-width:0;}
   .f1-podium-row .t{flex:1 1 auto;min-width:0;}
 }
+/* =====================================================================
+   G — Matchday Editorial design layer.
+   Clean grotesk headlines (Inter Tight), warm-grey paper, white cards,
+   sharp black buttons, mono micro-labels, photo-led hero. Anton is kept
+   only for the CLUTCH ROOM wordmark.
+   ===================================================================== */
+:root{
+  --paper:#F3F2EE; --paper-raised:#FFFFFF; --ink:#0F0F0F; --ink-muted:#66655F;
+  --line:#DAD8D0; --g-ink-2:#3A3A38; --g-black:#0F0F0F;
+  --g-sans:'Inter Tight','Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#121110;--paper-raised:#1A1917;--g-ink-2:#C9C7C1;--g-black:#F2F1EE;}
+}
+:root[data-theme="dark"]{--paper:#121110;--paper-raised:#1A1917;--g-ink-2:#C9C7C1;--g-black:#F2F1EE;}
+body{font-family:var(--g-sans);}
+h1,h2,h3,.disp{font-family:var(--g-sans);text-transform:none;font-weight:600;letter-spacing:-0.025em;line-height:1.05;}
+.logo,.logo.disp,footer .disp{font-family:'Anton','Arial Narrow',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:0.01em;}
+.wrap{max-width:1360px;padding:0 32px;}
+.article-body p,.hero-dek,.dek{font-family:'Source Serif 4',Georgia,serif;}
+
+/* masthead */
+.masthead{background:var(--paper);border-bottom:1px solid var(--line);}
+.live-tracker{background:#0F0F0F;border-bottom:0;}
+.scorebar{background:#0F0F0F;border-top:1px solid #23221F;border-bottom:0;}
+.masthead-top{padding:22px 32px;gap:28px;}
+.logo{font-size:26px;}
+.logo .dot{color:var(--court);}
+.nav{gap:26px;}
+.nav a,.nav-more-trigger{font-family:var(--g-sans);font-size:12px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-muted);padding:6px 0;border:0;background:none;border-radius:0;}
+.nav a:hover,.nav-more-trigger:hover{color:var(--ink);background:none;}
+.nav a.active{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--court);}
+.nav-divider{display:none;}
+.g-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--g-sans);font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:13px 20px;background:var(--g-black);color:var(--paper);border:1.5px solid var(--g-black);white-space:nowrap;transition:transform .15s ease,opacity .15s ease;}
+.g-btn:hover{opacity:.88;}
+.g-btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);}
+.g-btn.light{background:#fff;color:#0F0F0F;border-color:#fff;}
+.g-btn.on-dark{background:transparent;color:#EDECE6;border-color:#EDECE6;}
+.nav-icons{display:flex;align-items:center;gap:18px;}
+
+/* shared section heading */
+.g-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);display:flex;align-items:center;gap:8px;}
+.g-eyebrow .pip{width:6px;height:6px;border-radius:50%;background:var(--court);flex:none;}
+.g-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:96px 0 0;}
+.g-head h2{font-size:clamp(34px,4.2vw,52px);letter-spacing:-0.035em;line-height:1;margin-top:14px;}
+
+/* hero */
+.g-hero{position:relative;margin-top:8px;border-radius:6px;overflow:hidden;background:#0B1730;min-height:620px;color:#fff;display:flex;}
+.g-hero.no-photo{background:#0F0F0F;}
+.g-hero img.g-hero-img{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%);}
+.g-hero-body{position:relative;padding:64px 56px 200px;max-width:640px;display:flex;flex-direction:column;gap:22px;}
+.g-hero .g-eyebrow{color:#B9C6E4;}
+.g-hero .g-eyebrow .pip{background:#EDBB4A;}
+.g-hero h1{font-size:clamp(38px,4.4vw,62px);line-height:1;letter-spacing:-0.035em;color:#fff;text-wrap:balance;}
+.g-hero p{margin:0;font-family:var(--g-sans);font-size:18px;line-height:1.5;color:#D6DCEA;max-width:42ch;}
+.g-hero .g-meta{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:#8C9AB8;}
+.g-hero .g-btn{align-self:flex-start;}
+.g-float{position:absolute;right:28px;bottom:28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 56px);}
+.g-fcard{border-radius:6px;padding:18px 20px;width:224px;display:flex;flex-direction:column;gap:12px;background:#fff;color:#0F0F0F;}
+.g-fcard .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#66655F;display:flex;align-items:center;gap:7px;}
+.g-fcard .big{font-size:40px;font-weight:600;letter-spacing:-0.03em;line-height:1;}
+.g-fcard .row{display:flex;align-items:baseline;gap:10px;}
+.g-fcard .sm{font-size:12.5px;color:#3A3A38;line-height:1.4;}
+.g-fcard.navy{background:rgba(11,23,48,0.84);color:#fff;border:1px solid rgba(255,255,255,0.14);}
+.g-fcard.navy .lbl,.g-fcard.navy .sm{color:#B9C6E4;}
+.g-fcard.club{background:#A50044;color:#fff;}
+.g-fcard.club .lbl,.g-fcard.club .sm{color:#F5C7D6;}
+.g-fcard .live{color:#E2453B;}
+
+/* stories grid */
+.g-tabs{display:flex;gap:28px;margin-top:36px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.g-tab{background:none;border:0;padding:0;cursor:pointer;font-family:var(--g-sans);font-size:11.5px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:#8F8D87;display:flex;align-items:center;gap:7px;}
+.g-tab.on{color:var(--ink);}
+.g-tab.on::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);}
+.g-tab:hover{color:var(--ink);}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:40px 28px;margin-top:36px;}
+.g-card{display:flex;flex-direction:column;gap:14px;}
+.g-media{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#0F0F0F;position:relative;}
+.g-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.3,1);}
+.g-card:hover .g-media img{transform:scale(1.03);}
+.g-cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff;}
+.g-cover .ic{width:34px;height:34px;}
+.g-cover .ic svg{width:100%;height:100%;}
+.g-cover .nm{font-size:44px;font-weight:600;letter-spacing:-0.035em;line-height:0.95;}
+.g-cover .lg{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;opacity:.75;}
+.g-card .g-eyebrow{font-size:10px;}
+.g-card .ttl{font-size:21px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);text-wrap:pretty;}
+.g-card:hover .ttl{color:var(--court);}
+.g-card .by{font-size:13px;color:#8F8D87;}
+
+.g-media.cut img{object-fit:contain;object-position:50% 100%;padding-top:14%;box-sizing:border-box;}
+.g-media.crest{display:flex;align-items:center;justify-content:center;gap:9%;}
+.g-media.crest img{width:30%;height:auto;max-height:56%;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25));}
+.g-card:hover .g-media.crest img{transform:scale(1.05);}
+
+/* scores band */
+.g-band{background:#0F0F0F;color:#EDECE6;margin-top:96px;}
+.g-band .wrap{padding-top:72px;padding-bottom:72px;}
+.g-band .g-head{margin-top:0;}
+.g-band h2{color:#fff;}
+.g-band .g-eyebrow{color:#8F8D87;}
+.g-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:#2B2A26;border:1px solid #2B2A26;margin-top:36px;}
+.g-score{background:#0F0F0F;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.g-score .st{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#8F8D87;display:flex;align-items:center;gap:8px;}
+.g-score .st.live{color:#E2453B;}
+.g-score .tm{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px;font-weight:500;color:#B9B7AE;}
+.g-score .tm.w{color:#fff;font-weight:600;}
+.g-score .tm .nm{display:flex;align-items:center;gap:10px;}
+.g-score .tm img{width:22px;height:22px;object-fit:contain;}
+.g-score .tm .pt{font-family:'JetBrains Mono',monospace;}
+.g-score .tm .pt.na{color:#5A5955;}
+
+/* existing bento, restyled to G */
+.bento-head{margin:96px 0 0;align-items:flex-end;flex-wrap:wrap;gap:16px;}
+.bento-head h2{font-size:clamp(28px,3.2vw,40px);letter-spacing:-0.03em;}
+.bento{margin-top:28px;gap:16px;}
+.b-tile{border-radius:6px;background:var(--paper-raised);border-color:var(--line);}
+.b-name.disp{font-size:24px;}
+.b-tile .b-headline{font-family:var(--g-sans);font-weight:600;font-size:16.5px;letter-spacing:-0.015em;line-height:1.25;}
+.b-tile .b-status{font-family:var(--g-sans);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-transform:none;}
+.b-tile .b-peek{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.wire{margin-top:28px;}
+footer{margin-top:96px;}
+
+@media (max-width:760px){
+  .masthead-top{padding:16px 20px;}
+  .wrap{padding:0 20px;}
+  .g-hero{min-height:0;flex-direction:column;}
+  .g-hero img.g-hero-img{position:relative;width:100%;height:300px;object-position:50% 20% !important;-webkit-mask-image:none;mask-image:none;}
+  .g-hero-body{padding:28px 22px 24px;}
+  .g-float{position:relative;right:auto;bottom:auto;padding:0 22px 22px;justify-content:flex-start;max-width:none;}
+  .g-fcard{width:100%;}
+  .g-head{margin-top:64px;}
+  .g-band{margin-top:64px;}
+}
 </style>
 </head>
 <body>
@@ -1212,14 +1347,26 @@ const FIXTURES = {
       {away:'ARS', home:'SLA', status:'FINAL', score:'2-1'},
     ]},
     {week:'Matchday 5 · Tue Nov 24', games:[
-      {away:'BVB', home:'ARS', status:'TUE NOV 24'},
-      {away:'NAP', home:'MCI', status:'TUE NOV 24'},
+      {away:'LASK', home:'BOD', status:'FINAL', score:'0-1'},
+      {away:'AVL', home:'GS', status:'FINAL', score:'0-1'},
+      {away:'BVB', home:'ARS', status:'FINAL', score:'1-1'},
+      {away:'AEK', home:'COM', status:'FINAL', score:'0-1'},
+      {away:'POR', home:'FEY', status:'FINAL', score:'1-0'},
+      {away:'NAP', home:'MCI', status:'FINAL', score:'2-2'},
+      {away:'LEN', home:'RBL', status:'FINAL', score:'1-3'},
+      {away:'PSV', home:'RMA', status:'FINAL', score:'1-5'},
+      {away:'BET', home:'SLO', status:'FINAL', score:'2-0'},
     ]},
     {week:'Matchday 5 · Wed Nov 25', games:[
-      {away:'MUN', home:'SCP', status:'WED NOV 25'},
-      {away:'LIV', home:'BRU', status:'WED NOV 25'},
-      {away:'VIK', home:'ATM', status:'WED NOV 25'},
-      {away:'BAR', home:'SAB', status:'WED NOV 25'},
+      {away:'BAR', home:'SAB', status:'FINAL', score:'4-1'},
+      {away:'VIL', home:'SLA', status:'FINAL', score:'1-0'},
+      {away:'VIK', home:'ATM', status:'FINAL', score:'0-2'},
+      {away:'LIV', home:'BRU', status:'FINAL', score:'3-0'},
+      {away:'VFB', home:'INT', status:'FINAL', score:'0-2'},
+      {away:'BAY', home:'LIL', status:'FINAL', score:'1-2'},
+      {away:'ROM', home:'PSG', status:'FINAL', score:'2-2'},
+      {away:'FEN', home:'SHK', status:'FINAL', score:'1-0'},
+      {away:'MUN', home:'SCP', status:'FINAL', score:'2-2'},
     ]},
   ]},
   laliga: {label:'La Liga', weeks:[
@@ -1243,10 +1390,16 @@ const FIXTURES = {
     {week:'Matchday 12', games:[
       {away:'BAR', home:'ATM', status:'FINAL', score:'2-1'},
     ]},
-    {week:'Matchday 13 · Nov 20-23', games:[
-      {away:'ESP', home:'ATH', status:'FRI NOV 20'},
-      {away:'VIL', home:'BAR', status:'SUN NOV 22 · 14:00 CET'},
-    ], note:'Full matchday fixture list TBC'},
+    {week:'Matchday 13 · Nov 21-22', games:[
+      {away:'DEP', home:'ALA', status:'FINAL', score:'1-3'},
+      {away:'VAL', home:'RAY', status:'FINAL', score:'1-0'},
+      {away:'BET', home:'SEV', status:'FINAL', score:'1-1'},
+      {away:'CEL', home:'RMA', status:'FINAL', score:'1-2'},
+      {away:'VIL', home:'BAR', status:'FINAL', score:'2-3'},
+      {away:'SOC', home:'RAC', status:'FINAL', score:'2-3'},
+      {away:'MAL', home:'OSA', status:'FINAL', score:'0-1'},
+      {away:'ATM', home:'GET', status:'FINAL', score:'3-0'},
+    ]},
   ]},
   epl: {label:'Premier League', weeks:[
     {week:'Recent Results', games:[
@@ -1824,42 +1977,42 @@ function renderFixtures(key){
 /* ---------------- standings / leaderboards (verified via ESPN, Oct 21 2026) ---------------- */
 const FOOTBALL_STANDINGS = {
   ucl: {label:'UEFA Champions League — League Phase', zones:[[1,8,'Round of 16'],[9,24,'Playoffs'],[25,36,'Eliminated']], rows:[
-    {abbr:'PSG', team:'Paris Saint-Germain', gp:3, w:3, d:0, l:0, gf:14, ga:5, pts:9},
-    {abbr:'LIV', team:'Liverpool', gp:3, w:3, d:0, l:0, gf:12, ga:7, pts:9},
-    {abbr:'VFB', team:'VfB Stuttgart', gp:3, w:2, d:1, l:0, gf:7, ga:2, pts:7},
-    {abbr:'AVL', team:'Aston Villa', gp:2, w:2, d:0, l:0, gf:9, ga:2, pts:6},
-    {abbr:'BAR', team:'Barcelona', gp:3, w:2, d:0, l:1, gf:11, ga:6, pts:6},
-    {abbr:'MCI', team:'Manchester City', gp:3, w:2, d:0, l:1, gf:9, ga:5, pts:6},
-    {abbr:'SCP', team:'Sporting CP', gp:2, w:2, d:0, l:0, gf:5, ga:1, pts:6},
-    {abbr:'ARS', team:'Arsenal', gp:2, w:2, d:0, l:0, gf:4, ga:0, pts:6},
-    {abbr:'RMA', team:'Real Madrid', gp:2, w:2, d:0, l:0, gf:6, ga:4, pts:6},
-    {abbr:'BET', team:'Real Betis', gp:2, w:2, d:0, l:0, gf:6, ga:4, pts:6},
-    {abbr:'BVB', team:'Borussia Dortmund', gp:3, w:2, d:0, l:1, gf:5, ga:4, pts:6},
-    {abbr:'BAY', team:'Bayern Munich', gp:2, w:1, d:1, l:0, gf:8, ga:3, pts:4},
-    {abbr:'ROM', team:'AS Roma', gp:3, w:1, d:1, l:1, gf:8, ga:5, pts:4},
-    {abbr:'SHK', team:'Shakhtar Donetsk', gp:2, w:1, d:1, l:0, gf:4, ga:2, pts:4},
-    {abbr:'ATM', team:'Atlético Madrid', gp:3, w:1, d:1, l:1, gf:4, ga:3, pts:4},
-    {abbr:'PSV', team:'PSV Eindhoven', gp:3, w:1, d:1, l:1, gf:2, ga:2, pts:4},
-    {abbr:'COM', team:'Como', gp:2, w:1, d:0, l:1, gf:6, ga:4, pts:3},
-    {abbr:'MUN', team:'Manchester United', gp:2, w:1, d:0, l:1, gf:4, ga:2, pts:3},
-    {abbr:'VIL', team:'Villarreal', gp:3, w:1, d:0, l:2, gf:8, ga:8, pts:3},
-    {abbr:'BRU', team:'Club Brugge', gp:2, w:1, d:0, l:1, gf:6, ga:6, pts:3},
-    {abbr:'LEN', team:'Lens', gp:2, w:1, d:0, l:1, gf:3, ga:4, pts:3},
-    {abbr:'NAP', team:'Napoli', gp:3, w:1, d:0, l:2, gf:5, ga:7, pts:3},
-    {abbr:'RBL', team:'RB Leipzig', gp:2, w:1, d:0, l:1, gf:2, ga:4, pts:3},
-    {abbr:'FEY', team:'Feyenoord', gp:2, w:1, d:0, l:1, gf:4, ga:7, pts:3},
-    {abbr:'SAB', team:'Sabah FK', gp:3, w:1, d:0, l:2, gf:3, ga:6, pts:3},
-    {abbr:'BOD', team:'Bodø/Glimt', gp:3, w:1, d:0, l:2, gf:4, ga:9, pts:3},
-    {abbr:'AEK', team:'AEK Athens', gp:3, w:1, d:0, l:2, gf:3, ga:8, pts:3},
-    {abbr:'FEN', team:'Fenerbahçe', gp:3, w:0, d:2, l:1, gf:3, ga:9, pts:2},
-    {abbr:'VIK', team:'Viking FK', gp:2, w:0, d:1, l:1, gf:4, ga:6, pts:1},
-    {abbr:'SLA', team:'Slavia Prague', gp:3, w:0, d:1, l:2, gf:4, ga:7, pts:1},
-    {abbr:'INT', team:'Internazionale', gp:2, w:0, d:0, l:2, gf:4, ga:6, pts:0},
-    {abbr:'LASK', team:'LASK Linz', gp:2, w:0, d:0, l:2, gf:3, ga:7, pts:0},
-    {abbr:'POR', team:'FC Porto', gp:3, w:0, d:0, l:3, gf:2, ga:6, pts:0},
-    {abbr:'LIL', team:'Lille', gp:2, w:0, d:0, l:2, gf:2, ga:6, pts:0},
-    {abbr:'GS', team:'Galatasaray', gp:2, w:0, d:0, l:2, gf:2, ga:7, pts:0},
-    {abbr:'SLO', team:'Slovan Bratislava', gp:3, w:0, d:0, l:3, gf:1, ga:13, pts:0},
+    {abbr:'RMA', team:'Real Madrid', gp:5, w:5, d:0, l:0, gf:18, ga:8, pts:15},
+    {abbr:'PSG', team:'Paris Saint-Germain', gp:5, w:4, d:1, l:0, gf:22, ga:7, pts:13},
+    {abbr:'COM', team:'Como', gp:5, w:4, d:0, l:1, gf:20, ga:6, pts:12},
+    {abbr:'BAR', team:'Barcelona', gp:5, w:4, d:0, l:1, gf:18, ga:7, pts:12},
+    {abbr:'LIV', team:'Liverpool', gp:5, w:4, d:0, l:1, gf:17, ga:10, pts:12},
+    {abbr:'BET', team:'Real Betis', gp:5, w:4, d:0, l:1, gf:10, ga:6, pts:12},
+    {abbr:'ARS', team:'Arsenal', gp:5, w:3, d:2, l:0, gf:9, ga:4, pts:11},
+    {abbr:'MCI', team:'Manchester City', gp:5, w:3, d:1, l:1, gf:14, ga:9, pts:10},
+    {abbr:'SCP', team:'Sporting CP', gp:5, w:3, d:1, l:1, gf:10, ga:6, pts:10},
+    {abbr:'BVB', team:'Borussia Dortmund', gp:5, w:3, d:1, l:1, gf:8, ga:6, pts:10},
+    {abbr:'AVL', team:'Aston Villa', gp:5, w:3, d:0, l:2, gf:12, ga:7, pts:9},
+    {abbr:'INT', team:'Internazionale', gp:5, w:3, d:0, l:2, gf:10, ga:6, pts:9},
+    {abbr:'BRU', team:'Club Brugge', gp:5, w:3, d:0, l:2, gf:11, ga:10, pts:9},
+    {abbr:'GS', team:'Galatasaray', gp:5, w:3, d:0, l:2, gf:9, ga:9, pts:9},
+    {abbr:'BAY', team:'Bayern Munich', gp:5, w:2, d:2, l:1, gf:13, ga:7, pts:8},
+    {abbr:'FEN', team:'Fenerbahçe', gp:5, w:2, d:2, l:1, gf:7, ga:11, pts:8},
+    {abbr:'VFB', team:'VfB Stuttgart', gp:5, w:2, d:1, l:2, gf:7, ga:6, pts:7},
+    {abbr:'ATM', team:'Atlético Madrid', gp:5, w:2, d:1, l:2, gf:6, ga:5, pts:7},
+    {abbr:'MUN', team:'Manchester United', gp:5, w:2, d:1, l:2, gf:10, ga:10, pts:7},
+    {abbr:'BOD', team:'Bodø/Glimt', gp:5, w:2, d:1, l:2, gf:5, ga:9, pts:7},
+    {abbr:'LASK', team:'LASK Linz', gp:5, w:2, d:0, l:3, gf:10, ga:10, pts:6},
+    {abbr:'POR', team:'FC Porto', gp:5, w:2, d:0, l:3, gf:7, ga:7, pts:6},
+    {abbr:'RBL', team:'RB Leipzig', gp:5, w:2, d:0, l:3, gf:8, ga:12, pts:6},
+    {abbr:'VIL', team:'Villarreal', gp:5, w:2, d:0, l:3, gf:9, ga:14, pts:6},
+    {abbr:'ROM', team:'AS Roma', gp:5, w:1, d:2, l:2, gf:12, ga:10, pts:5},
+    {abbr:'SHK', team:'Shakhtar Donetsk', gp:5, w:1, d:1, l:3, gf:4, ga:5, pts:4},
+    {abbr:'VIK', team:'Viking FK', gp:5, w:1, d:1, l:3, gf:9, ga:12, pts:4},
+    {abbr:'NAP', team:'Napoli', gp:5, w:1, d:1, l:3, gf:8, ga:13, pts:4},
+    {abbr:'LIL', team:'Lille', gp:5, w:1, d:1, l:3, gf:6, ga:11, pts:4},
+    {abbr:'PSV', team:'PSV Eindhoven', gp:5, w:1, d:1, l:3, gf:4, ga:9, pts:4},
+    {abbr:'AEK', team:'AEK Athens', gp:5, w:1, d:0, l:4, gf:5, ga:12, pts:3},
+    {abbr:'FEY', team:'Feyenoord', gp:5, w:1, d:0, l:4, gf:4, ga:12, pts:3},
+    {abbr:'SAB', team:'Sabah FK', gp:5, w:1, d:0, l:4, gf:5, ga:14, pts:3},
+    {abbr:'LEN', team:'Lens', gp:5, w:1, d:0, l:4, gf:5, ga:19, pts:3},
+    {abbr:'SLA', team:'Slavia Prague', gp:5, w:0, d:1, l:4, gf:5, ga:10, pts:1},
+    {abbr:'SLO', team:'Slovan Bratislava', gp:5, w:0, d:0, l:5, gf:1, ga:19, pts:0},
   ]},
   epl: {label:'Premier League', zones:[[1,4,'Champions League'],[5,5,'Europa League'],[18,20,'Relegation']], rows:[
     {abbr:'MCI', team:'Manchester City', gp:7, w:7, d:0, l:0, gf:19, ga:7, pts:21},
@@ -1884,26 +2037,26 @@ const FOOTBALL_STANDINGS = {
     {abbr:'SUN', team:'Sunderland', gp:7, w:1, d:1, l:5, gf:6, ga:14, pts:4},
   ]},
   laliga: {label:'La Liga', zones:[[1,5,'Champions League'],[6,6,'Europa League'],[7,7,'Conference League'],[10,10,'Europa League'],[18,20,'Relegation']], rows:[
-    {abbr:'BAR', team:'Barcelona', gp:9, w:9, d:0, l:0, gf:39, ga:9, pts:27},
-    {abbr:'ATM', team:'Atlético Madrid', gp:9, w:7, d:1, l:1, gf:19, ga:8, pts:22},
-    {abbr:'RMA', team:'Real Madrid', gp:9, w:7, d:0, l:2, gf:23, ga:9, pts:21},
-    {abbr:'BET', team:'Real Betis', gp:9, w:6, d:1, l:2, gf:16, ga:14, pts:19},
-    {abbr:'SOC', team:'Real Sociedad', gp:9, w:5, d:1, l:3, gf:17, ga:17, pts:16},
-    {abbr:'SEV', team:'Sevilla', gp:9, w:4, d:2, l:3, gf:14, ga:16, pts:14},
-    {abbr:'ALA', team:'Alavés', gp:9, w:3, d:2, l:4, gf:13, ga:10, pts:11},
-    {abbr:'CEL', team:'Celta Vigo', gp:9, w:2, d:5, l:2, gf:10, ga:7, pts:11},
-    {abbr:'DEP', team:'Deportivo', gp:9, w:2, d:5, l:2, gf:13, ga:12, pts:11},
-    {abbr:'OSA', team:'Osasuna', gp:9, w:3, d:2, l:4, gf:10, ga:18, pts:11},
-    {abbr:'ATH', team:'Athletic Club', gp:7, w:2, d:3, l:2, gf:7, ga:6, pts:9},
-    {abbr:'VIL', team:'Villarreal', gp:9, w:2, d:3, l:4, gf:13, ga:13, pts:9},
-    {abbr:'RAY', team:'Rayo Vallecano', gp:8, w:2, d:3, l:3, gf:12, ga:17, pts:9},
-    {abbr:'GET', team:'Getafe', gp:9, w:2, d:3, l:4, gf:5, ga:11, pts:9},
-    {abbr:'ESP', team:'Espanyol', gp:9, w:2, d:2, l:5, gf:11, ga:12, pts:8},
-    {abbr:'RAC', team:'Racing Santander', gp:9, w:2, d:2, l:5, gf:13, ga:25, pts:8},
-    {abbr:'LEV', team:'Levante', gp:8, w:1, d:4, l:3, gf:12, ga:16, pts:7},
-    {abbr:'ELC', team:'Elche', gp:9, w:1, d:4, l:4, gf:11, ga:17, pts:7},
-    {abbr:'VAL', team:'Valencia', gp:9, w:1, d:3, l:5, gf:6, ga:15, pts:6},
-    {abbr:'MAL', team:'Málaga', gp:9, w:0, d:4, l:5, gf:6, ga:18, pts:4},
+    {abbr:'BAR', team:'Barcelona', gp:13, w:12, d:0, l:1, gf:51, ga:15, pts:36},
+    {abbr:'RMA', team:'Real Madrid', gp:13, w:11, d:0, l:2, gf:33, ga:11, pts:33},
+    {abbr:'ATM', team:'Atlético Madrid', gp:13, w:10, d:1, l:2, gf:26, ga:10, pts:31},
+    {abbr:'BET', team:'Real Betis', gp:13, w:8, d:3, l:2, gf:21, ga:16, pts:27},
+    {abbr:'SOC', team:'Real Sociedad', gp:13, w:7, d:1, l:5, gf:23, ga:23, pts:22},
+    {abbr:'SEV', team:'Sevilla', gp:13, w:5, d:4, l:4, gf:18, ga:20, pts:19},
+    {abbr:'RAC', team:'Racing Santander', gp:13, w:5, d:2, l:6, gf:20, ga:32, pts:17},
+    {abbr:'ATH', team:'Athletic Club', gp:12, w:4, d:4, l:4, gf:15, ga:12, pts:16},
+    {abbr:'ALA', team:'Alavés', gp:13, w:4, d:4, l:5, gf:18, ga:18, pts:16},
+    {abbr:'VIL', team:'Villarreal', gp:13, w:4, d:3, l:6, gf:19, ga:18, pts:15},
+    {abbr:'ESP', team:'Espanyol', gp:13, w:4, d:3, l:6, gf:14, ga:14, pts:15},
+    {abbr:'DEP', team:'Deportivo', gp:13, w:3, d:6, l:4, gf:16, ga:17, pts:15},
+    {abbr:'OSA', team:'Osasuna', gp:13, w:4, d:3, l:6, gf:13, ga:23, pts:15},
+    {abbr:'CEL', team:'Celta Vigo', gp:13, w:2, d:7, l:4, gf:11, ga:12, pts:13},
+    {abbr:'LEV', team:'Levante', gp:13, w:2, d:6, l:5, gf:17, ga:22, pts:12},
+    {abbr:'RAY', team:'Rayo Vallecano', gp:12, w:3, d:3, l:6, gf:15, ga:22, pts:12},
+    {abbr:'VAL', team:'Valencia', gp:13, w:3, d:3, l:7, gf:9, ga:20, pts:12},
+    {abbr:'GET', team:'Getafe', gp:13, w:3, d:3, l:7, gf:8, ga:21, pts:12},
+    {abbr:'ELC', team:'Elche', gp:13, w:2, d:5, l:6, gf:15, ga:21, pts:11},
+    {abbr:'MAL', team:'Málaga', gp:13, w:0, d:5, l:8, gf:9, ga:24, pts:5},
   ]},
 };
 const NFL_STANDINGS = [
@@ -4531,6 +4684,21 @@ const ARTICLES = [
     ],
     related:'andreeva-stuns-sabalenka-wta-finals',
   },
+  {id:'barca-villarreal-sabah-comeback', sport:'football', league:'La Liga', cat:'recap',
+    headline:'Two Down, Then Five Straight: Barça Turn a Villarreal Scare Into a Three-Point Lead',
+    dek:'Barcelona trailed 2-0 inside seven minutes at Camp Nou and won 3-2, then strolled to a 4-1 Champions League win in Baku. Five wins in a row, top of La Liga, and Koundé, García and Olmo all back on the pitch.',
+    byline:'Clutch Room Football Desk', mins:5, time:'Nov 27, 2026',
+    qa:[['What were the scores?','Barcelona 3, Villarreal 2 in La Liga at Spotify Camp Nou on Nov 22, then Sabah FK 1, Barcelona 4 in the Champions League at Baku Olympic Stadium on Nov 25.'],
+        ['Where does that leave Barcelona?','Top of La Liga on 36 points from 13 games (12 wins, one defeat), three clear of Real Madrid, and fourth in the Champions League league phase on 12 points from five games.']],
+    body:[
+      'For seven minutes on Sunday it looked like Barcelona\'s run was about to end. Tajon Buchanan curled one in from outside the box in the 5th minute, and two minutes later Tani Oluwaseyi finished a fast break set up by Alberto Moleiro. When Lamine Yamal hit the post with a penalty in the 23rd minute, Camp Nou went quiet and Villarreal took a 2-0 lead into half-time.',
+      'The second half was all Barcelona. Gerard Martín headed in a Pedri corner in the 57th minute, Fermín López levelled four minutes later from a Yamal pass, and in the 67th minute Pau Navarro turned the ball into his own net for 3-2. Barcelona finished with 30 shots to Villarreal\'s four and 70% of the ball. Fermín was sent off with 15 minutes left and Navarro picked up a second yellow in stoppage time, but the lead held.',
+      'There was good news beyond the scoreline too. Eric García played until the 84th minute, Dani Olmo came on in the 68th and Jules Koundé replaced García late on — all three had been on the injury list.',
+      'Wednesday in Baku was far simpler. Anthony Gordon scored in the 31st and 51st minutes, Karim Adeyemi made it three from an Alejandro Balde assist, and Gabriel Jesus tapped in the fourth from a corner on the hour. Joy-Lance Mickels pulled one back for Sabah after a VAR check. The only worry was Balde, who went off injured in the 64th minute.',
+      'That is five straight wins since the Clásico defeat. Barcelona sit top of La Liga on 36 points, three ahead of Real Madrid, and fourth in the Champions League table on 12 points with three league-phase games to play.',
+    ],
+    related:'ucl-md4-tuesday-recap',
+  },
 ];
 
 /* ---------------- insider wire (illustrative — credits real outlets, not fabricated individual quotes) ---------------- */
@@ -5264,6 +5432,7 @@ function masthead(ctx){
       <div class="nav-divider"></div>
       <div class="nav-icons">
         <span class="icon-btn" id="searchBtn" role="button" tabindex="0" aria-label="Search articles" aria-haspopup="true" aria-expanded="false" onclick="toggleSearch(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${ICON_SEARCH}</span>
+        <a class="g-btn" href="#/sport/nfl">Live scores <span aria-hidden="true">↗</span></a>
         <div class="search-panel" id="searchPanel" hidden>
           <input type="text" id="searchInput" class="search-input" placeholder="Search articles…" aria-label="Search articles" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" autocomplete="off" oninput="performSearch(this.value)" onkeydown="searchKeydown(event)">
           <div class="search-results" id="searchResults" role="listbox"></div>
@@ -5434,6 +5603,121 @@ function footer(){
   </div></footer>`;
 }
 
+/* Editor-picked lead story for the homepage hero. null = auto (hottest sport's best story). */
+const FEATURED_ID = 'barca-villarreal-sabah-comeback';
+/* Real photography per article (official club/league photos). Articles without one get a
+   typographic sport cover instead of an empty placeholder. */
+const ARTICLE_IMG = {
+  'barca-villarreal-sabah-comeback':{src:'assets/photos/yamal.jpg', pos:'50% 18%', hero:'64% 18%'},
+  'ucl-md4-tuesday-recap':{src:'assets/photos/raphinha.jpg', pos:'50% 18%'},
+  'ucl-md3-tuesday-recap':{src:'assets/photos/yamal.jpg', pos:'50% 18%'},
+  'weekend-roundup-europe':{src:'assets/photos/gavi.jpg', pos:'50% 18%'},
+  // ESPN athlete cutouts on team colours
+  'atp-finals-2026-draw':{src:'assets/photos/alcaraz.png', cut:true, bg:'#3B5A2A'},
+  'f1-saopaulo-race-analysis':{src:'assets/photos/verstappen.png', cut:true, bg:'#1B2A5C'},
+  'f1-saopaulo-race-recap':{src:'assets/photos/norris.png', cut:true, bg:'#E8761A'},
+  'f1-saopaulo-qualifying-recap':{src:'assets/photos/norris.png', cut:true, bg:'#2A2A2E'},
+  // club crests on club colours for match stories
+  'manutd-astonvilla-mw10-recap':{crests:['MUN','AVL'], bg:'#8F1B16'},
+  'manutd-astonvilla-mw10-analysis':{crests:['MUN'], bg:'#5C0F0C'},
+  'epl-mw10-sunday-recap':{crests:['LIV','CRY'], bg:'#7A0E1A'},
+  'ucl-md4-cunha-analysis':{crests:['MUN','ROM'], bg:'#8F1B16'},
+  'carrick-pressure-analysis':{crests:['MUN'], bg:'#5C0F0C'},
+  'liverpool-arsenal-recap':{crests:['ARS','LIV'], bg:'#0B2347'},
+  'arsenal-title-race-analysis':{crests:['ARS'], bg:'#8F1018'},
+};
+const SPORT_COVER = {
+  football:'#13265E', nfl:'#3A2614', mlb:'#5A0F12', tennis:'#2F3D12', padel:'#163A2E',
+  basketball:'#5A2A0E', f1:'#1E1E22', ufc:'#2A1416', boxing:'#4A0F0E', cricket:'#0F3B2E',
+};
+function gMedia(a){
+  const im = ARTICLE_IMG[a.id];
+  if(im && im.cut) return `<div class="g-media cut" style="background:${im.bg}"><img src="${im.src}" alt="" loading="lazy"></div>`;
+  if(im && im.crests) return `<div class="g-media crest" style="background:${im.bg}">${im.crests.map(c=>{const l=teamLogo('football',c);return l?`<img src="${l}" alt="" loading="lazy">`:''}).join('')}</div>`;
+  if(im) return `<div class="g-media"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></div>`;
+  const sp = sportById(a.sport);
+  return `<div class="g-media" style="background:${SPORT_COVER[a.sport]||'#0F0F0F'}"><div class="g-cover">
+    <span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span>
+    <span><span class="nm">${sp.name}</span><br><span class="lg">${a.league||({recap:'Recap',analysis:'Analysis',preview:'Preview',debate:'Debate'})[a.cat]||''}</span></span>
+  </div></div>`;
+}
+function gStoryCard(a){
+  const sp = sportById(a.sport);
+  return `<a class="g-card" href="#/article/${a.id}" data-sport="${a.sport}">
+    ${gMedia(a)}
+    <span class="g-eyebrow">${a.league||sp.name} · ${a.mins} min read</span>
+    <span class="ttl">${a.headline}</span>
+    <span class="by">By ${a.byline.replace(/^Clutch Room /,'the ')}</span>
+  </a>`;
+}
+function gFilterStories(sport, btn){
+  document.querySelectorAll('.g-tab').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  let shown=0;
+  document.querySelectorAll('#g-stories .g-card').forEach(c=>{
+    const ok = sport==='all' || c.dataset.sport===sport;
+    const vis = ok && shown<9;
+    c.style.display = vis ? '' : 'none';
+    if(vis) shown++;
+  });
+}
+/* Latest NFL week with any finished or live game: real scores for the black band. */
+function gScoresBand(){
+  const fx = FIXTURES.nfl;
+  if(!fx) return '';
+  const weeks = fx.weeks;
+  let wk = [...weeks].reverse().find(w=>w.games.some(g=>g.status.indexOf('FINAL')===0)) || weeks[weeks.length-1];
+  const live = g => /LIVE|Q[1-4]|HALF/i.test(g.status);
+  const games = [...wk.games].sort((a,b)=>{
+    const r = g => live(g)?0 : g.status.indexOf('FINAL')===0?1 : 2;
+    return r(a)-r(b);
+  }).slice(0,4);
+  const row = (abbr, pts, win, played) => {
+    const logo = teamLogo('nfl', abbr);
+    return `<div class="tm ${win?'w':''}"><span class="nm">${logo?`<img src="${logo}" alt="" loading="lazy">`:''}${abbr}</span><span class="pt ${played?'':'na'}">${played?pts:'—'}</span></div>`;
+  };
+  return `<section class="g-band"><div class="wrap">
+    <div class="g-head">
+      <div><span class="g-eyebrow">02 / Scores</span><h2>${wk.week.split('·')[0].trim()}, NFL.</h2></div>
+      <a class="g-btn on-dark" href="#/sport/nfl">Full schedule <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="g-scores">${games.map(g=>{
+      const played = !!g.score;
+      const [ap,hp] = played ? g.score.split('-').map(Number) : [null,null];
+      const isLive = live(g);
+      return `<div class="g-score">
+        <span class="st ${isLive?'live':''}">${isLive?'<span class="pip" style="width:6px;height:6px;border-radius:50%;background:#E2453B"></span>':''}${g.status}</span>
+        ${row(g.away, ap, played && ap>hp, played)}
+        ${row(g.home, hp, played && hp>ap, played)}
+      </div>`;
+    }).join('')}</div>
+  </div></section>`;
+}
+/* Floating hero cards: club context for a Barça lead, otherwise the hero sport's latest results. */
+function gHeroCards(hero){
+  const txt = (hero.headline+' '+(hero.dek||'')).toLowerCase();
+  if(hero.sport==='football' && /barcelona|barça|barca/.test(txt) && FOOTBALL_STANDINGS.laliga){
+    const ll = FOOTBALL_STANDINGS.laliga.rows, li = ll.findIndex(r=>r.abbr==='BAR');
+    const uc = FOOTBALL_STANDINGS.ucl && FOOTBALL_STANDINGS.ucl.rows, ui = uc ? uc.findIndex(r=>r.abbr==='BAR') : -1;
+    const ord = n => n+(['th','st','nd','rd'][((n%100-20)%10+10)%10>3||[11,12,13].includes(n%100)?0:n%10]||'th');
+    const out = TEAM_INJURIES.BAR ? TEAM_INJURIES.BAR.filter(p=>p.status==='Out').length : 0;
+    const dbt = TEAM_INJURIES.BAR ? TEAM_INJURIES.BAR.filter(p=>p.status==='Doubtful').length : 0;
+    const cards = [];
+    if(li>=0){ const r=ll[li]; cards.push(`<a class="g-fcard" href="#/football-team/BAR"><span class="lbl">La Liga · Table</span><span class="row"><span class="big">${ord(li+1)}</span><span class="sm">${r.pts} pts · ${r.w}–${r.d}–${r.l}</span></span></a>`); }
+    if(ui>=0){ const r=uc[ui]; cards.push(`<a class="g-fcard navy" href="#/sport/football"><span class="lbl">Champions League</span><span class="row"><span class="big">${ord(ui+1)}</span><span class="sm">${r.pts} pts</span></span></a>`); }
+    if(out) cards.push(`<a class="g-fcard club" href="#/football-team/BAR"><span class="lbl">Injury list</span><span class="big">${out}</span><span class="sm">players out${dbt?` · ${dbt} doubtful`:''}</span></a>`);
+    return cards.join('');
+  }
+  const g = GAMES[hero.sport];
+  if(!g || !g.games.length) return '';
+  return g.games.slice(0,2).map((x,i)=>{
+    const sc = (t,s)=> `${t.abbr}${s!==undefined?' '+s:''}`;
+    const as = x.away_score!==undefined ? x.away_score : x.away.record;
+    const hs = x.home_score!==undefined ? x.home_score : x.home.record;
+    const live = x.status && /^LIVE/i.test(x.status);
+    return `<a class="g-fcard ${i?'navy':''}" href="#/sport/${hero.sport}"><span class="lbl ${live?'live':''}">${x.status}</span><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em;line-height:1.2">${sc(x.away,as)} — ${sc(x.home,hs)}</span></a>`;
+  }).join('');
+}
+
 function renderHome(){
   const debate = ARTICLES.find(a=>a.cat==='debate' && a.sport==='football');
   const ranked = [...SPORTS].sort((a,b)=>b.heat-a.heat);
@@ -5446,8 +5730,7 @@ function renderHome(){
     const recaps = forSport.filter(a=>a.cat==='recap');
     return recaps.length ? recaps[recaps.length-1] : forSport[0];
   };
-  // Hero always tracks the hottest sport's best available current story (analysis piece
-  // preferred over a quick recap) instead of a hardcoded id that goes stale as news moves on.
+  // Hero: editor pick if set, else the hottest sport's best current story (analysis preferred).
   const heroFor = (sportId) => {
     const forSport = ARTICLES.filter(a=>a.sport===sportId);
     const analyses = forSport.filter(a=>a.cat==='analysis');
@@ -5456,9 +5739,13 @@ function renderHome(){
     if(recaps.length) return recaps[recaps.length-1];
     return forSport[0];
   };
-  let hero = null;
-  for(const s of ranked){ hero = heroFor(s.id); if(hero) break; }
+  let hero = FEATURED_ID ? articleById(FEATURED_ID) : null;
+  if(!hero) for(const s of ranked){ hero = heroFor(s.id); if(hero) break; }
   const forTake = debate.takes.find(t=>t.side==='for');
+  const heroImg = (ARTICLE_IMG[hero.id] && !ARTICLE_IMG[hero.id].cut && !ARTICLE_IMG[hero.id].crests) ? ARTICLE_IMG[hero.id] : null;
+
+  const latest = [...ARTICLES].reverse().filter(a=>a.id!==hero.id && a.cat!=='debate');
+  const tabSports = SPORTS.filter(s=>latest.some(a=>a.sport===s.id)).sort((a,b)=>b.heat-a.heat).slice(0,7);
 
   const sportTileHtml = (s,i) => {
     const peek = peekFor(s.id);
@@ -5478,14 +5765,35 @@ function renderHome(){
   return `
   ${masthead({sport:null})}
   <main class="wrap">
-    <a class="hero-main" href="#/article/${hero.id}" style="display:block;margin-top:28px;">
-      <span class="hero-kicker">Top Story · ${sportById(hero.sport).name}</span>
-      <h1>${hero.headline}</h1>
-      <p class="hero-dek">${hero.dek}</p>
-      <div class="hero-meta">${hero.byline} · ${hero.time} · ${hero.mins} min read</div>
-    </a>
+    <section class="g-hero ${heroImg?'':'no-photo'}">
+      ${heroImg ? `<img class="g-hero-img" src="${heroImg.src}" alt="" style="object-position:${heroImg.hero||'64% 18%'}">` : ''}
+      <div class="g-hero-body">
+        <span class="g-eyebrow"><span class="pip"></span>Featured · ${hero.league||sportById(hero.sport).name}</span>
+        <h1>${hero.headline}</h1>
+        <p>${hero.dek}</p>
+        <span class="g-meta">${hero.byline} · ${hero.mins} min read · ${hero.time}</span>
+        <a class="g-btn light" href="#/article/${hero.id}">Read story <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="g-float">${gHeroCards(hero)}</div>
+    </section>
 
-    <div class="bento-head"><h2>What's Happening Right Now</h2><span class="sub">Ranked by heat, not alphabet — ${primary.length} sports leading</span></div>
+    <div class="g-head">
+      <div><span class="g-eyebrow">01 / Latest</span><h2>What's happening now.</h2></div>
+      <a class="g-btn ghost" href="#/sports-news">All stories <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="g-tabs" role="group" aria-label="Filter stories by sport">
+      <button class="g-tab on" aria-pressed="true" onclick="gFilterStories('all',this)">All</button>
+      ${tabSports.map(s=>`<button class="g-tab" aria-pressed="false" onclick="gFilterStories('${s.id}',this)">${s.name}</button>`).join('')}
+    </div>
+    <div class="g-grid" id="g-stories">
+      ${latest.map((a,i)=>gStoryCard(a).replace('class="g-card"', `class="g-card"${i>=9?' style="display:none"':''}`)).join('')}
+    </div>
+  </main>
+
+  ${gScoresBand()}
+
+  <main class="wrap">
+    <div class="bento-head"><div><span class="g-eyebrow">03 / Every sport</span><h2 style="margin-top:14px">Ranked by heat, not alphabet.</h2></div><span class="sub">${primary.length} sports leading right now</span></div>
     <div class="bento">
       ${primary.map((s,i)=>sportTileHtml(s,i)).join('')}
     </div>
@@ -5506,7 +5814,7 @@ function renderHome(){
       </a>
     </div>
 
-    <div class="bento-head"><h2>Insider Wire</h2><span class="sub">Beat reporter notes, continuously tracked</span></div>
+    <div class="bento-head"><div><span class="g-eyebrow">04 / Insider wire</span><h2 style="margin-top:14px">Beat notes, tracked.</h2></div></div>
     <div class="wire">${INSIDER.map(insiderCard).join('')}</div>
   </main>
   ${footer()}`;
@@ -5849,14 +6157,8 @@ const TEAM_INJURIES = {
       status:'Out', returnText:'Expected back Nov 16, 2026', photo:'assets/players/andreas-christensen.jpg'},
     {name:'Xavi Espart', position:'Right-back', age:19, reason:'Injury to the ankle', since:'26/10/2026', expectedReturn:'12/12/2026', missed:8,
       status:'Out', returnText:'Expected back mid-Dec 2026', photo:'assets/players/xavi-espart.jpg'},
-    {name:'Eric García', position:'Centre-back', age:25, reason:'Hamstring injury', since:'17/10/2026', expectedReturn:'16/11/2026', missed:6,
-      status:'Out', returnText:'Expected back Nov 16, 2026', photo:'assets/players/eric-garcia.jpg'},
-    {name:'Jules Koundé', position:'Right-back', age:27, reason:'Ankle sprain', since:'18/10/2026', expectedReturn:'16/11/2026', missed:5,
-      status:'Doubtful', returnText:'Targeting late November 2026', photo:'assets/players/jules-kounde.jpg'},
     {name:'Rodri', position:'Defensive midfield', age:30, reason:'Hamstring injury', since:'03/11/2026', expectedReturn:'01/12/2026', missed:5,
       status:'Out', returnText:'Expected back Dec 1, 2026', photo:'assets/players/rodri.jpg'},
-    {name:'Dani Olmo', position:'Attacking midfield', age:28, reason:'Adductor tear', since:'21/10/2026', expectedReturn:'16/11/2026', missed:4,
-      status:'Doubtful', returnText:'Possible return Nov 22 vs Villarreal', photo:'assets/players/dani-olmo.jpg'},
   ],
 };
 function renderTeamInjuries(abbr){

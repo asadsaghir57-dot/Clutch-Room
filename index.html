@@ -1093,6 +1093,25 @@ footer{margin-top:96px;}
   .g-head{margin-top:64px;}
   .g-band{margin-top:64px;}
 }
+
+/* hub rails in G */
+.g-rail .g-head{margin-top:72px;}
+.g-rail:first-of-type .g-head{margin-top:56px;}
+.g-quiet{margin:56px 0 24px;font-size:18px;color:var(--muted);max-width:52ch;}
+.g-capped > .g-card:nth-child(n+7){display:none;}
+.g-more{margin-top:36px;cursor:pointer;font:inherit;}
+.fx-earlier{margin:18px 0 8px;}
+.fx-earlier>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font-family:var(--g-sans);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border:1.5px solid var(--ink);}
+.fx-earlier>summary::-webkit-details-marker{display:none;}
+.fx-earlier>summary::after{content:'↓';}
+.fx-earlier[open]>summary::after{content:'↑';}
+/* section heads in G (standings, divisions, competitions, rails) */
+.div-section{margin-top:72px;padding-top:0;border-top:0;}
+.div-section-head{flex-direction:column-reverse;align-items:flex-start;gap:12px;margin-bottom:26px;}
+.div-section-head h3,.rail-head h3{font-family:var(--g-sans);text-transform:none;font-weight:700;letter-spacing:-0.03em;line-height:1.02;font-size:clamp(28px,3.2vw,40px);}
+.div-section-head .sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);}
+.rail-head{margin:56px 0 22px;}
+.scorebar-context{max-width:340px;overflow:hidden;text-overflow:ellipsis;font-family:var(--g-sans);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;}
 </style>
 </head>
 <body>
@@ -1103,7 +1122,7 @@ footer{margin-top:96px;}
 const SPORTS = [
   {id:'football', name:'Football', accent:'court', heat:92,
     headline:'Liverpool Thrash 10-Man United 4-0 in Pochettino\'s First Game as Arsenal Are Held at Newcastle',
-    status:'Premier League MW11: Liverpool 4-0 Man Utd · Newcastle 2-2 Arsenal · Chelsea 1-4 Leeds',
+    status:'Premier League MW11: Liverpool 4-0 Man Utd · Newcastle 2-2 Arsenal · Chelsea 1-4 Leeds', deep:'full',
     sub:'Premier League · Champions League · La Liga',
     leagues:['All','Champions League','Premier League','La Liga'], live:false},
   {id:'mlb', name:'MLB', accent:'court', heat:20,
@@ -1119,11 +1138,11 @@ const SPORTS = [
     headline:'Qualifiers Manu Aragón and Albert Roglán Stun No. 4 Seeds Di Nenno/Navarro at the Dubai P1, Lucky Losers Gonzalez/García Also Reach the Round of 16',
     status:'DUBAI P1, DAY 3 (ROUND OF 16): QUALIFIERS MANU ARAGÓN AND ALBERT ROGLÁN\'S RUN ENDS, BEATEN 7-6, 6-3 BY FLAVIO ABBATE AND FRANCO DAL BIANCO — NO. 2 SEEDS JUAN LEBRÓN AND LEO AUGSBURGER BEAT VÍCTOR RUIZ AND FACUNDO LÓPEZ 6-2, 6-4 TO REACH THE QUARTERFINALS — THE REST OF THE ROUND OF 16 CONTINUES AT HAMDAN SPORTS COMPLEX, INCLUDING JUAN TELLO/MAXI ARCE VS. EDU ALONSO/AIMAR GOÑI · DAY 2: ARAGÓN AND ROGLÁN PULLED OFF THE BIGGEST UPSET OF THE WEEK IN THE ROUND OF 32, LOSING THE FIRST SET 6-0 TO NO. 4 SEEDS PAQUITO NAVARRO AND MARTÍN DI NENNO BEFORE RALLYING TO WIN 0-6, 6-4, 6-2 — LUCKY LOSERS MARCOS GONZÁLEZ AND DIEGO GARCÍA, WHO ENTERED THE MAIN DRAW AFTER THE TAPIA/COELLO WITHDRAWAL, SAVE THREE MATCH POINTS AND COME BACK FROM 3-6 DOWN IN A DECIDING-SET TIEBREAK TO BEAT ALEX CHOZAS AND JUANI RUBINI 6-4, 3-6, 7-6, SETTING UP A ROUND OF 16 MEETING WITH GONZA ALFONSO AND TINO LIBAAK (WHO BEAT AGUIRRE/LIJÓ 6-3, 6-4) — NO. 2 SEEDS JUAN LEBRÓN AND LEO AUGSBURGER, NOW THE HIGHEST-RANKED PAIR LEFT IN THE DRAW AFTER THE WITHDRAWALS OF TAPIA/COELLO AND GALÁN/CHINGOTTO, COME FROM A SET DOWN TO BEAT CASTAÑO/HERNÁNDEZ 4-6, 6-3, 6-3; FRANCO STUPACZUK AND JON SANZ, THE TOP SEEDS LEFT IN THE TOP HALF, ADVANCE WHEN AYATS/CHAMERO RETIRE AT 6-3, 5-1 · DAY 1: QUALIFIERS LORENA RUFO AND VICTORIA IGLESIAS UPSET NO. 8 SEEDS OSORO/IGLESIAS 6-3, 2-6, 6-2 · ROUND OF 16 THURSDAY, FINALS SUNDAY, HAMDAN SPORTS COMPLEX · ARTURO COELLO AND AGUSTÍN TAPIA ROUTED FIRST-TIME FINALISTS TELLO/ARCE 6-1, 6-1 IN THE KUWAIT MAJOR FINAL — THEIR 13TH TITLE OF THE SEASON, SEALING THE WORLD NO. 1 RANKING FOR A FOURTH CONSECUTIVE YEAR', deep:'light', sub:'Premier Padel tour'},
   {id:'basketball', name:'Basketball', accent:'away', heat:63,
-    headline:'Trail Blazers Complete Two-Game Sweep of Thunder, Win Rematch 118-108',
-    status:'TRAIL BLAZERS BEAT OKLAHOMA CITY 118-108 AT THE MODA CENTER TO COMPLETE A TWO-GAME SWEEP OF THE THUNDER — DENI AVDIJA SCORES 28 AND DAMIAN LILLARD ADDS 18 AS PORTLAND IMPROVES TO 8-3, OKC FALLS TO 8-4 · ELSEWHERE NOV 11: WEMBANYAMA (32/9/5 BLK) LEADS SAN ANTONIO (10-2) PAST CHICAGO, DONČIĆ (32) LEADS THE LAKERS (11-2) PAST MILWAUKEE, TATUM (24/7/8) LEADS BOSTON (10-2) PAST TORONTO, AND HOUSTON OUTLASTS GOLDEN STATE 115-108 WITH STEPHEN CURRY LEAVING EARLY WITH AN INJURY · MONDAY: PORTLAND BEAT OKLAHOMA CITY 123-103 AT HOME, THE THUNDER\'S THIRD LOSS OF THE SEASON AFTER THEY RAN OFF FOUR STRAIGHT WINS FOLLOWING EARLIER LOSSES AT DALLAS AND HOUSTON', deep:'light', sub:'NBA', live:false},
+    headline:'Wembanyama Scores 44 but Avdija\'s 33 Lift Blazers Past Spurs 116-111',
+    status:'Nov 25: POR 116-111 SA · MIN 113-106 OKC · NY 121-102 CLE · PHI 111-104 MIA', deep:'light', sub:'NBA', live:false},
   {id:'f1', name:'F1', accent:'away', heat:93,
-    headline:'Lando Norris Wins a Wet São Paulo Grand Prix as Mercedes Clinch the 2026 Constructors\' Title',
-    status:'LANDO NORRIS TAKES POLE AND WINS A WET-DRY-WET SÃO PAULO GRAND PRIX AT INTERLAGOS BY 14.602S, HIS THIRD WIN OF THE SEASON, WITH MAX VERSTAPPEN CHARGING FROM 21ST ON THE GRID TO FINISH SECOND AND ISACK HADJAR COMPLETING THE PODIUM IN 3RD FOR RED BULL — GEORGE RUSSELL AND KIMI ANTONELLI\'S FOURTH- AND FIFTH-PLACE FINISHES CLINCH MERCEDES THE 2026 CONSTRUCTORS\' CHAMPIONSHIP · ANTONELLI HAD ALREADY SEALED THE DRIVERS\' TITLE IN MEXICO CITY, BECOMING F1\'S YOUNGEST-EVER WORLD CHAMPION AT 20 · NEXT UP: THE LAS VEGAS GRAND PRIX, NOV 19-21 (NO SPRINT) · 2027 SEAT NEWS: HAAS SIGNS RAFAEL CÂMARA FOR ITS VACANT SEAT; MCLAREN KEEPS RESERVE DRIVER LEONARDO FORNAROLI ON STANDBY FOR 2027 PLUS A WEC HYPERCAR SEAT AT LE MANS', deep:'none', sub:'Formula 1'},
+    headline:'Max Verstappen Wins the Las Vegas Grand Prix; Qatar Is Next',
+    status:'Las Vegas GP: Verstappen wins, Norris 2nd, Piastri 3rd · Qatar GP Sun Nov 29', deep:'none', sub:'Formula 1'},
   {id:'ufc', name:'UFC', accent:'away', heat:58,
     headline:'UFC 334: Gane Defends Heavyweight Title Against Hokit at Madison Square Garden',
     status:'VOLKANOVSKI KOs EVLOEV IN ROUND 2 TO RETAIN THE FEATHERWEIGHT TITLE, WHILE YAN EDGES DVALISHVILI BY UNANIMOUS DECISION FOR THE BANTAMWEIGHT BELT, FIGHT OF THE NIGHT · NEXT UP: UFC 334 — CIRYL GANE MAKES THE FIRST DEFENSE OF HIS HEAVYWEIGHT TITLE AGAINST JOSH HOKIT, SATURDAY NOV 14 AT MADISON SQUARE GARDEN · THEN UFC FIGHT NIGHT IN DOHA, QATAR, SAT NOV 21: JIŘÍ PROCHÁZKA VS. NAVAJO STIRLING HEADLINES', deep:'light', sub:'Mixed martial arts'},
@@ -2120,7 +2139,8 @@ function renderFixtures(key){
   const upcoming = fx.weeks.filter(w => !w.games.every(g => g.status.indexOf('FINAL') === 0));
   const completedNewestFirst = [...completed].reverse();
   return `<div class="fx-wrap">
-    ${completedNewestFirst.map(w => renderFxGroup(w, scope)).join('')}
+    ${completedNewestFirst.slice(0,2).map(w => renderFxGroup(w, scope)).join('')}
+    ${completedNewestFirst.length>2 ? `<details class="fx-earlier"><summary>Earlier rounds (${completedNewestFirst.length-2})</summary>${completedNewestFirst.slice(2).map(w => renderFxGroup(w, scope)).join('')}</details>` : ''}
     ${upcoming.length ? `<div class="fx-upcoming-head"><h4>Next Fixtures</h4></div>${upcoming.map(w => renderFxGroup(w, scope)).join('')}` : ''}
   </div>`;
 }
@@ -2282,7 +2302,7 @@ function renderStandingsTable(key){
   const t = FOOTBALL_STANDINGS[key];
   const zoneLabels = t.zones ? [...new Set(t.zones.map(z=>z[2]))] : [];
   return `<div class="div-section" data-league="${STD_KEY_TO_LEAGUE[key]||''}">
-    <div class="div-section-head"><h3 class="disp">Standings</h3><span class="sub">${t.label}</span></div>
+    <div class="div-section-head"><h3 class="disp">${t.label.replace(/ — .*/,'')}.</h3><span class="sub">Standings${/ — /.test(t.label)?' · '+t.label.split(' — ')[1]:''}</span></div>
     <div class="std-table">
       <div class="std-row std-head"><span class="std-pos"></span><span class="std-team">Team</span><span class="tnum std-col-gp">GP</span><span class="tnum std-col-wdl">W</span><span class="tnum std-col-wdl">D</span><span class="tnum std-col-wdl">L</span><span class="tnum std-col-wdl">GD</span><span class="tnum std-pts">Pts</span></div>
       ${t.rows.map((r,i)=>{
@@ -2301,7 +2321,7 @@ function renderStandingsTable(key){
 }
 function renderNFLStandings(){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">Standings</h3><span class="sub">AFC &amp; NFC · Week 8</span></div>
+    <div class="div-section-head"><h3 class="disp">NFL standings.</h3><span class="sub">AFC &amp; NFC · Week 12</span></div>
     <div class="div-grid">
       ${NFL_STANDINGS.map(div=>`<div class="div-col">
         <h4>${div.name}</h4>
@@ -2680,51 +2700,51 @@ function renderNFLTeamPage(abbr){
 }
 const BASKETBALL_STANDINGS = [
   {name:'Atlantic', teams:[
-    {abbr:'PHI', name:'Philadelphia 76ers', w:3, l:1, pct:'.750'},
-    {abbr:'TOR', name:'Toronto Raptors', w:2, l:1, pct:'.667'},
-    {abbr:'BOS', name:'Boston Celtics', w:1, l:1, pct:'.500'},
-    {abbr:'NYK', name:'New York Knicks', w:0, l:3, pct:'.000'},
-    {abbr:'BKN', name:'Brooklyn Nets', w:0, l:3, pct:'.000'},
+    {abbr:'PHI', name:'Philadelphia 76ers', w:15, l:4, pct:'.789'},
+    {abbr:'BOS', name:'Boston Celtics', w:12, l:6, pct:'.667'},
+    {abbr:'NYK', name:'New York Knicks', w:12, l:6, pct:'.667'},
+    {abbr:'TOR', name:'Toronto Raptors', w:6, l:11, pct:'.353'},
+    {abbr:'BKN', name:'Brooklyn Nets', w:4, l:13, pct:'.235'},
   ]},
   {name:'Central', teams:[
-    {abbr:'DET', name:'Detroit Pistons', w:3, l:0, pct:'1.000'},
-    {abbr:'IND', name:'Indiana Pacers', w:2, l:1, pct:'.667'},
-    {abbr:'CLE', name:'Cleveland Cavaliers', w:1, l:1, pct:'.500'},
-    {abbr:'CHI', name:'Chicago Bulls', w:1, l:2, pct:'.333'},
-    {abbr:'MIL', name:'Milwaukee Bucks', w:0, l:3, pct:'.000'},
+    {abbr:'DET', name:'Detroit Pistons', w:11, l:6, pct:'.647'},
+    {abbr:'CLE', name:'Cleveland Cavaliers', w:9, l:10, pct:'.474'},
+    {abbr:'IND', name:'Indiana Pacers', w:6, l:12, pct:'.333'},
+    {abbr:'CHI', name:'Chicago Bulls', w:6, l:12, pct:'.333'},
+    {abbr:'MIL', name:'Milwaukee Bucks', w:2, l:17, pct:'.105'},
   ]},
   {name:'Southeast', teams:[
-    {abbr:'ATL', name:'Atlanta Hawks', w:2, l:1, pct:'.667'},
-    {abbr:'CHA', name:'Charlotte Hornets', w:2, l:1, pct:'.667'},
-    {abbr:'WAS', name:'Washington Wizards', w:2, l:1, pct:'.667'},
-    {abbr:'ORL', name:'Orlando Magic', w:1, l:2, pct:'.333'},
-    {abbr:'MIA', name:'Miami Heat', w:0, l:3, pct:'.000'},
+    {abbr:'ATL', name:'Atlanta Hawks', w:11, l:6, pct:'.647'},
+    {abbr:'MIA', name:'Miami Heat', w:10, l:7, pct:'.588'},
+    {abbr:'ORL', name:'Orlando Magic', w:7, l:10, pct:'.412'},
+    {abbr:'WAS', name:'Washington Wizards', w:7, l:12, pct:'.368'},
+    {abbr:'CHA', name:'Charlotte Hornets', w:4, l:13, pct:'.235'},
   ]},
   {name:'Northwest', teams:[
-    {abbr:'MIN', name:'Minnesota Timberwolves', w:3, l:0, pct:'1.000'},
-    {abbr:'OKC', name:'Oklahoma City Thunder', w:3, l:0, pct:'1.000'},
-    {abbr:'POR', name:'Portland Trail Blazers', w:2, l:0, pct:'1.000'},
-    {abbr:'DEN', name:'Denver Nuggets', w:1, l:1, pct:'.500'},
-    {abbr:'UTA', name:'Utah Jazz', w:1, l:2, pct:'.333'},
+    {abbr:'MIN', name:'Minnesota Timberwolves', w:14, l:5, pct:'.737'},
+    {abbr:'POR', name:'Portland Trail Blazers', w:12, l:6, pct:'.667'},
+    {abbr:'DEN', name:'Denver Nuggets', w:10, l:6, pct:'.625'},
+    {abbr:'OKC', name:'Oklahoma City Thunder', w:10, l:9, pct:'.526'},
+    {abbr:'UTA', name:'Utah Jazz', w:3, l:16, pct:'.158'},
   ]},
   {name:'Pacific', teams:[
-    {abbr:'LAL', name:'Los Angeles Lakers', w:3, l:0, pct:'1.000'},
-    {abbr:'PHX', name:'Phoenix Suns', w:1, l:1, pct:'.500'},
-    {abbr:'LAC', name:'LA Clippers', w:1, l:2, pct:'.333'},
-    {abbr:'GSW', name:'Golden State Warriors', w:0, l:3, pct:'.000'},
-    {abbr:'SAC', name:'Sacramento Kings', w:0, l:3, pct:'.000'},
+    {abbr:'LAL', name:'Los Angeles Lakers', w:15, l:3, pct:'.833'},
+    {abbr:'GSW', name:'Golden State Warriors', w:10, l:8, pct:'.556'},
+    {abbr:'PHX', name:'Phoenix Suns', w:9, l:8, pct:'.529'},
+    {abbr:'LAC', name:'LA Clippers', w:4, l:13, pct:'.235'},
+    {abbr:'SAC', name:'Sacramento Kings', w:2, l:16, pct:'.111'},
   ]},
   {name:'Southwest', teams:[
-    {abbr:'HOU', name:'Houston Rockets', w:3, l:0, pct:'1.000'},
-    {abbr:'MEM', name:'Memphis Grizzlies', w:3, l:0, pct:'1.000'},
-    {abbr:'DAL', name:'Dallas Mavericks', w:1, l:2, pct:'.333'},
-    {abbr:'SAS', name:'San Antonio Spurs', w:1, l:2, pct:'.333'},
-    {abbr:'NOP', name:'New Orleans Pelicans', w:0, l:3, pct:'.000'},
+    {abbr:'SAS', name:'San Antonio Spurs', w:15, l:4, pct:'.789'},
+    {abbr:'HOU', name:'Houston Rockets', w:14, l:5, pct:'.737'},
+    {abbr:'MEM', name:'Memphis Grizzlies', w:14, l:5, pct:'.737'},
+    {abbr:'DAL', name:'Dallas Mavericks', w:11, l:7, pct:'.611'},
+    {abbr:'NOP', name:'New Orleans Pelicans', w:5, l:14, pct:'.263'},
   ]},
 ];
 function renderNBAStandings(){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">Standings</h3><span class="sub">Eastern &amp; Western Conference · Opening Night</span></div>
+    <div class="div-section-head"><h3 class="disp">NBA standings.</h3><span class="sub">Eastern &amp; Western Conference · through Nov 26</span></div>
     <div class="div-grid">
       ${BASKETBALL_STANDINGS.map(div=>`<div class="div-col">
         <h4>${div.name}</h4>
@@ -2821,7 +2841,7 @@ function renderRankTabs(cols, prefix){
 }
 function renderCricketRankings(){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">ICC Team Rankings</h3><span class="sub">Men's · rating points</span></div>
+    <div class="div-section-head"><h3 class="disp">ICC team rankings.</h3><span class="sub">Men's · rating points</span></div>
     ${renderRankTabs(['t20i','odi','test'].map(k=>({label:CRICKET_RANKINGS[k].label, rows:CRICKET_RANKINGS[k].rows, scope:'cricket'})), 'cricket-rank')}
   </div>`;
 }
@@ -2853,7 +2873,7 @@ const TENNIS_RANKINGS = {
 };
 function renderTennisRankings(){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">World Rankings</h3><span class="sub">ATP &amp; WTA Singles · points</span></div>
+    <div class="div-section-head"><h3 class="disp">World rankings.</h3><span class="sub">ATP &amp; WTA Singles · points</span></div>
     ${renderRankGrid(['atp','wta'].map(k=>({label:TENNIS_RANKINGS[k].label, rows:TENNIS_RANKINGS[k].rows, scope:'tennis'})), 'rank-grid-2')}
   </div>`;
 }
@@ -3006,7 +3026,7 @@ const DIVISIONS = {
 function renderDivisions(key, label){
   const cols = DIVISIONS[key];
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">Teams by Division</h3><span class="sub">${label}</span></div>
+    <div class="div-section-head"><h3 class="disp">Teams by division.</h3><span class="sub">${label}</span></div>
     <div class="div-grid">
       ${cols.map(c=>`<div class="div-col"><h4>${c.name}</h4>${c.teams.map(t=>`<div class="div-team">${t}</div>`).join('')}</div>`).join('')}
     </div>
@@ -3014,7 +3034,7 @@ function renderDivisions(key, label){
 }
 function renderCompetitions(leagues){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">Competitions We Cover</h3><span class="sub">${leagues.length} leagues tracked</span></div>
+    <div class="div-section-head"><h3 class="disp">Competitions we cover.</h3><span class="sub">${leagues.length} leagues tracked</span></div>
     <div class="comp-grid">
       ${leagues.map(l=>`<div class="comp-item" role="button" tabindex="0" onclick="selectCompetition('${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><span class="nm">${l}</span><span class="sub-links">Recaps · Odds · Fixtures</span></div>`).join('')}
     </div>
@@ -5584,18 +5604,19 @@ const F1_SEASON_RESULTS = [
       {pos:21, driver:'L. Stroll', team:'Aston Martin', gap:'DNF'},
       {pos:22, driver:'V. Bottas', team:'Cadillac', gap:'DNS'},
     ]},
+  {round:21, gp:'Las Vegas, USA', winner:'M. Verstappen', team:'Red Bull', note:'Verstappen wins from 2nd on the grid; Antonelli started on pole and finished 4th', podium:[{driver:'M. Verstappen',team:'Red Bull'},{driver:'L. Norris',team:'McLaren'},{driver:'O. Piastri',team:'McLaren'}]},
 ];
 const F1_STANDINGS = [
-  {pos:1, driver:'K. Antonelli', team:'Mercedes', pts:390},
-  {pos:2, driver:'M. Verstappen', team:'Red Bull', pts:279},
-  {pos:3, driver:'G. Russell', team:'Mercedes', pts:262},
-  {pos:4, driver:'L. Hamilton', team:'Ferrari', pts:261},
-  {pos:5, driver:'C. Leclerc', team:'Ferrari', pts:249},
-  {pos:6, driver:'L. Norris', team:'McLaren', pts:246},
-  {pos:7, driver:'O. Piastri', team:'McLaren', pts:158},
-  {pos:8, driver:'I. Hadjar', team:'Red Bull', pts:120},
-  {pos:9, driver:'L. Lawson', team:'Racing Bulls', pts:85},
-  {pos:10, driver:'P. Gasly', team:'Alpine', pts:43},
+  {pos:1, driver:'K. Antonelli', team:'Mercedes', pts:402},
+  {pos:2, driver:'M. Verstappen', team:'Red Bull', pts:304},
+  {pos:3, driver:'L. Hamilton', team:'Ferrari', pts:267},
+  {pos:4, driver:'G. Russell', team:'Mercedes', pts:264},
+  {pos:5, driver:'L. Norris', team:'McLaren', pts:264},
+  {pos:6, driver:'C. Leclerc', team:'Ferrari', pts:250},
+  {pos:7, driver:'O. Piastri', team:'McLaren', pts:167},
+  {pos:8, driver:'I. Hadjar', team:'Red Bull', pts:122},
+  {pos:9, driver:'L. Lawson', team:'Racing Bulls', pts:89},
+  {pos:10, driver:'P. Gasly', team:'Alpine', pts:52},
 ];
 function renderF1Results(){
   return F1_SEASON_RESULTS.map(r=>{
@@ -5677,17 +5698,37 @@ function gameCardHtml(g, sport){
   </div>`;
 }
 
+/* Scorebar games for sports with FIXTURES data: the latest week that has a result, so
+   the bar is current whenever the fixtures are. */
+const SCOREBAR_FX = {football:[['epl','EPL'],['laliga','La Liga'],['ucl','UCL']], nfl:[['nfl','']]};
+function scorebarGames(sport){
+  const keys = SCOREBAR_FX[sport];
+  if(!keys) return null;
+  const out = [];
+  keys.forEach(([k,short])=>{
+    const fx = FIXTURES[k]; if(!fx) return;
+    const wk = [...fx.weeks].reverse().find(w=>w.games.some(g=>/^(FINAL|LIVE)/.test(g.status)));
+    if(!wk) return;
+    const tag = (short?short+' · ':'')+wk.week.split(' · ')[0];
+    wk.games.filter(g=>/^(FINAL|LIVE)/.test(g.status)).slice(0, sport==='nfl'?16:5).forEach(g=>{
+      const [as,hs] = (g.score||'').split('-');
+      out.push({status:g.status, away:{abbr:g.away}, home:{abbr:g.home}, away_score:as, home_score:hs, note:tag});
+    });
+  });
+  return out.length ? out : null;
+}
 function scorebarHtml(activeSportId){
   const current = activeSportId || 'mlb';
   const s = sportById(current);
-  const g = GAMES[current];
+  const fxGames = scorebarGames(current);
+  const g = fxGames ? {games:fxGames} : GAMES[current];
   return `<div class="scorebar" style="--accent:${TICKER_ACCENT[current]||'#E2453B'};"><div class="scorebar-inner">
     <div class="scorebar-select-wrap">
       <select class="scorebar-select" onchange="jumpSport(this.value)" aria-label="Choose sport">
         ${SPORTS.map(sp=>`<option value="${sp.id}" ${sp.id===current?'selected':''}>${sp.name}</option>`).join('')}
       </select>
     </div>
-    ${g ? `<div class="scorebar-context">${g.context}</div><div class="scorebar-games">${g.games.map(x=>gameCardHtml(x, current)).join('')}</div>`
+    ${g ? `<div class="scorebar-context" title="${s.status||''}">${s.status||s.sub||''}</div><div class="scorebar-games">${g.games.map(x=>gameCardHtml(x, current)).join('')}</div>`
         : `<div class="scorebar-empty">No games scheduled for ${s.name} right now</div>`}
     <span class="scorebar-updated">${g && g.games.some(x=>x.status && x.status.toUpperCase().startsWith('LIVE')) ? '<span class="scorebar-live-dot"></span>' : ''}Updated <span id="updated-secs">0</span>s ago</span>
     <a class="scorebar-full" href="#/sport/${current}">Full Hub »</a>
@@ -5893,14 +5934,15 @@ function filterLeague(league){
     c.classList.toggle('on', on);
     c.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  document.querySelectorAll('#app .card[data-league]').forEach(card=>{
+  if(league!=='All'){ document.querySelectorAll('#app .g-capped').forEach(g=>g.classList.remove('g-capped')); document.querySelectorAll('#app .g-more').forEach(b=>b.remove()); }
+  document.querySelectorAll('#app .card[data-league], #app .g-card[data-league]').forEach(card=>{
     card.style.display = (league==='All' || card.dataset.league===league) ? '' : 'none';
   });
   let anyRailVisible = false;
   ['recap','preview','injury','debate'].forEach(cat=>{
     const rail = document.getElementById('rail-'+cat);
     if(!rail) return;
-    const anyVisible = Array.from(rail.querySelectorAll('.card')).some(c=>c.style.display!=='none');
+    const anyVisible = Array.from(rail.querySelectorAll('.card, .g-card')).some(c=>c.style.display!=='none');
     rail.style.display = anyVisible ? '' : 'none';
     if(anyVisible) anyRailVisible = true;
   });
@@ -5973,7 +6015,7 @@ function gMedia(a){
 }
 function gStoryCard(a){
   const sp = sportById(a.sport);
-  return `<a class="g-card" href="#/article/${a.id}" data-sport="${a.sport}">
+  return `<a class="g-card" href="#/article/${a.id}" data-sport="${a.sport}" data-league="${a.league||'All'}">
     ${gMedia(a)}
     <span class="g-eyebrow">${a.league||sp.name} · ${a.mins} min read</span>
     <span class="ttl">${a.headline}</span>
@@ -6154,6 +6196,20 @@ function renderHome(){
 
 /* G sport-hub header: black panel with the sport's lead line and its three newest stories
    (replaces the old all-caps status dump). */
+const G_RAIL_TITLE = {recap:'Results, explained.', preview:'What to watch.', injury:'Who\'s out.', debate:'Arguments worth having.'};
+function gRails(arts, startNum){
+  const byCat = c => [...arts.filter(a=>a.cat===c)].reverse();
+  const rails = ['recap','preview','injury','debate'].map(c=>({c, items:byCat(c)})).filter(r=>r.items.length);
+  return rails.map((r,i)=>`
+    <section id="rail-${r.c}" class="g-rail">
+      <div class="g-head"><div><span class="g-eyebrow">${String((startNum||1)+i).padStart(2,'0')} / ${CAT[r.c].label}</span><h2>${G_RAIL_TITLE[r.c]||CAT[r.c].label}</h2></div><span class="g-note">${r.items.length} ${r.items.length===1?'story':'stories'}</span></div>
+      <div class="g-grid${r.items.length>6?' g-capped':''}">${r.items.map(gStoryCard).join('')}</div>
+      ${r.items.length>6?`<button class="g-btn ghost g-more" onclick="this.previousElementSibling.classList.remove('g-capped');this.remove()">Show all ${r.items.length} ↓</button>`:''}
+    </section>`).join('');
+}
+function gSecHead(num, eyebrow, title, note){
+  return `<div class="g-head"><div><span class="g-eyebrow">${num} / ${eyebrow}</span><h2>${title}</h2></div>${note?`<span class="g-note">${note}</span>`:''}</div>`;
+}
 function gHubHead(s){
   const latest = [...ARTICLES].reverse().filter(a=>a.sport===s.id && a.cat!=='debate').slice(0,3);
   return `<div class="g-hub">
@@ -6169,8 +6225,6 @@ function gHubHead(s){
 function renderHub(sport){
   const s = sportById(sport);
   const arts = ARTICLES.filter(a=>a.sport===sport);
-  const byCat = c => [...arts.filter(a=>a.cat===c)].reverse();
-  const rails = ['recap','preview','injury','debate'].map(c=>({c, items:byCat(c)})).filter(r=>r.items.length);
   return `
   ${masthead({sport:sport})}
   <main class="wrap" style="--accent:var(--${s.accent})">
@@ -6178,16 +6232,11 @@ function renderHub(sport){
       ${gHubHead(s)}
       ${s.leagues ? `<div class="league-chips">${s.leagues.map((l,i)=>`<span class="chip ${i===0?'on':''}" data-league="${l}" role="button" tabindex="0" aria-pressed="${i===0?'true':'false'}" onclick="filterLeague('${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${l}</span>`).join('')}</div>` : ''}
     </div>
-    ${rails.map(r=>`
-      <div id="rail-${r.c}">
-        <div class="rail-head">${catPill(r.c)}<h3 class="disp">${CAT[r.c].label}</h3></div>
-        <div class="rail">${r.items.map(articleCard).join('')}</div>
-      </div>
-    `).join('')}
+    ${gRails(arts)}
     ${sport==='football' ? `<p id="no-league-articles" class="fixtures-fallback" style="margin-top:34px;">No recaps, previews, injury notes or debates for this competition yet — the fixtures and league list below still cover it.</p>` : ''}
     ${sport==='football' ? `
       <div id="rail-fixtures">
-        <div class="rail-head"><h3 class="disp">Full Fixtures</h3></div>
+        ${gSecHead('Fixtures','Every competition','Results &amp; fixtures.')}
         <div data-league="Champions League">${renderFixtures('ucl')}</div>
         <div data-league="Premier League">${renderFixtures('epl')}</div>
         <div data-league="La Liga">${renderFixtures('laliga')}</div>
@@ -6231,14 +6280,7 @@ function renderMLBHub(){
       ${MLB_POSTSEASON_PATH.map((p,i)=>`${i>0?'<span class="mlb-path-arrow">→</span>':''}<div class="mlb-path-stage${p.current?' is-current':''}"><span class="rnd">${p.rnd}</span><span class="res">${p.res}</span></div>`).join('')}
     </div>
     <p class="mlb-stat-line">${statLine}</p>
-    <div class="mlb-section">
-      ${rails.map(r=>`
-        <div id="rail-${r.c}">
-          <div class="rail-head">${catPill(r.c)}<h3 class="disp">${CAT[r.c].label}</h3></div>
-          <div class="rail">${r.items.map(articleCard).join('')}</div>
-        </div>
-      `).join('')}
-    </div>
+    <div class="mlb-section">${gRails(arts)}</div>
   </div>
   ${footer()}`;
 }
@@ -6251,14 +6293,14 @@ function renderF1Hub(){
     <div class="f1-track-wrap">${f1TrackSvg()}</div>
     <div class="f1-next">
       <span class="eyebrow">Next Race</span>
-      <h1>Las Vegas Grand Prix</h1>
+      <h1>Qatar Grand Prix</h1>
       <div class="f1-countdown" id="f1-countdown">
         <div class="unit"><div class="num" id="f1-d">00</div><div class="lbl">Days</div></div>
         <div class="unit"><div class="num" id="f1-h">00</div><div class="lbl">Hours</div></div>
         <div class="unit"><div class="num" id="f1-m">00</div><div class="lbl">Minutes</div></div>
         <div class="unit"><div class="num" id="f1-sec">00</div><div class="lbl">Seconds</div></div>
       </div>
-      <p>Lando Norris won a wet-dry-wet São Paulo Grand Prix from pole, with Max Verstappen charging from 21st on the grid to finish second — and Mercedes clinched the 2026 Constructors' Championship courtesy of George Russell and Kimi Antonelli's fourth- and fifth-place finishes. Antonelli had already wrapped up the Drivers' title in Mexico City. The paddock now heads to the Las Vegas Strip Circuit for the Las Vegas Grand Prix, with practice Thursday and Friday, qualifying Friday night and the race itself Saturday, November 21 at 8:00 PM local (11:00 PM ET).</p>
+      <p>Max Verstappen won the Las Vegas Grand Prix ahead of Lando Norris and Oscar Piastri. Champion Kimi Antonelli started on pole and finished fourth. The paddock moves to Lusail for the Qatar Grand Prix, with the race on Sunday, November 29 at 7:00 PM local (11:00 AM ET).</p>
       <a class="f1-pill-btn" href="#/">← Back to All Sports</a>
     </div>
 
@@ -6273,40 +6315,35 @@ function renderF1Hub(){
           <div id="f1-helmet-wrap">${F1_HELMET_SVG}</div>
           <div class="f1-helmet-stats right">
             <div><div class="n" style="font-size:24px;">Mercedes</div><div class="l">Clinched the 2026 Constructors' Championship in São Paulo behind Russell (4th) and Antonelli (5th)</div></div>
-            <div><div class="n" style="font-size:24px;">3</div><div class="l">Rounds left on the calendar — Las Vegas, Qatar and Abu Dhabi — with both titles already decided</div></div>
+            <div><div class="n" style="font-size:24px;">2</div><div class="l">Rounds left: Qatar and Abu Dhabi, with both titles already decided</div></div>
           </div>
         </div>
       </div>
-      <p class="f1-quote">Mercedes clinch the Constructors' crown in São Paulo — <b>Las Vegas is up next under the Strip's lights.</b></p>
+      <p class="f1-quote">Mercedes clinch the Constructors' crown in São Paulo — <b>Verstappen wins in Las Vegas; Qatar is next.</b></p>
       <div style="height:70px;"></div>
     </div>
 
     <div class="f1-schedule">
-      <div class="f1-schedule-head"><h2>Race Weekend Schedule</h2><div class="f1-tabs"><span class="on">My Time (ET)</span><span>Las Vegas Time</span></div></div>
-      <div class="f1-row"><span class="s">Practice 1</span><span class="t">Thu · 7:30 PM ET (4:30 PM PT)</span></div>
-      <div class="f1-row"><span class="s">Practice 2</span><span class="t">Thu · 11:00 PM ET (8:00 PM PT)</span></div>
-      <div class="f1-row"><span class="s">Practice 3</span><span class="t">Fri · 7:30 PM ET (4:30 PM PT)</span></div>
-      <div class="f1-row"><span class="s">Qualifying</span><span class="t">Fri · 11:00 PM ET (8:00 PM PT)</span></div>
-      <div class="f1-row"><span class="s">Race</span><span class="t">Sat · 11:00 PM ET (8:00 PM PT)</span></div>
+      <div class="f1-schedule-head"><h2>Race Weekend Schedule</h2><div class="f1-tabs"><span class="on">My Time (ET)</span><span>Qatar Time</span></div></div>
+      <div class="f1-row"><span class="s">Practice 1</span><span class="t">Fri · 8:30 AM ET (4:30 PM local)</span></div>
+      <div class="f1-row"><span class="s">Practice 2</span><span class="t">Fri · 12:00 PM ET (8:00 PM local)</span></div>
+      <div class="f1-row"><span class="s">Practice 3</span><span class="t">Sat · 9:30 AM ET (5:30 PM local)</span></div>
+      <div class="f1-row"><span class="s">Qualifying</span><span class="t">Sat · 1:00 PM ET (9:00 PM local)</span></div>
+      <div class="f1-row"><span class="s">Race</span><span class="t">Sun · 11:00 AM ET (7:00 PM local)</span></div>
     </div>
 
     <div class="f1-schedule" style="padding-top:0;">
-      <div class="f1-schedule-head"><h2>Season So Far</h2><span class="eyebrow">20 of 23 rounds · R14 cancelled</span></div>
+      <div class="f1-schedule-head"><h2>Season So Far</h2><span class="eyebrow">21 of 23 rounds · R14 cancelled</span></div>
       ${renderF1Results()}
     </div>
 
     <div class="f1-schedule" style="padding-top:0;">
-      <div class="f1-schedule-head"><h2>Drivers' Championship</h2><span class="eyebrow">Entering Las Vegas · Antonelli crowned champion</span></div>
+      <div class="f1-schedule-head"><h2>Drivers' Championship</h2><span class="eyebrow">Entering Qatar · Antonelli crowned champion</span></div>
       ${renderF1Standings()}
     </div>
 
     <div class="f1-schedule" style="padding-top:0;">
-      ${['recap','preview','injury','debate'].map(c=>({c, items:ARTICLES.filter(a=>a.sport==='f1' && a.cat===c)})).filter(r=>r.items.length).map(r=>`
-        <div id="rail-${r.c}">
-          <div class="rail-head">${catPill(r.c)}<h3 class="disp">Race Week Notebook</h3></div>
-          <div class="rail">${r.items.map(articleCard).join('')}</div>
-        </div>
-      `).join('')}
+      ${gRails(ARTICLES.filter(a=>a.sport==='f1'))}
     </div>
   </div>
   ${footer()}`;
@@ -6322,14 +6359,10 @@ function renderLightHub(sport){
       ${gHubHead(s)}
     </div>
     ${sport==='cricket' ? renderCricketWidgets() : ''}
-    <div id="rail-preview">
-      <div class="rail-head"><h3 class="disp">Latest</h3></div>
-      <div class="rail">${[...arts].reverse().map(articleCard).join('')}</div>
-    </div>
-    <div class="ph-skel" style="margin-top:30px;">
-      <div class="disp" style="font-size:20px;">FULL DESK LAUNCHING NEXT</div>
-      <p>Recap, injury and debate coverage for ${s.name} build out as the story volume picks up.</p>
-    </div>
+    ${arts.length ? `<section class="g-rail">
+      ${gSecHead('01','Latest','Every story.', `${arts.length} ${arts.length===1?'story':'stories'}`)}
+      <div class="g-grid">${[...arts].reverse().map(gStoryCard).join('')}</div>
+    </section>` : ''}
     ${sport==='basketball' ? renderNBAStandings() : ''}
     ${sport==='cricket' ? renderCricketRankings() : ''}
   </main>
@@ -6446,20 +6479,13 @@ function renderAbout(){
 
 function renderPlaceholderHub(sport){
   const s = sportById(sport);
-  const quiet = s.heat < 20;
   return `
   ${masthead({sport:sport})}
   <main class="wrap" style="--accent:var(--${s.accent})">
     <div class="hub-head">
       ${gHubHead(s)}
     </div>
-    <div class="ph-skel">
-      <div class="disp">${quiet ? 'NOTHING MAJOR THIS WEEK' : 'HUB IN PRODUCTION'}</div>
-      <p>${quiet
-        ? `No top-tier fixtures or storylines in play for ${s.name} right now — we'll be here the moment that changes.`
-        : `Recaps, previews, odds and injury coverage for ${s.name} launch with the next build phase, using the same desk structure as Football, MLB and Tennis.`}</p>
-      ${quiet ? '' : `<div class="ph-cats">${Object.values(CAT).map(c=>`<span class="pill ${c.cls}" style="opacity:.55">${c.label}</span>`).join('')}</div>`}
-    </div>
+    ${ARTICLES.some(a=>a.sport===sport) ? `<section class="g-rail">${gSecHead('01','Latest','Every story.')}<div class="g-grid">${[...ARTICLES].reverse().filter(a=>a.sport===sport).map(gStoryCard).join('')}</div></section>` : `<p class="g-quiet">Nothing new in ${s.name} this week. We'll cover it when there's something worth reading.</p>`}
   </main>
   ${footer()}`;
 }
@@ -8922,7 +8948,7 @@ setInterval(function(){
 }, 1000);
 
 /* ---------------- F1 scroll-driven helmet + MLB scroll progress ---------------- */
-const F1_RACE_TARGET = new Date('2026-11-22T04:00:00Z').getTime();
+const F1_RACE_TARGET = new Date('2026-11-29T16:00:00Z').getTime();
 let scrollTicking = false;
 function onScrollEffects(){
   const helmet = document.getElementById('f1-helmet');

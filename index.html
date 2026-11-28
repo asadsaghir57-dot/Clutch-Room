@@ -1155,6 +1155,44 @@ footer.g-foot{background:#0F0F0F;color:#F2F1EE;margin-top:120px;padding:64px 0 7
 .g-foot-col a{font-family:var(--g-sans);font-size:15px;font-weight:600;color:#F2F1EE;}
 .g-foot-col a:hover{color:#E2453B;}
 @media (max-width:720px){.g-foot-in{grid-template-columns:1fr 1fr;gap:36px 24px;}.g-foot-brand{grid-column:1/-1;}footer.g-foot{margin-top:72px;padding:48px 0 56px;}}
+/* F1 hub in G */
+.g-f1-next{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;margin-top:32px;background:#0F0F0F;color:#F2F1EE;border-radius:6px;overflow:hidden;}
+.g-f1-next-main{padding:44px 48px;display:flex;flex-direction:column;gap:22px;}
+.g-f1-next .g-eyebrow{color:rgba(255,255,255,0.5);}
+.g-f1 .f1-countdown{gap:28px;margin:0;}
+.g-f1 .f1-countdown .num{font-family:var(--g-sans);font-weight:700;letter-spacing:-0.04em;font-size:clamp(44px,6vw,84px);color:#fff;}
+.g-f1 .f1-countdown .lbl{color:rgba(255,255,255,0.5);}
+.g-f1-next-main p{font-size:16px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:48ch;margin:0;}
+.g-f1-sched{padding:44px 40px;border-left:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;}
+.g-f1-sched .g-eyebrow{margin-bottom:12px;}
+.g-f1-sched .row{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,0.1);}
+.g-f1-sched .s{font-weight:600;font-size:15px;}
+.g-f1-sched .t{font-family:'JetBrains Mono',monospace;font-size:12px;text-align:right;}
+.g-f1-sched .l{grid-column:2;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(255,255,255,0.45);text-align:right;}
+.g-f1-sched .row.race .s,.g-f1-sched .row.race .t{color:#E2453B;}
+.g-f1-facts{margin-top:12px;}
+.g-f1-facts .res{font-size:26px;}
+.g-f1-std,.g-f1-res{margin-top:28px;}
+.g-f1 .f1-standing-row,.g-f1 .f1-result-item{border-color:var(--line);}
+.g-f1 .f1-standing-row{font-family:var(--g-sans);font-size:15px;padding:14px 0;grid-template-columns:32px 170px 140px 1fr 56px;}
+.g-f1 .f1-standing-row .drv,.g-f1 .f1-standing-row .pts,.g-f1 .f1-result-row .gp,.g-f1 .f1-result-row .win,.g-f1 .f1-podium-row .d{color:var(--ink);}
+.g-f1 .f1-standing-row .tm,.g-f1 .f1-result-row .tm,.g-f1 .f1-podium-row,.g-f1 .f1-podium-row .t{color:var(--ink-muted);}
+.g-f1 .f1-standing-row .barwrap{background:var(--line);height:8px;border-radius:0;}
+.g-f1 .f1-standing-row .bar{background:#E2453B;border-radius:0;}
+.g-f1 .f1-standing-row.p1 .bar{background:#00A19C;}
+.g-f1 .f1-result-row{font-size:13px;padding:14px 0;}
+@media (max-width:820px){
+  .g-f1-next{grid-template-columns:1fr;}
+  .g-f1-next-main,.g-f1-sched{padding:28px 22px;}
+  .g-f1-sched{border-left:0;border-top:1px solid rgba(255,255,255,0.1);}
+  .g-f1 .f1-countdown{gap:16px;}
+  .g-f1 .f1-standing-row{grid-template-columns:26px minmax(0,1fr) 72px 44px;font-size:14px;}
+  .g-f1 .f1-standing-row .tm{display:none;}
+  .g-f1 .f1-result-row{grid-template-columns:14px 32px minmax(0,1fr);}
+  .g-f1 .f1-result-row .win,.g-f1 .f1-result-row .tm{grid-column:3;text-align:left;}
+  .g-f1 .f1-podium{padding-left:46px;}
+}
+.f1-note{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink-muted);max-width:70ch;}
 </style>
 </head>
 <body>
@@ -5712,7 +5750,8 @@ const F1_STANDINGS = [
   {pos:10, driver:'P. Gasly', team:'Alpine', pts:52},
 ];
 function renderF1Results(){
-  return F1_SEASON_RESULTS.map(r=>{
+  return [...F1_SEASON_RESULTS].reverse().map(r=>{
+    if(!r.winner) return '';
     const rows = r.results
       ? r.results.map(d=>`<div class="f1-podium-row"><span class="p ${d.pos<=3?'p'+d.pos:''}">P${d.pos}</span><span class="d">${d.driver}</span><span class="t">${d.team}</span><span class="g tnum">${d.gap}</span></div>`).join('')
       : r.podium.map((p,i)=>`<div class="f1-podium-row"><span class="p p${i+1}">P${i+1}</span><span class="d">${p.driver}</span><span class="t">${p.team}</span></div>`).join('');
@@ -5720,10 +5759,10 @@ function renderF1Results(){
     <summary class="f1-result-row">
       <span class="rnd">R${r.round}</span>
       <span class="gp">${r.gp}</span>
-      <span class="win">${r.winner}${r.note ? ` <span class="note">· ${r.note}</span>` : ''}</span>
+      <span class="win">${r.winner}</span>
       <span class="tm">${r.team}</span>
     </summary>
-    <div class="f1-podium">${rows}</div>
+    <div class="f1-podium">${rows}${r.note ? `<p class="f1-note">${r.note}</p>` : ''}</div>
   </details>`;
   }).join('');
 }
@@ -6362,67 +6401,50 @@ function renderMLBHub(){
   ${footer()}`;
 }
 
+/* Next race for the F1 hub. Times verified against ESPN's F1 schedule (UTC). */
+const F1_NEXT = {
+  name:'Qatar Grand Prix', round:22, circuit:'Lusail International Circuit',
+  note:'George Russell took pole ahead of Kimi Antonelli, Lando Norris and Oscar Piastri. Max Verstappen, who won in Las Vegas, starts sixth.',
+  sessions:[['Practice 1','Fri · 8:30 AM ET','4:30 PM local'],['Practice 2','Fri · 12:00 PM ET','8:00 PM local'],['Practice 3','Sat · 9:30 AM ET','5:30 PM local'],['Qualifying','Sat · 1:00 PM ET','9:00 PM local'],['Race','Sun · 11:00 AM ET','7:00 PM local']],
+};
 function renderF1Hub(){
+  const s = sportById('f1');
+  const n = F1_NEXT;
+  const last = F1_SEASON_RESULTS[F1_SEASON_RESULTS.length-1];
+  const champ = F1_STANDINGS[0];
   return `
   ${masthead({sport:'f1'})}
-  <div class="f1-page">
-    <div class="f1-topbar"><span class="f1-logo">Clutch Room — Track Edition</span><span class="f1-store">Full Hub ▸</span></div>
-    <div class="f1-track-wrap">${f1TrackSvg()}</div>
-    <div class="f1-next">
-      <span class="eyebrow">Next Race</span>
-      <h1>Qatar Grand Prix</h1>
-      <div class="f1-countdown" id="f1-countdown">
-        <div class="unit"><div class="num" id="f1-d">00</div><div class="lbl">Days</div></div>
-        <div class="unit"><div class="num" id="f1-h">00</div><div class="lbl">Hours</div></div>
-        <div class="unit"><div class="num" id="f1-m">00</div><div class="lbl">Minutes</div></div>
-        <div class="unit"><div class="num" id="f1-sec">00</div><div class="lbl">Seconds</div></div>
-      </div>
-      <p>Max Verstappen won the Las Vegas Grand Prix ahead of Lando Norris and Oscar Piastri. Champion Kimi Antonelli started on pole and finished fourth. In Qatar, George Russell took pole ahead of Antonelli, Norris and Piastri, with Verstappen sixth. The race starts Sunday, November 29 at 7:00 PM local (11:00 AM ET).</p>
-      <a class="f1-pill-btn" href="#/">← Back to All Sports</a>
-    </div>
-
-    <div class="f1-dark">
-      <div class="f1-grid-lines"></div>
-      <div class="f1-helmet-section">
-        <div class="f1-helmet-grid">
-          <div class="f1-helmet-stats">
-            <div><div class="n" style="font-size:24px;">Norris</div><div class="l">Won from pole in a wet-dry-wet São Paulo GP, 14.6 seconds clear of Verstappen</div></div>
-            <div><div class="n" style="font-size:24px;">Verstappen</div><div class="l">Recovered from 21st on the grid to finish 2nd — one of the drives of the season</div></div>
-          </div>
-          <div id="f1-helmet-wrap">${F1_HELMET_SVG}</div>
-          <div class="f1-helmet-stats right">
-            <div><div class="n" style="font-size:24px;">Mercedes</div><div class="l">Clinched the 2026 Constructors' Championship in São Paulo behind Russell (4th) and Antonelli (5th)</div></div>
-            <div><div class="n" style="font-size:24px;">2</div><div class="l">Rounds left: Qatar and Abu Dhabi, with both titles already decided</div></div>
-          </div>
+  <main class="wrap g-f1" style="--accent:var(--${s.accent})">
+    <div class="hub-head">${gHubHead(s)}</div>
+    ${gSecHead('01','Round '+n.round+' · '+n.circuit, n.name+'.')}
+    <div class="g-f1-next">
+      <div class="g-f1-next-main">
+        <span class="g-eyebrow">Lights out in</span>
+        <div class="f1-countdown" id="f1-countdown">
+          <div class="unit"><div class="num" id="f1-d">00</div><div class="lbl">Days</div></div>
+          <div class="unit"><div class="num" id="f1-h">00</div><div class="lbl">Hrs</div></div>
+          <div class="unit"><div class="num" id="f1-m">00</div><div class="lbl">Min</div></div>
+          <div class="unit"><div class="num" id="f1-sec">00</div><div class="lbl">Sec</div></div>
         </div>
+        <p>${n.note}</p>
       </div>
-      <p class="f1-quote">Mercedes clinch the Constructors' crown in São Paulo — <b>Verstappen wins in Las Vegas; Qatar is next.</b></p>
-      <div style="height:70px;"></div>
+      <div class="g-f1-sched">
+        <span class="g-eyebrow">Weekend schedule</span>
+        ${n.sessions.map(x=>`<div class="row${x[0]==='Race'?' race':''}"><span class="s">${x[0]}</span><span class="t">${x[1]}</span><span class="l">${x[2]}</span></div>`).join('')}
+      </div>
     </div>
-
-    <div class="f1-schedule">
-      <div class="f1-schedule-head"><h2>Race Weekend Schedule</h2><div class="f1-tabs"><span class="on">My Time (ET)</span><span>Qatar Time</span></div></div>
-      <div class="f1-row"><span class="s">Practice 1</span><span class="t">Fri · 8:30 AM ET (4:30 PM local)</span></div>
-      <div class="f1-row"><span class="s">Practice 2</span><span class="t">Fri · 12:00 PM ET (8:00 PM local)</span></div>
-      <div class="f1-row"><span class="s">Practice 3</span><span class="t">Sat · 9:30 AM ET (5:30 PM local)</span></div>
-      <div class="f1-row"><span class="s">Qualifying</span><span class="t">Sat · 1:00 PM ET (9:00 PM local)</span></div>
-      <div class="f1-row"><span class="s">Race</span><span class="t">Sun · 11:00 AM ET (7:00 PM local)</span></div>
+    <div class="g-path g-f1-facts">
+      <div class="g-path-step"><span class="g-eyebrow">Last race · ${last.gp}</span><span class="res">${last.winner}</span><span class="vs">${last.team}</span></div>
+      <div class="g-path-step on"><span class="g-eyebrow">Drivers' champion</span><span class="res">${champ.driver}</span><span class="vs">${champ.team} · ${champ.pts} pts</span></div>
+      <div class="g-path-step"><span class="g-eyebrow">Constructors' champion</span><span class="res">Mercedes</span><span class="vs">Clinched in São Paulo</span></div>
+      <div class="g-path-step"><span class="g-eyebrow">Still to race</span><span class="res">2 rounds</span><span class="vs">Qatar, Abu Dhabi</span></div>
     </div>
-
-    <div class="f1-schedule" style="padding-top:0;">
-      <div class="f1-schedule-head"><h2>Season So Far</h2><span class="eyebrow">21 of 23 rounds · R14 cancelled</span></div>
-      ${renderF1Results()}
-    </div>
-
-    <div class="f1-schedule" style="padding-top:0;">
-      <div class="f1-schedule-head"><h2>Drivers' Championship</h2><span class="eyebrow">Entering Qatar · Antonelli crowned champion</span></div>
-      ${renderF1Standings()}
-    </div>
-
-    <div class="f1-schedule" style="padding-top:0;">
-      ${gRails(ARTICLES.filter(a=>a.sport==='f1'))}
-    </div>
-  </div>
+    ${gSecHead('02','Standings','Drivers\' championship.','Top 10 · after Las Vegas')}
+    <div class="g-f1-std">${renderF1Standings()}</div>
+    ${gSecHead('03','Season','Every round.', F1_SEASON_RESULTS.length+' races run · R14 cancelled · tap for podium')}
+    <div class="g-f1-res">${renderF1Results()}</div>
+    ${gRails(ARTICLES.filter(a=>a.sport==='f1'), 4)}
+  </main>
   ${footer()}`;
 }
 

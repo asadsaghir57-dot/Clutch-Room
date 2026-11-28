@@ -1112,6 +1112,49 @@ footer{margin-top:96px;}
 .div-section-head .sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);}
 .rail-head{margin:56px 0 22px;}
 .scorebar-context{max-width:340px;overflow:hidden;text-overflow:ellipsis;font-family:var(--g-sans);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;}
+.g-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px;}
+.g-path-step{background:var(--paper-raised);border:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:10px;}
+.g-path-step .res{font-family:var(--g-sans);font-size:30px;font-weight:700;letter-spacing:-0.03em;}
+.g-path-step .vs{font-size:14px;color:var(--ink-muted);}
+.g-path-step.on{background:#12284B;border-color:#12284B;color:#fff;}
+.g-path-step.on .g-eyebrow,.g-path-step.on .vs{color:#FFC52F;}
+/* sports news + about in G */
+.about-hero{background:#0F0F0F;border:1px solid rgba(255,255,255,0.08);color:#fff;padding:64px 56px 56px;margin-top:8px;border-radius:6px;border-bottom:0;}
+.about-hero .eyebrow{color:#B9C6E4;font-size:10.5px;}
+.about-hero h1{font-family:var(--g-sans);text-transform:none;font-weight:700;letter-spacing:-0.04em;line-height:0.98;font-size:clamp(40px,5.6vw,76px);max-width:15ch;color:#fff;margin:18px 0 22px;}
+.about-hero p{color:rgba(255,255,255,0.72);font-size:17px;}
+.about-section h2,.about-step .sd h3{font-family:var(--g-sans);text-transform:none;font-weight:700;letter-spacing:-0.02em;}
+.about-section h2{font-size:28px !important;}
+.about-card{border-radius:0;}
+.about-card .n{font-family:var(--g-sans);font-weight:700;font-size:48px;letter-spacing:-0.04em;color:var(--ink);}
+.sn-grid{gap:28px;}
+.sn-card{border-radius:0;}
+.sn-card h3{font-family:var(--g-sans);font-weight:700;letter-spacing:-0.025em;font-size:26px;line-height:1.12;}
+.sn-card-sport{color:var(--ink-muted);}
+@media (max-width:720px){.about-hero{padding:40px 22px 36px;}.about-grid,.sn-grid{grid-template-columns:1fr;}}
+/* mobile masthead: logo + actions on one row, nav on one row */
+@media (max-width:720px){
+  .masthead .masthead-top{display:grid !important;grid-template-columns:1fr auto;grid-template-areas:"logo icons" "nav nav";align-items:center;row-gap:14px;column-gap:12px;padding-top:16px;padding-bottom:12px;}
+  .masthead .masthead-top .logo{grid-area:logo;}
+  .masthead .masthead-top .nav-icons{grid-area:icons;gap:6px;margin:0;}
+  .masthead .masthead-top .nav{grid-area:nav;flex-wrap:nowrap;justify-content:flex-start;gap:16px;margin:0;width:100%;}
+  .masthead .masthead-top .nav > a[href="#/about"],.masthead .masthead-top .nav > a[href="#/sports-news"]{display:none;}
+  .masthead .masthead-top .nav{gap:22px;}
+  .masthead .masthead-top .nav > a,.masthead .masthead-top .nav > .nav-more{font-size:10.5px;letter-spacing:0.04em;white-space:nowrap;}
+  .masthead .masthead-top .g-btn{padding:9px 12px;font-size:10px;gap:6px;}
+}
+/* footer in G */
+footer.g-foot{background:#0F0F0F;color:#F2F1EE;margin-top:120px;padding:64px 0 72px;border-top:0;}
+.g-foot-in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);gap:48px;}
+.g-foot .logo{font-size:30px;color:#fff;display:inline-flex;align-items:center;gap:10px;}
+.g-foot .logo .dot{width:7px;height:7px;background:#E2453B;display:inline-block;}
+.g-foot-brand p{margin-top:18px;max-width:46ch;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,0.6);}
+.g-foot-col{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));column-gap:32px;row-gap:12px;align-content:start;}
+.g-foot-col .g-eyebrow{grid-column:1/-1;color:rgba(255,255,255,0.45);margin-bottom:6px;}
+.g-foot-col:last-child{grid-template-columns:1fr;}
+.g-foot-col a{font-family:var(--g-sans);font-size:15px;font-weight:600;color:#F2F1EE;}
+.g-foot-col a:hover{color:#E2453B;}
+@media (max-width:720px){.g-foot-in{grid-template-columns:1fr 1fr;gap:36px 24px;}.g-foot-brand{grid-column:1/-1;}footer.g-foot{margin-top:72px;padding:48px 0 56px;}}
 </style>
 </head>
 <body>
@@ -2157,10 +2200,13 @@ function renderFixtures(key){
   const scope = FX_LOGO_SCOPE[key];
   // Completed weeks (every game FINAL) show newest-first; any week with a game still
   // to be played is treated as upcoming and pinned to the bottom in chronological order.
-  const completed = fx.weeks.filter(w => w.games.every(g => g.status.indexOf('FINAL') === 0));
-  const upcoming = fx.weeks.filter(w => !w.games.every(g => g.status.indexOf('FINAL') === 0));
+  const isFinal = g => g.status.indexOf('FINAL') === 0;
+  const completed = fx.weeks.filter(w => w.games.every(isFinal));
+  const current = fx.weeks.filter(w => !w.games.every(isFinal) && w.games.some(isFinal));
+  const upcoming = fx.weeks.filter(w => !w.games.some(isFinal));
   const completedNewestFirst = [...completed].reverse();
   return `<div class="fx-wrap">
+    ${current.length ? `<div class="fx-upcoming-head"><h4>In progress</h4></div>${current.map(w => renderFxGroup(w, scope)).join('')}` : ''}
     ${completedNewestFirst.slice(0,2).map(w => renderFxGroup(w, scope)).join('')}
     ${completedNewestFirst.length>2 ? `<details class="fx-earlier"><summary>Earlier rounds (${completedNewestFirst.length-2})</summary>${completedNewestFirst.slice(2).map(w => renderFxGroup(w, scope)).join('')}</details>` : ''}
     ${upcoming.length ? `<div class="fx-upcoming-head"><h4>Next Fixtures</h4></div>${upcoming.map(w => renderFxGroup(w, scope)).join('')}` : ''}
@@ -6001,18 +6047,13 @@ function filterLeague(league){
 }
 
 function footer(){
-  return `<footer><div class="wrap foot-wrap">
-    <div>
-      <div class="disp">CLUTCH ROOM</div>
-      <p>Ranked by what's actually happening right now — recaps, previews and debate across football, MLB, tennis and beyond. Schedules, scores and storylines are researched from real sources and refreshed on a schedule; any opinion/debate "takes" are Clutch Room's own editorial voice, not real quotes from real people.</p>
+  return `<footer class="g-foot"><div class="wrap g-foot-in">
+    <div class="g-foot-brand">
+      <a class="logo disp" href="#/">Clutch<span class="dot"></span>Room</a>
+      <p>Ranked by what's actually happening right now — recaps, previews and debate across football, the NFL, F1, tennis, cricket and more. Scores, schedules and storylines are researched from real sources; debate "takes" are Clutch Room's own editorial voice, not quotes from real people.</p>
     </div>
-    <div class="engine-note">
-      <span class="step">01 DATA FEED</span> live scores, odds & news →
-      <span class="step">02 HEAT RANKING</span> sports ordered by what's in play →
-      <span class="step">03 DRAFT ENGINE</span> auto-generated first draft →
-      <span class="step">04 EDITOR REVIEW</span> human fact-check & voice pass →
-      <span class="step">05 PUBLISH</span> indexed with Article/SportsEvent schema for search & AI answer engines.
-    </div>
+    <nav class="g-foot-col" aria-label="Sports"><span class="g-eyebrow">Sports</span>${SPORTS.map(sp=>`<a href="#/sport/${sp.id}">${sp.name}</a>`).join('')}</nav>
+    <nav class="g-foot-col" aria-label="Clutch Room"><span class="g-eyebrow">Clutch Room</span><a href="#/">Home</a><a href="#/sports-news">Sports News</a><a href="#/about">About</a></nav>
   </div></footer>`;
 }
 
@@ -6301,36 +6342,23 @@ function renderHub(sport){
 }
 
 const MLB_POSTSEASON_PATH = [
-  {rnd:'NLDS', res:'WON 4-1'},
-  {rnd:'NLCS', res:'WON 4-0'},
-  {rnd:'World Series', res:'LEAD 3-1', current:true},
+  {rnd:'NLDS', res:'Won 4-1'},
+  {rnd:'NLCS', res:'Won 4-0', vs:'Dodgers'},
+  {rnd:'World Series', res:'Won 4-1', vs:'Rays', current:true},
 ];
 function renderMLBHub(){
   const s = sportById('mlb');
   const arts = ARTICLES.filter(a=>a.sport==='mlb');
-  const byCat = c => [...arts.filter(a=>a.cat===c)].reverse();
-  const rails = ['recap','preview','injury','debate'].map(c=>({c, items:byCat(c)})).filter(r=>r.items.length);
-  const hero = byCat('recap')[0] || arts[arts.length-1];
-  const statLine = hero.pull || hero.dek;
   return `
   ${masthead({sport:'mlb'})}
-  <div class="mlb-progress" id="mlb-progress"></div>
-  <div class="mlb-page">
-    <nav class="mlb-nav"><span class="mlb-logo">CLUTCH ROOM — BASEBALL EDITION</span><span class="mlb-links"><a href="#/sport/mlb">Home</a><a href="#/">All Sports</a></span></nav>
-    <div class="mlb-hero">
-      <span class="mlb-ghost">WS</span>
-      <div class="mlb-hero-content">
-        <span class="eyebrow">MLB Postseason · ${s.status}</span>
-        <h1>${hero.headline}</h1>
-        <p>${hero.dek}</p>
-      </div>
+  <main class="wrap" style="--accent:var(--${s.accent})">
+    <div class="hub-head">${gHubHead(s)}</div>
+    ${gSecHead('01','Champions','Milwaukee\'s road to the title.','2026 postseason')}
+    <div class="g-path">
+      ${MLB_POSTSEASON_PATH.map(p=>`<div class="g-path-step${p.current?' on':''}"><span class="g-eyebrow">${p.rnd}</span><span class="res">${p.res}</span>${p.vs?`<span class="vs">vs ${p.vs}</span>`:''}</div>`).join('')}
     </div>
-    <div class="mlb-path">
-      ${MLB_POSTSEASON_PATH.map((p,i)=>`${i>0?'<span class="mlb-path-arrow">→</span>':''}<div class="mlb-path-stage${p.current?' is-current':''}"><span class="rnd">${p.rnd}</span><span class="res">${p.res}</span></div>`).join('')}
-    </div>
-    <p class="mlb-stat-line">${statLine}</p>
-    <div class="mlb-section">${gRails(arts)}</div>
-  </div>
+    ${gRails(arts, 2)}
+  </main>
   ${footer()}`;
 }
 
@@ -6426,14 +6454,9 @@ function renderNFLHub(){
     <div class="hub-head">
       ${gHubHead(s)}
     </div>
-    ${['recap','preview','injury','debate'].map(c=>({c, items:[...ARTICLES.filter(a=>a.sport==='nfl' && a.cat===c)].reverse()})).filter(r=>r.items.length).map(r=>`
-      <div id="rail-${r.c}">
-        <div class="rail-head">${catPill(r.c)}<h3 class="disp">${CAT[r.c].label}</h3></div>
-        <div class="rail">${r.items.map(articleCard).join('')}</div>
-      </div>
-    `).join('')}
+    ${gRails(ARTICLES.filter(a=>a.sport==='nfl'))}
     <div id="rail-fixtures">
-      <div class="rail-head"><h3 class="disp">Full Fixtures</h3></div>
+      ${gSecHead('Schedule','Results &amp; fixtures','Week by week.')}
       ${renderFixtures('nfl')}
     </div>
     ${renderNFLStandings()}
@@ -6504,7 +6527,7 @@ function renderAbout(){
 
     <div class="about-section">
       <h2 class="disp" style="font-size:24px;">What we cover</h2>
-      <p>Football (Premier League, Champions League, La Liga, Serie A, Bundesliga, MLS, Saudi Pro League), MLB, Tennis, NFL, NBA, Padel, Cricket, UFC, Boxing and F1 — recaps the morning after, previews and odds before kickoff, injury watches as news breaks, long-form analysis for the stories big enough to earn it, and debate-style takes on the stories worth arguing about. MLB, F1 and NFL get bespoke hubs built around how each sport is actually followed — a World Series path tracker, a race-weekend countdown and track map, a full standings grid with a dedicated stats page for every team; the rest get a lighter hub tuned to how much is in play for that sport right now.</p>
+      <p>Football (Premier League, Champions League and La Liga), MLB, Tennis, NFL, NBA, Padel, Cricket, UFC, Boxing and F1 — recaps the morning after, previews and odds before kickoff, injury watches as news breaks, long-form analysis for the stories big enough to earn it, and debate-style takes on the stories worth arguing about. MLB, F1 and NFL get bespoke hubs built around how each sport is actually followed — a World Series path tracker, a race-weekend countdown and track map, a full standings grid with a dedicated stats page for every team; the rest get a lighter hub tuned to how much is in play for that sport right now.</p>
     </div>
 
     <div class="about-section">

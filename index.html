@@ -1194,6 +1194,11 @@ footer.g-foot{background:#0F0F0F;color:#F2F1EE;margin-top:120px;padding:64px 0 7
   .g-f1 .f1-podium{padding-left:46px;}
 }
 .f1-note{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink-muted);max-width:70ch;}
+.g-score-cover{display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#fff;box-sizing:border-box;}
+.g-score-cover .ic{position:absolute;top:20px;left:22px;width:26px;height:26px;}
+.g-score-cover .ic svg{width:100%;height:100%;}
+.g-score-cover .sc{font-family:var(--g-sans);font-weight:700;letter-spacing:-0.045em;line-height:0.95;font-size:clamp(40px,4.6vw,68px);font-variant-numeric:tabular-nums;}
+.g-score-cover .lg{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;opacity:.6;margin-top:12px;}
 </style>
 </head>
 <body>
@@ -6141,8 +6146,53 @@ const SPORT_COVER = {
   football:'#13265E', nfl:'#3A2614', mlb:'#5A0F12', tennis:'#2F3D12', padel:'#163A2E',
   basketball:'#5A2A0E', f1:'#1E1E22', ufc:'#2A1416', boxing:'#4A0F0E', cricket:'#0F3B2E',
 };
+/* Automatic covers: real photos we already hold, else team crests named in the headline,
+   else the score from the headline. Nothing is invented — every cover comes from the story. */
+const G_PHOTO_NAMES = [
+  ['Alcaraz',{src:'assets/photos/alcaraz.png', cut:true, bg:'#2F3D12'}],
+  ['Verstappen',{src:'assets/photos/verstappen.png', cut:true, bg:'#14213D'}],
+  ['Norris',{src:'assets/photos/norris.png', cut:true, bg:'#3A2410'}],
+  ['Lamine Yamal',{src:'assets/photos/yamal.jpg', pos:'50% 14%'}],
+  ['Raphinha',{src:'assets/photos/raphinha.jpg', pos:'50% 18%'}],
+];
+const G_TEAM_ALIASES = {football:{'Barça':'BAR','Man City':'MCI','Man Utd':'MUN','Atlético':'ATM','Spurs':'TOT','PSG':'PSG','Inter':'INT','Bayern':'BAY','Leeds':'LEE','Newcastle':'NEW','Brighton':'BHA','Tottenham':'TOT','Dortmund':'BVB','Leipzig':'RBL','Real Madrid':'RMA','Villa':'AVL','Forest':'NFO'}};
+let G_TEAM_INDEX = null;
+function gTeamIndex(){
+  if(G_TEAM_INDEX) return G_TEAM_INDEX;
+  const fb = {}, nfl = {};
+  Object.values(FOOTBALL_STANDINGS).forEach(t=>t.rows.forEach(r=>{ fb[r.team]=r.abbr; }));
+  Object.assign(fb, G_TEAM_ALIASES.football);
+  NFL_STANDINGS.forEach(d=>d.teams.forEach(t=>{ nfl[t.name]=t.abbr; nfl[t.name.split(' ').pop()]=t.abbr; }));
+  return (G_TEAM_INDEX = {football:fb, nfl:nfl});
+}
+function gAutoMedia(a){
+  const h = a.headline;
+  for(const [nm,ph] of G_PHOTO_NAMES){ if(h.includes(nm)) return ph; }
+  const stars = a.sport==='football' ? FB_STAR : a.sport==='nfl' ? NFL_QB : null;
+  if(stars){
+    const hit = Object.keys(stars).find(k=>h.includes(stars[k]));
+    if(hit){ const ph = teamHeroPhoto(a.sport, hit); if(ph) return {src:ph.src, cut:ph.cut, pos:ph.pos, bg:(a.sport==='nfl'?NFL_TEAM_COLORS[hit]:(TEAM_HERO_COLORS[hit]||TEAM_COLORS[hit]))||ph.bg||'#0F0F0F'}; }
+  }
+  if(a.sport==='football' && /Cl[aá]sico/.test(h) && !/Barcelona|Barça|Madrid/.test(h)) return {crests:['BAR','RMA']};
+  const idx = gTeamIndex()[a.sport];
+  if(idx){
+    const found = [];
+    Object.keys(idx).sort((x,y)=>y.length-x.length).forEach(name=>{
+      const re = new RegExp('(^|[^\\w])'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w])');
+      const m = h.match(re);
+      if(m && !found.some(f=>f.abbr===idx[name]) && !found.some(f=>m.index>=f.at && m.index<f.at+f.len)) found.push({abbr:idx[name], at:m.index, len:name.length+1});
+    });
+    const crests = found.sort((x,y)=>x.at-y.at).map(f=>f.abbr).filter(c=>teamLogo(a.sport,c)).slice(0,2);
+    if(crests.length) return {crests};
+  }
+  return null;
+}
+function gScoreFrom(h){
+  const m = h.match(/\b\d{1,3}-\d{1,3}(?:\(\d+\))?(?:,\s*\d{1,2}-\d{1,2}(?:\(\d+\))?)*/);
+  return m ? m[0] : '';
+}
 function gMedia(a){
-  const im = ARTICLE_IMG[a.id];
+  const im = ARTICLE_IMG[a.id] || gAutoMedia(a);
   if(im && im.cut) return `<div class="g-media cut" style="background:${im.bg}"><img src="${im.src}" alt="" loading="lazy"></div>`;
   if(im && im.crests){
     const cols = im.crests.map(c=>(a.sport==='nfl'&&typeof NFL_TEAM_COLORS!=='undefined'&&NFL_TEAM_COLORS[c])||(typeof TEAM_HERO_COLORS!=='undefined'&&TEAM_HERO_COLORS[c])||TEAM_COLORS[c]||im.bg);
@@ -6151,6 +6201,12 @@ function gMedia(a){
   }
   if(im) return `<div class="g-media"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></div>`;
   const sp = sportById(a.sport);
+  const sc = gScoreFrom(a.headline);
+  if(sc) return `<div class="g-media g-score-cover" style="background:${SPORT_COVER[a.sport]||'#0F0F0F'}">
+    <span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span>
+    <span class="sc">${sc}</span>
+    <span class="lg">${a.league||sp.name}</span>
+  </div>`;
   return `<div class="g-media" style="background:${SPORT_COVER[a.sport]||'#0F0F0F'}"><div class="g-cover">
     <span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span>
     <span><span class="nm">${sp.name}</span><br><span class="lg">${a.league||({recap:'Recap',analysis:'Analysis',preview:'Preview',debate:'Debate'})[a.cat]||''}</span></span>

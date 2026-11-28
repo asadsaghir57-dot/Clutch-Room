@@ -1199,6 +1199,22 @@ footer.g-foot{background:#0F0F0F;color:#F2F1EE;margin-top:120px;padding:64px 0 7
 .g-score-cover .ic svg{width:100%;height:100%;}
 .g-score-cover .sc{font-family:var(--g-sans);font-weight:700;letter-spacing:-0.045em;line-height:0.95;font-size:clamp(40px,4.6vw,68px);font-variant-numeric:tabular-nums;}
 .g-score-cover .lg{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;opacity:.6;margin-top:12px;}
+/* match centre hero in G */
+.g-h2h{border:0;border-radius:6px;padding:28px 28px 40px;position:relative;}
+.g-h2h .h2h-comp{display:table;margin:0 auto 26px;background:#0F0F0F;color:rgba(255,255,255,0.75);padding:8px 14px;font-size:10.5px;letter-spacing:.1em;}
+.g-h2h .h2h-row{gap:clamp(20px,5vw,72px);flex-wrap:nowrap;}
+.g-h2h .h2h-side{width:clamp(110px,18vw,220px);gap:16px;}
+.g-h2h .h2h-crest{width:clamp(64px,8vw,108px);height:clamp(64px,8vw,108px);background:#fff;border-radius:50%;padding:clamp(12px,1.6vw,20px);box-sizing:border-box;box-shadow:0 12px 32px rgba(0,0,0,.25);}
+.g-h2h .h2h-side:first-child .h2h-name{color:var(--h2h-home-ink);}
+.g-h2h .h2h-side:last-child .h2h-name{color:var(--h2h-away-ink);}
+.g-h2h .h2h-name{font-family:var(--g-sans);font-size:clamp(15px,1.6vw,20px);font-weight:700;letter-spacing:-0.01em;}
+.g-h2h .h2h-score{background:#0F0F0F;color:#fff;padding:18px 26px 16px;gap:6px;min-width:150px;}
+.g-h2h .h2h-score-num{font-family:var(--g-sans);font-weight:700;letter-spacing:-0.05em;font-size:clamp(44px,6vw,80px);color:#fff;}
+.g-h2h .h2h-dash{color:rgba(255,255,255,0.35);}
+.g-h2h .h2h-status{color:#E2453B;}
+.g-h2h .h2h-venue{color:rgba(255,255,255,0.55);}
+@media (max-width:600px){.g-h2h{padding:20px 12px 28px;}.g-h2h .h2h-score{padding:12px 14px;min-width:0;}.g-h2h .h2h-row{gap:10px;}}
+.g-h2h{margin-top:14px;}
 </style>
 </head>
 <body>
@@ -2645,6 +2661,18 @@ const NFL_TEAM_COLORS = {
   LAC:'#0067A6', LAR:'#003594', LV:'#111111', MIA:'#00747B', MIN:'#4F2683', NE:'#002244', NO:'#141414', NYG:'#0B2265',
   NYJ:'#125740', PHI:'#004C54', PIT:'#141414', SF:'#AA0000', SEA:'#002244', TB:'#B30A0A', TEN:'#0C2340', WSH:'#5A1414',
 };
+/* Hero colours for two clubs side by side; if they clash, the away side switches to its
+   alternate (stat-bar colour, then secondary) so the split stays readable. */
+function gColorDist(a,b){
+  const p=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+  const x=p(a), y=p(b); return Math.sqrt(x.reduce((t,v,i)=>t+(v-y[i])**2,0));
+}
+function gPairColors(h,a){
+  const hc = TEAM_HERO_COLORS[h]||TEAM_COLORS[h]||'#1A1A1A';
+  const opts = [TEAM_HERO_COLORS[a], TEAM_COLORS[a], (typeof TEAM_COLORS_SECONDARY!=='undefined'?TEAM_COLORS_SECONDARY[a]:null), '#0F0F0F'].filter(Boolean);
+  const ac = opts.find(c=>gColorDist(c,hc)>110) || '#0F0F0F';
+  return [hc, ac];
+}
 function gIsLight(hex){
   const h = (hex||'').replace('#',''); if(h.length!==6) return false;
   const [r,g,b] = [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4));
@@ -6196,6 +6224,7 @@ function gMedia(a){
   if(im && im.cut) return `<div class="g-media cut" style="background:${im.bg}"><img src="${im.src}" alt="" loading="lazy"></div>`;
   if(im && im.crests){
     const cols = im.crests.map(c=>(a.sport==='nfl'&&typeof NFL_TEAM_COLORS!=='undefined'&&NFL_TEAM_COLORS[c])||(typeof TEAM_HERO_COLORS!=='undefined'&&TEAM_HERO_COLORS[c])||TEAM_COLORS[c]||im.bg);
+    if(cols.length>1 && a.sport!=='nfl' && gColorDist(cols[0],cols[1])<=110) cols[1] = gPairColors(im.crests[0], im.crests[1])[1];
     const bg = cols.length>1 ? `linear-gradient(118deg, ${cols[0]} 0 50%, ${cols[1]} 50% 100%)` : cols[0];
     return `<div class="g-media crest" style="background:${bg}">${im.crests.map(c=>{const l=teamLogo(a.sport==='nfl'?'nfl':'football',c);return l?`<span class="disc"><img src="${l}" alt="" loading="lazy"></span>`:''}).join('')}</div>`;
   }
@@ -8915,7 +8944,8 @@ function renderMatchPage(id){
   <main class="wrap">
     <div class="breadcrumb"><a href="#/">Clutch Room</a> / <a href="#/sport/${m.sport}">${s.name}</a> / Match Center</div>
 
-    <div class="h2h-hero" style="--accent:var(--${s.accent})">
+    ${(()=>{ const [hc,ac] = gPairColors(m.home.abbr, m.away.abbr);
+      return `<div class="h2h-hero g-h2h" style="--accent:var(--${s.accent});background:linear-gradient(110deg, ${hc} 0 50%, ${ac} 50% 100%);--h2h-home-ink:${gIsLight(hc)?'#111':'#fff'};--h2h-away-ink:${gIsLight(ac)?'#111':'#fff'};">`; })()}
       <div class="h2h-comp">${m.competition} · ${m.date}</div>
       <div class="h2h-row">
         ${m.sport==='football' ? `<a class="h2h-side h2h-side-link" href="#/football-team/${m.home.abbr}">${crest(m.home.abbr)}<span class="h2h-name">${m.home.name}</span></a>` : `<div class="h2h-side">${crest(m.home.abbr)}<span class="h2h-name">${m.home.name}</span></div>`}

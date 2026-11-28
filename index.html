@@ -1215,6 +1215,24 @@ footer.g-foot{background:#0F0F0F;color:#F2F1EE;margin-top:120px;padding:64px 0 7
 .g-h2h .h2h-venue{color:rgba(255,255,255,0.55);}
 @media (max-width:600px){.g-h2h{padding:20px 12px 28px;}.g-h2h .h2h-score{padding:12px 14px;min-width:0;}.g-h2h .h2h-row{gap:10px;}}
 .g-h2h{margin-top:14px;}
+/* homepage quiet rows in G */
+.b-quiet-row{padding:14px 8px;}
+.b-quiet-row .nm{font-family:var(--g-sans);font-size:16px;letter-spacing:-0.01em;}
+.b-quiet-row .st{font-family:var(--g-sans);font-size:14px;font-weight:500;line-height:1.4;letter-spacing:0;color:var(--ink-muted);}
+.b-tile.b-quiet,.b-tile.b-quote{border-radius:6px;}
+/* G typography everywhere: Inter Tight for all headings and display numbers; Anton only for the wordmark */
+h1,h2,h3,h4,.disp,
+.b-tile .b-headline,.card h4,.related-callout .rc-headline,.fx-upcoming-head h4,
+.team-stat-row .val,.team-stat-strip .v,.cric-card-title,.subnav-id .sp-name,.h2h-score-num{
+  font-family:var(--g-sans);text-transform:none;font-weight:700;letter-spacing:-0.02em;
+}
+.b-tile .b-headline{font-size:18px;line-height:1.25;letter-spacing:-0.01em;}
+.card h4{font-size:18px;line-height:1.25;}
+.subnav-id .sp-name{font-size:17px;letter-spacing:-0.01em;}
+.cric-card-title{font-size:20px;}
+.team-stat-row .val,.team-stat-strip .v{letter-spacing:-0.03em;font-variant-numeric:tabular-nums;}
+.logo,.logo.disp,.g-foot .logo{font-family:'Anton','Arial Narrow',sans-serif !important;text-transform:uppercase !important;font-weight:400 !important;letter-spacing:0.01em !important;}
+.g-tiles{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));}
 </style>
 </head>
 <body>
@@ -2465,42 +2483,42 @@ function renderNFLStandings(){
   </div>`;
 }
 /* ---------------- NFL team stat pages ---------------- */
-// Season-to-date (through Week 7, 2026) stat leaders and team defense numbers.
+// Season-to-date (through Week 12 Friday, Nov 28 2026; ESPN) stat leaders and team defense numbers.
 // Sourced from ESPN's per-team stats pages (passing/rushing/receiving leaders) and
 // ESPN's league-wide team defense table (https://www.espn.com/nfl/stats/team/_/view/defense).
 const NFL_TEAM_STATS = {
-  BUF:{passing:{name:'Josh Allen',yards:1504},rushing:{name:'James Cook III',yards:627},receiving:{name:'Dalton Kincaid',yards:315},defense:{gp:6,totalYds:2321,passYds:1715,rushYds:606,pts:171}},
-  MIA:{passing:{name:'Malik Willis',yards:1057},rushing:{name:'Ollie Gordon II',yards:339},receiving:{name:'Malik Washington',yards:289},defense:{gp:6,totalYds:2026,passYds:1365,rushYds:661,pts:157}},
-  NE:{passing:{name:'Drake Maye',yards:1784},rushing:{name:'Rhamondre Stevenson',yards:285},receiving:{name:'Hunter Henry',yards:296},defense:{gp:7,totalYds:2210,passYds:1543,rushYds:667,pts:143}},
-  NYJ:{passing:{name:'Geno Smith',yards:1623},rushing:{name:'Braelon Allen',yards:418},receiving:{name:'Garrett Wilson',yards:444},defense:{gp:7,totalYds:2208,passYds:1314,rushYds:894,pts:150}},
-  BAL:{passing:{name:'Lamar Jackson',yards:967},rushing:{name:'Derrick Henry',yards:579},receiving:{name:'Zay Flowers',yards:608},defense:{gp:7,totalYds:2222,passYds:1546,rushYds:676,pts:167}},
-  CIN:{passing:{name:'Joe Burrow',yards:1653},rushing:{name:'Chase Brown',yards:285},receiving:{name:'Tee Higgins',yards:571},defense:{gp:6,totalYds:2080,passYds:1382,rushYds:698,pts:122}},
-  CLE:{passing:{name:'Deshaun Watson',yards:1482},rushing:{name:'Quinshon Judkins',yards:317},receiving:{name:'Denzel Boston',yards:372},defense:{gp:7,totalYds:2227,passYds:1412,rushYds:815,pts:146}},
-  PIT:{passing:{name:'Aaron Rodgers',yards:1699},rushing:{name:'Jaylen Warren',yards:561},receiving:{name:'DK Metcalf',yards:374},defense:{gp:7,totalYds:2126,passYds:1489,rushYds:637,pts:138}},
-  DEN:{passing:{name:'Bo Nix',yards:1271},rushing:{name:'J.K. Dobbins',yards:293},receiving:{name:'Jaylen Waddle',yards:276},defense:{gp:7,totalYds:2443,passYds:1510,rushYds:933,pts:141}},
-  KC:{passing:{name:'Patrick Mahomes',yards:1474},rushing:{name:'Kenneth Walker III',yards:701},receiving:{name:'Travis Kelce',yards:343},defense:{gp:6,totalYds:1940,passYds:1343,rushYds:597,pts:103}},
-  LV:{passing:{name:'Kirk Cousins',yards:1877},rushing:{name:'Ashton Jeanty',yards:328},receiving:{name:'Tre Tucker',yards:474},defense:{gp:7,totalYds:2616,passYds:1611,rushYds:1005,pts:197}},
-  LAC:{passing:{name:'Justin Herbert',yards:1141},rushing:{name:'Omarion Hampton',yards:289},receiving:{name:"Tre' Harris",yards:225},defense:{gp:6,totalYds:1980,passYds:1237,rushYds:743,pts:151}},
-  HOU:{passing:{name:'C.J. Stroud',yards:1867},rushing:{name:'Woody Marks',yards:271},receiving:{name:'Jaylin Noel',yards:331},defense:{gp:7,totalYds:2394,passYds:1708,rushYds:686,pts:170}},
-  IND:{passing:{name:'Daniel Jones',yards:1398},rushing:{name:'Jonathan Taylor',yards:587},receiving:{name:'Josh Downs',yards:307},defense:{gp:7,totalYds:2382,passYds:1511,rushYds:871,pts:180}},
-  JAX:{passing:{name:'Trevor Lawrence',yards:1480},rushing:{name:'Bhayshul Tuten',yards:388},receiving:{name:'Parker Washington',yards:416},defense:{gp:6,totalYds:2076,passYds:1643,rushYds:433,pts:104}},
-  TEN:{passing:{name:'Cam Ward',yards:1179},rushing:{name:'Tony Pollard',yards:478},receiving:{name:'Carnell Tate',yards:413},defense:{gp:7,totalYds:2549,passYds:1631,rushYds:918,pts:156}},
-  DAL:{passing:{name:'Dak Prescott',yards:1851},rushing:{name:'Javonte Williams',yards:472},receiving:{name:'CeeDee Lamb',yards:651},defense:{gp:7,totalYds:2616,passYds:1596,rushYds:1020,pts:180}},
-  NYG:{passing:{name:'Jameis Winston',yards:957},rushing:{name:'Cam Skattebo',yards:418},receiving:{name:'Malik Nabers',yards:605},defense:{gp:7,totalYds:2191,passYds:1294,rushYds:897,pts:161}},
-  PHI:{passing:{name:'Jalen Hurts',yards:933},rushing:{name:'Saquon Barkley',yards:244},receiving:{name:'DeVonta Smith',yards:310},defense:{gp:7,totalYds:2599,passYds:1679,rushYds:920,pts:175}},
-  WSH:{passing:{name:'Jayden Daniels',yards:759},rushing:{name:'Jacory Croskey-Merritt',yards:239},receiving:{name:'Terry McLaurin',yards:230},defense:{gp:6,totalYds:2127,passYds:1524,rushYds:603,pts:172}},
-  CHI:{passing:{name:'Caleb Williams',yards:1020},rushing:{name:"D'Andre Swift",yards:476},receiving:{name:'Luther Burden III',yards:491},defense:{gp:7,totalYds:2194,passYds:1581,rushYds:613,pts:143}},
-  DET:{passing:{name:'Jared Goff',yards:1788},rushing:{name:'Jahmyr Gibbs',yards:620},receiving:{name:'Amon-Ra St. Brown',yards:525},defense:{gp:6,totalYds:2346,passYds:1751,rushYds:595,pts:165}},
-  GB:{passing:{name:'Jordan Love',yards:1958},rushing:{name:'MarShawn Lloyd',yards:142},receiving:{name:'Christian Watson',yards:595},defense:{gp:7,totalYds:2261,passYds:1456,rushYds:805,pts:145}},
-  MIN:{passing:{name:'Kyler Murray',yards:812},rushing:{name:'Aaron Jones Sr.',yards:436},receiving:{name:'Justin Jefferson',yards:302},defense:{gp:6,totalYds:1517,passYds:930,rushYds:587,pts:74}},
-  ARI:{passing:{name:'Jacoby Brissett',yards:1600},rushing:{name:'Jeremiyah Love',yards:245},receiving:{name:'Trey McBride',yards:472},defense:{gp:7,totalYds:2480,passYds:1596,rushYds:884,pts:208}},
-  LAR:{passing:{name:'Matthew Stafford',yards:1989},rushing:{name:'Kyren Williams',yards:492},receiving:{name:'Puka Nacua',yards:485},defense:{gp:7,totalYds:2114,passYds:1304,rushYds:810,pts:159}},
-  SF:{passing:{name:'Brock Purdy',yards:1748},rushing:{name:'Christian McCaffrey',yards:389},receiving:{name:'George Kittle',yards:425},defense:{gp:7,totalYds:2095,passYds:1472,rushYds:623,pts:139}},
-  SEA:{passing:{name:'Sam Darnold',yards:1290},rushing:{name:'Emanuel Wilson',yards:403},receiving:{name:'Jaxon Smith-Njigba',yards:867},defense:{gp:7,totalYds:1637,passYds:1011,rushYds:626,pts:125}},
-  ATL:{passing:{name:'Michael Penix Jr.',yards:1157},rushing:{name:'Bijan Robinson',yards:704},receiving:{name:'Drake London',yards:616},defense:{gp:7,totalYds:2411,passYds:1789,rushYds:622,pts:173}},
-  CAR:{passing:{name:'Bryce Young',yards:1712},rushing:{name:'Chuba Hubbard',yards:459},receiving:{name:'Tetairoa McMillan',yards:511},defense:{gp:6,totalYds:2093,passYds:1174,rushYds:919,pts:166}},
-  NO:{passing:{name:'Tyler Shough',yards:1721},rushing:{name:'Kendre Miller',yards:159},receiving:{name:'Chris Olave',yards:636},defense:{gp:7,totalYds:2609,passYds:1633,rushYds:976,pts:194}},
-  TB:{passing:{name:'Baker Mayfield',yards:679},rushing:{name:'Bucky Irving',yards:558},receiving:{name:'Chris Godwin Jr.',yards:243},defense:{gp:7,totalYds:2063,passYds:1522,rushYds:541,pts:151}},
+  BUF:{passing:{name:'Josh Allen',yards:2608},rushing:{name:'James Cook III',yards:1177},receiving:{name:'Khalil Shakir',yards:572},defense:{gp:11,totalYds:3445,passYds:2430,rushYds:1015,pts:218}},
+  MIA:{passing:{name:'Malik Willis',yards:1396},rushing:{name:'Ollie Gordon II',yards:608},receiving:{name:'Malik Washington',yards:430},defense:{gp:10,totalYds:3290,passYds:2129,rushYds:1161,pts:250}},
+  NE:{passing:{name:'Drake Maye',yards:2330},rushing:{name:'Rhamondre Stevenson',yards:403},receiving:{name:'DeMario Douglas',yards:438},defense:{gp:10,totalYds:3451,passYds:2390,rushYds:1061,pts:242}},
+  NYJ:{passing:{name:'Geno Smith',yards:2402},rushing:{name:'Braelon Allen',yards:713},receiving:{name:'Garrett Wilson',yards:672},defense:{gp:11,totalYds:3582,passYds:2071,rushYds:1511,pts:278}},
+  BAL:{passing:{name:'Lamar Jackson',yards:967},rushing:{name:'Derrick Henry',yards:793},receiving:{name:'Zay Flowers',yards:785},defense:{gp:11,totalYds:3632,passYds:2426,rushYds:1206,pts:294}},
+  CIN:{passing:{name:'Joe Burrow',yards:3095},rushing:{name:'Chase Brown',yards:447},receiving:{name:"Ja'Marr Chase",yards:909},defense:{gp:10,totalYds:3489,passYds:2224,rushYds:1265,pts:215}},
+  CLE:{passing:{name:'Deshaun Watson',yards:2118},rushing:{name:'Quinshon Judkins',yards:423},receiving:{name:'Harold Fannin Jr.',yards:544},defense:{gp:10,totalYds:3274,passYds:2011,rushYds:1263,pts:220}},
+  PIT:{passing:{name:'Aaron Rodgers',yards:2241},rushing:{name:'Jaylen Warren',yards:793},receiving:{name:'DK Metcalf',yards:470},defense:{gp:11,totalYds:3348,passYds:2435,rushYds:913,pts:206}},
+  DEN:{passing:{name:'Bo Nix',yards:2124},rushing:{name:'Jonah Coleman',yards:328},receiving:{name:'Jaylen Waddle',yards:451},defense:{gp:11,totalYds:3812,passYds:2433,rushYds:1379,pts:237}},
+  KC:{passing:{name:'Patrick Mahomes',yards:2883},rushing:{name:'Kenneth Walker III',yards:872},receiving:{name:'Travis Kelce',yards:657},defense:{gp:11,totalYds:3268,passYds:2147,rushYds:1121,pts:176}},
+  LV:{passing:{name:'Kirk Cousins',yards:2340},rushing:{name:'Ashton Jeanty',yards:459},receiving:{name:'Brock Bowers',yards:676},defense:{gp:11,totalYds:4202,passYds:2558,rushYds:1644,pts:327}},
+  LAC:{passing:{name:'Justin Herbert',yards:1851},rushing:{name:'Omarion Hampton',yards:563},receiving:{name:"Tre' Harris",yards:376},defense:{gp:10,totalYds:3434,passYds:2277,rushYds:1157,pts:266}},
+  HOU:{passing:{name:'C.J. Stroud',yards:2656},rushing:{name:'Woody Marks',yards:391},receiving:{name:'Nico Collins',yards:536},defense:{gp:10,totalYds:3255,passYds:2294,rushYds:961,pts:222}},
+  IND:{passing:{name:'Daniel Jones',yards:1974},rushing:{name:'Jonathan Taylor',yards:760},receiving:{name:'Josh Downs',yards:354},defense:{gp:11,totalYds:3903,passYds:2425,rushYds:1478,pts:297}},
+  JAX:{passing:{name:'Trevor Lawrence',yards:2585},rushing:{name:'Bhayshul Tuten',yards:642},receiving:{name:'Parker Washington',yards:748},defense:{gp:10,totalYds:3111,passYds:2215,rushYds:896,pts:167}},
+  TEN:{passing:{name:'Cam Ward',yards:1962},rushing:{name:'Tony Pollard',yards:738},receiving:{name:'Carnell Tate',yards:471},defense:{gp:10,totalYds:3998,passYds:2727,rushYds:1271,pts:290}},
+  DAL:{passing:{name:'Dak Prescott',yards:3340},rushing:{name:'Javonte Williams',yards:860},receiving:{name:'CeeDee Lamb',yards:1242},defense:{gp:12,totalYds:4653,passYds:2918,rushYds:1735,pts:351}},
+  NYG:{passing:{name:'J.J. McCarthy',yards:1088},rushing:{name:'Cam Skattebo',yards:530},receiving:{name:'Malik Nabers',yards:747},defense:{gp:10,totalYds:3105,passYds:1934,rushYds:1171,pts:214}},
+  PHI:{passing:{name:'Jalen Hurts',yards:933},rushing:{name:'Saquon Barkley',yards:378},receiving:{name:'DeVonta Smith',yards:551},defense:{gp:11,totalYds:3852,passYds:2493,rushYds:1359,pts:275}},
+  WSH:{passing:{name:'Jayden Daniels',yards:1788},rushing:{name:'Jayden Daniels',yards:335},receiving:{name:'Antonio Williams',yards:448},defense:{gp:10,totalYds:3449,passYds:2484,rushYds:965,pts:243}},
+  CHI:{passing:{name:'Caleb Williams',yards:2072},rushing:{name:"D'Andre Swift",yards:692},receiving:{name:'Luther Burden III',yards:698},defense:{gp:11,totalYds:3654,passYds:2468,rushYds:1186,pts:232}},
+  DET:{passing:{name:'Jared Goff',yards:3029},rushing:{name:'Jahmyr Gibbs',yards:1303},receiving:{name:'Amon-Ra St. Brown',yards:938},defense:{gp:11,totalYds:3723,passYds:2643,rushYds:1080,pts:259}},
+  GB:{passing:{name:'Jordan Love',yards:3036},rushing:{name:'Kaleb Johnson',yards:227},receiving:{name:'Christian Watson',yards:981},defense:{gp:11,totalYds:3591,passYds:2240,rushYds:1351,pts:247}},
+  MIN:{passing:{name:'Kyler Murray',yards:1022},rushing:{name:'Aaron Jones Sr.',yards:551},receiving:{name:'Justin Jefferson',yards:553},defense:{gp:10,totalYds:2803,passYds:1706,rushYds:1097,pts:161}},
+  ARI:{passing:{name:'Jacoby Brissett',yards:1719},rushing:{name:'Tyler Allgeier',yards:406},receiving:{name:'Trey McBride',yards:689},defense:{gp:11,totalYds:3907,passYds:2490,rushYds:1417,pts:323}},
+  LAR:{passing:{name:'Matthew Stafford',yards:2763},rushing:{name:'Blake Corum',yards:731},receiving:{name:'Puka Nacua',yards:715},defense:{gp:11,totalYds:3089,passYds:2066,rushYds:1023,pts:200}},
+  SF:{passing:{name:'Brock Purdy',yards:2624},rushing:{name:'Christian McCaffrey',yards:568},receiving:{name:'George Kittle',yards:591},defense:{gp:10,totalYds:3098,passYds:2286,rushYds:812,pts:206}},
+  SEA:{passing:{name:'Sam Darnold',yards:1478},rushing:{name:'Emanuel Wilson',yards:403},receiving:{name:'Jaxon Smith-Njigba',yards:1207},defense:{gp:10,totalYds:2361,passYds:1494,rushYds:867,pts:175}},
+  ATL:{passing:{name:'Michael Penix Jr.',yards:1730},rushing:{name:'Bijan Robinson',yards:951},receiving:{name:'Drake London',yards:801},defense:{gp:10,totalYds:3582,passYds:2391,rushYds:1191,pts:258}},
+  CAR:{passing:{name:'Bryce Young',yards:2651},rushing:{name:'Chuba Hubbard',yards:831},receiving:{name:'Tetairoa McMillan',yards:731},defense:{gp:10,totalYds:3402,passYds:2129,rushYds:1273,pts:269}},
+  NO:{passing:{name:'Tyler Shough',yards:2395},rushing:{name:'Tyler Shough',yards:221},receiving:{name:'Chris Olave',yards:866},defense:{gp:10,totalYds:3558,passYds:2244,rushYds:1314,pts:257}},
+  TB:{passing:{name:'Baker Mayfield',yards:1109},rushing:{name:'Bucky Irving',yards:893},receiving:{name:'Emeka Egbuka',yards:296},defense:{gp:10,totalYds:3022,passYds:2201,rushYds:821,pts:209}},
 };
 function nflTeamLookup(abbr){
   for(const div of NFL_STANDINGS){
@@ -2818,7 +2836,7 @@ function renderNFLTeamPage(abbr){
     ${upcoming.length ? `<div class="g-head"><div><span class="g-eyebrow">02 / Fixtures</span><h2>Up next.</h2></div></div>
       <div class="g-tiles">${upcoming.map(g=>gResultTile(g,'nfl',abbr,g.week.split('·')[0].trim())).join('')}</div>` : ''}
 
-    <div class="g-head"><div><span class="g-eyebrow">03 / Season leaders</span><h2>Who's driving it.</h2></div><span class="g-note">Through Week 7 · 2026</span></div>
+    <div class="g-head"><div><span class="g-eyebrow">03 / Season leaders</span><h2>Who's driving it.</h2></div><span class="g-note">Season to date · ESPN, Nov 28</span></div>
     <div class="g-leaders">
       ${teamStatRow('QB Yards', stats.passing.name, stats.passing.yards.toLocaleString()+' yds')}
       ${teamStatRow('Rushing Yards', stats.rushing.name, stats.rushing.yards.toLocaleString()+' yds')}

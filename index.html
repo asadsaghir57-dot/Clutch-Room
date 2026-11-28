@@ -1204,7 +1204,7 @@ footer.g-foot{background:#0F0F0F;color:#F2F1EE;margin-top:120px;padding:64px 0 7
 const SPORTS = [
   {id:'football', name:'Football', accent:'court', heat:92,
     headline:'Liverpool Thrash 10-Man United 4-0 in Pochettino\'s First Game as Arsenal Are Held at Newcastle',
-    status:'Premier League MW12: Brentford win 4-0 at Old Trafford · Leeds 3-0 Coventry · Arsenal v Man City Sunday', deep:'full',
+    status:'Alavés win 2-1 at Real Madrid · Brentford win 4-0 at Old Trafford · Arsenal v Man City Sunday', deep:'full',
     sub:'Premier League · Champions League · La Liga',
     leagues:['All','Champions League','Premier League','La Liga'], live:false},
   {id:'mlb', name:'MLB', accent:'court', heat:20,
@@ -1658,7 +1658,7 @@ const FIXTURES = {
       {away:'RAY', home:'BET', status:'FINAL', score:'1-0'},
       {away:'ATH', home:'MAL', status:'FINAL', score:'4-3'},
       {away:'ATM', home:'ELC', status:'FINAL', score:'3-2'},
-      {away:'ALA', home:'RMA', status:'SAT · Nov 28'},
+      {away:'ALA', home:'RMA', status:'FINAL', score:'2-1'},
       {away:'OSA', home:'VAL', status:'SUN · Nov 29'},
       {away:'BAR', home:'DEP', status:'SUN · Nov 29'},
       {away:'VIL', home:'CEL', status:'SUN · Nov 29'},
@@ -2317,13 +2317,13 @@ const FOOTBALL_STANDINGS = {
   laliga: {label:'La Liga', zones:[[1,5,'Champions League'],[6,6,'Europa League'],[7,7,'Conference League'],[10,10,'Europa League'],[18,20,'Relegation']], rows:[
     {abbr:'BAR', team:'Barcelona', gp:13, w:12, d:0, l:1, gf:51, ga:15, pts:36},
     {abbr:'ATM', team:'Atlético Madrid', gp:14, w:11, d:1, l:2, gf:29, ga:12, pts:34},
-    {abbr:'RMA', team:'Real Madrid', gp:13, w:11, d:0, l:2, gf:33, ga:11, pts:33},
+    {abbr:'RMA', team:'Real Madrid', gp:14, w:11, d:0, l:3, gf:34, ga:13, pts:33},
     {abbr:'BET', team:'Real Betis', gp:14, w:8, d:3, l:3, gf:21, ga:17, pts:27},
     {abbr:'SOC', team:'Real Sociedad', gp:13, w:7, d:1, l:5, gf:23, ga:23, pts:22},
     {abbr:'RAC', team:'Racing Santander', gp:14, w:6, d:2, l:6, gf:23, ga:33, pts:20},
     {abbr:'ATH', team:'Athletic Club', gp:13, w:5, d:4, l:4, gf:19, ga:15, pts:19},
+    {abbr:'ALA', team:'Alavés', gp:14, w:5, d:4, l:5, gf:20, ga:19, pts:19},
     {abbr:'SEV', team:'Sevilla', gp:13, w:5, d:4, l:4, gf:18, ga:20, pts:19},
-    {abbr:'ALA', team:'Alavés', gp:13, w:4, d:4, l:5, gf:18, ga:18, pts:16},
     {abbr:'VIL', team:'Villarreal', gp:13, w:4, d:3, l:6, gf:19, ga:18, pts:15},
     {abbr:'ESP', team:'Espanyol', gp:13, w:4, d:3, l:6, gf:14, ga:14, pts:15},
     {abbr:'DEP', team:'Deportivo', gp:13, w:3, d:6, l:4, gf:16, ga:17, pts:15},
@@ -5175,6 +5175,18 @@ const ARTICLES = [
     ],
     related:'epl-mw11-pochettino-debut',
   },
+  {id:'laliga-md14-alaves-stun-madrid', sport:'football', league:'La Liga', cat:'recap',
+    headline:'Alavés Win 2-1 at the Bernabéu as Bellingham Is Sent Off Late',
+    dek:'Toni Martínez and Ángel Pérez scored for the visitors, Kylian Mbappé pulled one back, and Real Madrid finished with ten men. Barcelona can go five points clear at Deportivo on Sunday.',
+    byline:'Clutch Room Football Desk', mins:3, time:'Nov 28, 2026',
+    qa:[['What was the score?','Real Madrid 1, Alavés 2 at the Santiago Bernabéu on Nov 28. Toni Martínez (22\') and Ángel Pérez (61\') scored for Alavés; Kylian Mbappé (69\') replied.'],
+        ['Who was sent off?','Jude Bellingham was shown a red card in the 88th minute.']],
+    body:[
+      'Alavés beat Real Madrid at the Santiago Bernabéu. Toni Martínez put Alavés ahead in the 22nd minute and Ángel Pérez doubled the lead just after the hour. Kylian Mbappé scored eight minutes later, but Madrid could not find an equaliser, and Jude Bellingham was sent off in the 88th minute.',
+      'The defeat leaves Madrid third on 33 points from 14 games. Atlético Madrid, who won 3-2 at Elche earlier on Saturday, are second on 34. Barcelona lead on 36 with a game in hand and play at Deportivo on Sunday.',
+    ],
+    related:'epl-mw12-brentford-old-trafford',
+  },
 ];
 
 /* ---------------- insider wire (illustrative — credits real outlets, not fabricated individual quotes) ---------------- */
@@ -6102,6 +6114,7 @@ const FEATURED_ID = 'barca-villarreal-sabah-comeback';
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 const ARTICLE_IMG = {
+  'laliga-md14-alaves-stun-madrid':{crests:['RMA','ALA'], bg:'#F5F4F0'},
   'nfl-week12-thu-fri-walkoffs':{crests:['PHI','BUF'], bg:'#004C54'},
   'epl-mw12-brentford-old-trafford':{crests:['MUN','BRE'], bg:'#DA291C'},
   'epl-mw11-pochettino-debut':{crests:['LIV','MUN'], bg:'#C8102E'},
@@ -6132,7 +6145,7 @@ function gMedia(a){
   const im = ARTICLE_IMG[a.id];
   if(im && im.cut) return `<div class="g-media cut" style="background:${im.bg}"><img src="${im.src}" alt="" loading="lazy"></div>`;
   if(im && im.crests){
-    const cols = im.crests.map(c=>(a.sport==='nfl'&&typeof NFL_TEAM_COLORS!=='undefined'&&NFL_TEAM_COLORS[c])||TEAM_COLORS[c]||im.bg);
+    const cols = im.crests.map(c=>(a.sport==='nfl'&&typeof NFL_TEAM_COLORS!=='undefined'&&NFL_TEAM_COLORS[c])||(typeof TEAM_HERO_COLORS!=='undefined'&&TEAM_HERO_COLORS[c])||TEAM_COLORS[c]||im.bg);
     const bg = cols.length>1 ? `linear-gradient(118deg, ${cols[0]} 0 50%, ${cols[1]} 50% 100%)` : cols[0];
     return `<div class="g-media crest" style="background:${bg}">${im.crests.map(c=>{const l=teamLogo(a.sport==='nfl'?'nfl':'football',c);return l?`<span class="disc"><img src="${l}" alt="" loading="lazy"></span>`:''}).join('')}</div>`;
   }

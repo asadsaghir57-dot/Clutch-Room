@@ -1233,6 +1233,33 @@ h1,h2,h3,h4,.disp,
 .team-stat-row .val,.team-stat-strip .v{letter-spacing:-0.03em;font-variant-numeric:tabular-nums;}
 .logo,.logo.disp,.g-foot .logo{font-family:'Anton','Arial Narrow',sans-serif !important;text-transform:uppercase !important;font-weight:400 !important;letter-spacing:0.01em !important;}
 .g-tiles{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));}
+/* phone: compact two-up scores, single-column sport tiles */
+@media (max-width:760px){
+  .g-scores{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  .g-score{padding:14px 14px 16px;gap:10px;}
+  .g-score .tm{font-size:15px;gap:6px;}
+  .g-score .tm img{width:18px;height:18px;}
+  .g-score .tm .nm{gap:7px;}
+  .g-band .wrap{padding-top:48px;padding-bottom:48px;}
+  .bento{grid-template-columns:1fr !important;}
+  .b-tile.b-2{grid-column:auto;}
+  .b-tile{min-height:0;}
+}
+/* phone: first story large, the rest as compact thumbnail rows */
+@media (max-width:760px){
+  .g-grid{gap:0;}
+  .g-grid > .g-card{padding:0 0 28px;}
+  .g-grid > .g-card ~ .g-card{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:6px;padding:18px 0;border-top:1px solid var(--line);align-items:start;}
+  .g-grid > .g-card ~ .g-card[style*="display: none"],.g-grid > .g-card ~ .g-card[style*="display:none"]{display:none !important;}
+  .g-grid > .g-card ~ .g-card .g-media{grid-row:1 / 4;aspect-ratio:1;border-radius:4px;}
+  .g-grid > .g-card ~ .g-card .ttl{font-size:16px;line-height:1.25;}
+  .g-grid > .g-card ~ .g-card .by{display:none;}
+  .g-grid > .g-card ~ .g-card .g-cover .nm,.g-grid > .g-card ~ .g-card .g-cover .lg,.g-grid > .g-card ~ .g-card .g-score-cover .lg{display:none;}
+  .g-grid > .g-card ~ .g-card .g-score-cover{padding:10px;justify-content:center;align-items:center;}
+  .g-grid > .g-card ~ .g-card .g-score-cover .sc{font-size:19px;text-align:center;}
+  .g-grid > .g-card ~ .g-card .g-score-cover .ic{display:none;}
+  .g-capped > .g-card:nth-child(n+7){display:none !important;}
+}
 </style>
 </head>
 <body>

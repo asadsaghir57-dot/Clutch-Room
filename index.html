@@ -1283,6 +1283,8 @@ h1,h2,h3,h4,.disp,
 .search-empty{color:rgba(255,255,255,0.55);padding:12px 10px;font-size:14px;}
 .subnav-id .sp-ic{width:22px;height:22px;display:inline-flex;flex:none;}
 .subnav-id .sp-ic svg{width:100%;height:100%;}
+.g-404{margin-top:24px;}
+.g-404 .g-btn{margin-top:24px;background:#fff;color:#0F0F0F;border-color:#fff;display:inline-flex;}
 </style>
 </head>
 <body>
@@ -2810,7 +2812,7 @@ function renderFootballTeamPage(abbr){
   const standings = footballTeamLookup(abbr);
   const schedule = footballTeamSchedule(abbr);
   if(!standings.length && !schedule.length){
-    return `${masthead({sport:'football'})}<main class="wrap"><p style="padding:60px 0;">Team not found.</p></main>${footer()}`;
+    return `${masthead({sport:'football'})}${gNotFound('team')}${footer()}`;
   }
   const name = footballTeamName(abbr);
   const logo = teamLogo('football', abbr);
@@ -2858,7 +2860,7 @@ function renderNFLTeamPage(abbr){
   const found = nflTeamLookup(abbr);
   const stats = NFL_TEAM_STATS[abbr];
   if(!found || !stats){
-    return `${masthead({sport:'nfl'})}<main class="wrap"><p style="padding:60px 0;">Team not found.</p></main>${footer()}`;
+    return `${masthead({sport:'nfl'})}${gNotFound('team')}${footer()}`;
   }
   const {team, divName} = found;
   const logo = teamLogo('nfl', abbr);
@@ -6488,6 +6490,13 @@ function gRails(arts, startNum){
 function gSecHead(num, eyebrow, title, note){
   return `<div class="g-head"><div><span class="g-eyebrow">${num} / ${eyebrow}</span><h2>${title}</h2></div>${note?`<span class="g-note">${note}</span>`:''}</div>`;
 }
+function gNotFound(kind){
+  const latest = [...ARTICLES].reverse().slice(0,3);
+  return `<main class="wrap">
+    <div class="about-hero g-404"><span class="eyebrow">404 · ${kind}</span><h1>That ${kind} isn't here.</h1><p>The link may be old, or the ${kind} may have moved. Here's what's new instead.</p><a class="g-btn light" href="#/">Back to the homepage ↗</a></div>
+    <div class="g-grid">${latest.map(gStoryCard).join('')}</div>
+  </main>`;
+}
 function gHubHead(s){
   const latest = [...ARTICLES].reverse().filter(a=>a.sport===s.id && a.cat!=='debate').slice(0,3);
   return `<div class="g-hub">
@@ -8980,7 +8989,7 @@ const MATCH_STATS = {
 };
 function renderMatchPage(id){
   const m = MATCH_STATS[id];
-  if(!m){ return `${masthead({sport:null})}<main class="wrap"><p style="padding:60px 0;">Match not found.</p></main>${footer()}`; }
+  if(!m){ return `${masthead({sport:null})}${gNotFound('match')}${footer()}`; }
   const s = sportById(m.sport);
   const crest = (abbr) => {
     const logo = teamLogo(m.sport, abbr);
@@ -9059,7 +9068,7 @@ function renderMatchPage(id){
 
 function renderArticle(id){
   const a = articleById(id);
-  if(!a){ return `${masthead({sport:null})}<main class="wrap"><p style="padding:60px 0;">Article not found.</p></main>${footer()}`; }
+  if(!a){ return `${masthead({sport:null})}${gNotFound('article')}${footer()}`; }
   const s = sportById(a.sport);
   const catLabel = (CAT[a.cat] && CAT[a.cat].label) || a.cat;
   const more = [...ARTICLES].reverse().filter(x=>x.sport===a.sport && x.id!==a.id && x.cat!=='debate').slice(0,3);

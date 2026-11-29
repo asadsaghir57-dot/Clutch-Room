@@ -1272,6 +1272,17 @@ h1,h2,h3,h4,.disp,
 .sb-live b{font-weight:700;color:#fff;}
 @keyframes sbpulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.sb-live .dot{animation:none;}}
+/* search in G */
+.search-panel{width:min(440px,calc(100vw - 32px));padding:14px;border-radius:6px;background:#0F0F0F;border-color:rgba(255,255,255,0.12);box-shadow:0 24px 60px rgba(0,0,0,.45);}
+.search-input{font-family:var(--g-sans);font-size:16px;padding:12px 14px;border-radius:4px;background:#1A1A18;border-color:rgba(255,255,255,0.14);color:#F2F1EE;}
+.search-results{max-height:min(60vh,460px);margin-top:10px;}
+.search-result{padding:12px 10px;gap:5px;border-radius:4px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.search-result:hover,.search-result:focus-visible,.search-result.active{background:#1F1F1C;}
+.search-result .sr-sport{color:rgba(255,255,255,0.45);font-weight:500;}
+.search-result .sr-headline{font-family:var(--g-sans);font-size:15px;font-weight:600;color:#F2F1EE;letter-spacing:-0.01em;}
+.search-empty{color:rgba(255,255,255,0.55);padding:12px 10px;font-size:14px;}
+.subnav-id .sp-ic{width:22px;height:22px;display:inline-flex;flex:none;}
+.subnav-id .sp-ic svg{width:100%;height:100%;}
 </style>
 </head>
 <body>
@@ -5983,7 +5994,7 @@ function subnavHtml(sport){
     {label:'Recaps', cat:'recap'},
   ];
   return `<div class="subnav" style="--accent:var(--${sport.accent})"><div class="subnav-inner">
-    <div class="subnav-id"><span class="mono-badge">${sport.name.slice(0,2).toUpperCase()}</span><span class="sp-name">${sport.name}</span></div>
+    <div class="subnav-id"><span class="sp-ic" aria-hidden="true">${SPORT_ICONS[sport.id]||''}</span><span class="sp-name">${sport.name}</span></div>
     <a class="subtab active" href="#/sport/${sport.id}">Home</a>
     ${tabs.map(t=> hasRail(t.cat)
       ? `<span class="subtab" role="button" tabindex="0" onclick="scrollToRail('rail-${t.cat}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${t.label}</span>`
@@ -5992,31 +6003,6 @@ function subnavHtml(sport){
   </div></div>`;
 }
 
-function liveNowCardHtml(s){
-  const g = GAMES[s.id] && GAMES[s.id].games[0];
-  const icon = SPORT_ICONS[s.id] || '';
-  const matchup = g ? `${g.away.abbr} vs ${g.home.abbr}` : s.name;
-  const score = g && g.away_score;
-  const detail = g && g.note;
-  return `<a class="lt-card" href="#/sport/${s.id}">
-    <span class="b-icon" style="width:16px;height:16px;">${icon}</span>
-    <span class="st live">LIVE</span>
-    <span>${matchup}</span>
-    ${score ? `<span class="score tnum">${score}</span>` : ''}
-    ${detail ? `<span>${detail}</span>` : ''}
-  </a>`;
-}
-function liveNowHtml(){
-  const liveSports = SPORTS.filter(s=>s.live);
-  if(!liveSports.length) return '';
-  const content = `<span class="lt-label"><span class="dot"></span>Live Now</span>${liveSports.map(liveNowCardHtml).join('')}`;
-  return `<div class="live-tracker">
-    <div class="live-tracker-inner">
-      <div class="marquee-track">${content}</div>
-      <div class="marquee-track" aria-hidden="true">${content}</div>
-    </div>
-  </div>`;
-}
 function masthead(ctx){
   const sport = ctx.sport ? sportById(ctx.sport) : null;
   return `
@@ -6142,11 +6128,12 @@ function performSearch(q){
   if(input) input.removeAttribute('aria-activedescendant');
   const query = q.trim().toLowerCase();
   if(!query){ resultsEl.innerHTML=''; if(input) input.setAttribute('aria-expanded','false'); return; }
-  const matches = ARTICLES.filter(a=>
-    a.headline.toLowerCase().includes(query) ||
-    (a.dek && a.dek.toLowerCase().includes(query)) ||
-    sportById(a.sport).name.toLowerCase().includes(query)
-  ).slice(0,6);
+  // Newest first. "Barcelona" and "Barça" match each other.
+  const terms = [query];
+  if(query.includes('barcelona')) terms.push(query.replace('barcelona','barça'));
+  if(query.includes('barça')||query.includes('barca')) terms.push('barcelona');
+  const hit = t => t && terms.some(q=>t.toLowerCase().includes(q));
+  const matches = [...ARTICLES].reverse().filter(a=> hit(a.headline) || hit(a.dek) || hit(sportById(a.sport).name) || hit(a.league)).slice(0,8);
   if(input) input.setAttribute('aria-expanded', matches.length ? 'true' : 'false');
   if(!matches.length){
     resultsEl.innerHTML = '';
@@ -6156,7 +6143,7 @@ function performSearch(q){
     resultsEl.appendChild(div);
     return;
   }
-  resultsEl.innerHTML = matches.map((a,i)=>`<a href="#/article/${a.id}" id="search-opt-${i}" role="option" aria-selected="false" class="search-result" onclick="closeSearch()" onmouseenter="setSearchActive(${i})"><span class="sr-sport">${sportById(a.sport).name}</span><span class="sr-headline">${a.headline}</span></a>`).join('');
+  resultsEl.innerHTML = matches.map((a,i)=>`<a href="#/article/${a.id}" id="search-opt-${i}" role="option" aria-selected="false" class="search-result" onclick="closeSearch()" onmouseenter="setSearchActive(${i})"><span class="sr-sport">${a.league||sportById(a.sport).name} · ${a.time||''}</span><span class="sr-headline">${a.headline}</span></a>`).join('');
 }
 document.addEventListener('click', function(e){
   const panel = document.getElementById('searchPanel');

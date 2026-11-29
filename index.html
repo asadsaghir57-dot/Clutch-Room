@@ -1314,8 +1314,8 @@ const SPORTS = [
     headline:'Wembanyama Scores 44 but Avdija\'s 33 Lift Blazers Past Spurs 116-111',
     status:'Nov 25: POR 116-111 SA · MIN 113-106 OKC · NY 121-102 CLE · PHI 111-104 MIA', deep:'light', sub:'NBA', live:false},
   {id:'f1', name:'F1', accent:'away', heat:93,
-    headline:'Max Verstappen Wins the Las Vegas Grand Prix; Qatar Is Next',
-    status:'Qatar GP: Russell on pole, Antonelli 2nd, Verstappen 6th · Race Sun 11:00 AM ET', deep:'none', sub:'Formula 1'},
+    headline:'Antonelli Leads a Mercedes One-Two in Qatar; Abu Dhabi Finale Next',
+    status:'Qatar GP: Antonelli wins, Russell 2nd, Piastri 3rd · Season finale in Abu Dhabi, Dec 6', deep:'none', sub:'Formula 1'},
   {id:'ufc', name:'UFC', accent:'away', heat:58,
     headline:'Navajo Stirling Finishes Jiří Procházka in Round 2 in Doha',
     status:'Doha: Stirling beat Procházka (R2) · UFC 334: Gane beat Hokit, Harrison beat Nunes · Next: Adesanya v Magomedov, Dec 5', deep:'light', sub:'Mixed martial arts'},
@@ -1323,8 +1323,8 @@ const SPORTS = [
     headline:'Alycia Baumgardner Wins IBF Lightweight Title, Becomes Two-Division Champion',
     status:'Baumgardner won the IBF lightweight title · Foster unified the WBC, WBO and IBF super featherweight titles', deep:'light', sub:'Professional boxing'},
   {id:'cricket', name:'Cricket', accent:'away', heat:90,
-    headline:'India 116/6 in Reply to New Zealand\'s 356 After Day 2 in Christchurch',
-    status:'NZ v IND 2nd Test: India 116/6, trail by 240 · Pakistan beat Sri Lanka 1-0 in the Test series', deep:'light', sub:'International & league cricket', live:true},
+    headline:'New Zealand Lead India by 243 After Day 3 in Christchurch',
+    status:'NZ v IND 2nd Test, Day 3: NZ 356 & 133/3, India 246 · NZ lead by 243', deep:'light', sub:'International & league cricket', live:true},
 ];
 const sportById = id => SPORTS.find(s=>s.id===id);
 const tierOf = h => h>=85?1:h>=65?2:h>=45?3:4;
@@ -1514,7 +1514,7 @@ const GAMES = {
     {status:'FINAL/OT', away:{abbr:'TB',record:'19'}, home:{abbr:'PIT',record:'26'}, note:'Week 7 · Steelers win in OT'},
   ]},
   cricket:{context:'STUMPS, DAY 4: PAKISTAN 434/9 DECL & 57/1 (21.2 OV), LEAD SRI LANKA\'S 446 ALL OUT (117.2 OV) BY 45 RUNS AT RAWALPINDI — TAYYAB ARIF OUT LBW FOR 11 EARLY IN THE SECOND INNINGS, AZAN AWAIS (22*) AND MOHAMMAD TAHA (24*) UNBEATEN, ADDING AN UNBROKEN 42 SINCE LUNCH, BEFORE BAD LIGHT ENDED PLAY EARLY — DAY 5, THE FINAL DAY, RESUMES FRIDAY — DEBUTANT SAQIB KHAN FINISHES WITH A MAIDEN TEST SEVEN-WICKET HAUL, 7/130 OFF 34 OVERS, AFTER REMOVING BOTH OVERNIGHT CENTURIONS: DHANANJAYA DE SILVA c GHAZI GHORI FOR 167 (246 BALLS, 20 FOURS) AT 404/5, THEN CAPTAIN KUSAL MENDIS c GHAZI GHORI FOR 119 (202 BALLS, 10 FOURS, 4 SIXES) AT 412/6 — RAZAULLAH TOOK THE FINAL WICKET, MILAN RATHNAYAKA c TAYYAB ARIF FOR 12 · PAKISTAN HAD DECLARED AT 434/9: SAUD SHAKEEL FALLS FOR 93, SEVEN SHORT OF A CENTURY, DEBUTANT ARAFAT MINHAS MAKES A MAIDEN FIFTY OF 52 — ASITHA FERNANDO AND DILSHAN MADUSHANKA EACH TAKE 3 WICKETS · IND VS NZ 3RD ODI AT HAMILTON ABANDONED WITHOUT A BALL BOWLED DUE TO RAIN, INDIA LEAD THE 5-MATCH SERIES 2-0 WITH THE 4TH ODI AT BAY OVAL NOV 13 · IND BEAT NZ BY 4 RUNS (DLS) IN A LOW-SCORING 2ND ODI AT WELLINGTON: NEW ZEALAND BOWLED OUT FOR 134 IN 41 OVERS — DARYL MITCHELL 55, MITCHELL SANTNER 31; GURNOOR BRAR A CAREER-BEST 4/30 — INDIA\'S RAIN-CUT CHASE FELL AT 113/7 IN 26 OVERS (SHREYAS IYER 30, KL RAHUL 26*) BUT GOT HOME BY 4 RUNS ON DLS, BRAR NAMED PLAYER OF THE MATCH · IND BEAT NZ BY 5 WICKETS (DLS) IN THE 1ST ODI AT EDEN PARK: NEW ZEALAND BOWLED OUT FOR 185 IN 40.2 OVERS — ARSHDEEP SINGH 4-FOR, GURNOOR BRAR 3, ANSHUL KAMBOJ 2 — RAIN RESET INDIA\'S TARGET TO 143 FROM 32 OVERS, KOHLI (74) AND GILL (37) GOT INDIA THERE AT 143/5 IN 22.4 OVERS, KAMBOJ NAMED PLAYER OF THE MATCH · SOUTH AFRICA BEAT AUSTRALIA 2-1 IN THE TEST SERIES (WIN BY 176 RUNS IN THE NEWLANDS DECIDER), CLIMBING TO NO. 1 IN THE ICC TEST RANKINGS FOR THE FIRST TIME IN NEARLY A DECADE — SOUTH AFRICA ALSO WON THE ODI LEG 2-1 · INDIA TAKE THE IND-NZ T20I SERIES 3-2 AFTER NEW ZEALAND WIN THE LAST TWO (87 RUNS IN AUCKLAND, 7 WICKETS IN HAMILTON) · PAKISTAN WIN ODI TRI-SERIES: FAKHAR ZAMAN\'S 127 AND ARAFAT MINHAS\' MATCH-TURNING 61 CHASE DOWN SRI LANKA\'S 325/8 TO WIN THE FINAL BY 3 WICKETS AT GADDAFI STADIUM — PAKISTAN\'S FIRST HOME TRI-SERIES TITLE AFTER FALLING SHORT IN 1994, 2004 AND 2025 · ENGLAND BEAT SRI LANKA BY 55 RUNS IN DEAD-RUBBER 6TH MATCH: DUCKETT\'S CAREER-BEST 167 · SRI LANKA BEAT PAKISTAN BY 8 WICKETS IN 5TH ODI: MADUSHANKA\'S CAREER-BEST 5/34 · PAKISTAN BEAT ENGLAND BY 1 WICKET IN 4TH ODI: SHADAB KHAN UNBEATEN 113', games:[
-    {status:'LIVE', away:{abbr:'IND',record:'116/6'}, home:{abbr:'NZ',record:'356'}, note:'2nd Test · Hagley Oval, Christchurch · Stumps, Day 2 · India trail by 240 runs'},
+    {status:'LIVE', away:{abbr:'IND',record:'246'}, home:{abbr:'NZ',record:'356 & 133/3'}, note:'2nd Test · Hagley Oval, Christchurch · Stumps, Day 3 · New Zealand lead by 243 runs'},
     {status:'FINAL', away:{abbr:'SL',record:'98 & 316'}, home:{abbr:'PAK',record:'325 & 90/2'}, note:'2nd Test · Rawalpindi · Pakistan won by 8 wickets and take the series 1-0'},
     {status:'DRAW', away:{abbr:'SL',record:'446'}, home:{abbr:'PAK',record:'434/9d & 284/8'}, note:'1st Test · Rawalpindi · Match drawn; Saud Shakeel made 93 in Pakistan\'s second innings'},
     {status:'ABANDONED', away:{abbr:'IND'}, home:{abbr:'NZ'}, note:'3rd ODI · Seddon Park, Hamilton · Abandoned without a ball bowled due to persistent rain; India still lead the 5-match series 2-0 with two games to play — 4th ODI at Bay Oval, Mount Maunganui, Nov 13'},
@@ -1750,8 +1750,8 @@ const FIXTURES = {
       {away:'ATH', home:'MAL', status:'FINAL', score:'4-3'},
       {away:'ATM', home:'ELC', status:'FINAL', score:'3-2'},
       {away:'ALA', home:'RMA', status:'FINAL', score:'2-1'},
-      {away:'OSA', home:'VAL', status:'SUN · Nov 29'},
-      {away:'BAR', home:'DEP', status:'SUN · Nov 29'},
+      {away:'OSA', home:'VAL', status:'FINAL', score:'1-1'},
+      {away:'BAR', home:'DEP', status:'FINAL', score:'5-1'},
       {away:'VIL', home:'CEL', status:'SUN · Nov 29'},
       {away:'SEV', home:'SOC', status:'SUN · Nov 29'},
     ]},
@@ -1798,11 +1798,11 @@ const FIXTURES = {
       {away:'COV', home:'LEE', status:'FINAL', score:'0-3'},
       {away:'BRE', home:'MUN', status:'FINAL', score:'4-0'},
       {away:'AVL', home:'IPS', status:'FINAL', score:'2-2'},
-      {away:'LIV', home:'EVE', status:'SUN · Nov 29'},
-      {away:'NEW', home:'BHA', status:'SUN · Nov 29'},
-      {away:'HUL', home:'CRY', status:'SUN · Nov 29'},
-      {away:'BOU', home:'FUL', status:'SUN · Nov 29'},
-      {away:'TOT', home:'SUN', status:'SUN · Nov 29'},
+      {away:'LIV', home:'EVE', status:'FINAL', score:'1-1'},
+      {away:'NEW', home:'BHA', status:'FINAL', score:'1-0'},
+      {away:'HUL', home:'CRY', status:'FINAL', score:'3-2'},
+      {away:'BOU', home:'FUL', status:'FINAL', score:'2-1'},
+      {away:'TOT', home:'SUN', status:'FINAL', score:'2-0'},
       {away:'MCI', home:'ARS', status:'SUN · Nov 29'},
     ]},
   ]},
@@ -1814,10 +1814,10 @@ const CRICKET_LIVE_MATCH = {
   venue:'Hagley Oval, Christchurch', date:'Nov 27 - Dec 1, 2026',
   status:'live',
   teams:{
-    away:{abbr:'IND', name:'India', score:116, wkts:6, overs:'46'},
-    home:{abbr:'NZ', name:'New Zealand', score:'356 all out', wkts:null, overs:'116.3'},
+    away:{abbr:'IND', name:'India', score:'246 all out', wkts:null, overs:''},
+    home:{abbr:'NZ', name:'New Zealand', score:'356 & 133', wkts:3, overs:'46'},
   },
-  resultLine:'Stumps, Day 2: New Zealand were bowled out for 356 in 116.3 overs. India closed on 116/6, trailing by 240 runs.',
+  resultLine:'Stumps, Day 3: India were bowled out for 246 in reply to New Zealand\'s 356. New Zealand closed on 133/3 in their second innings, a lead of 243 runs.',
 };
 const CRICKET_SCORECARDS = {
   'pak-sl-1st-odi':{
@@ -3105,12 +3105,12 @@ function renderCricketMatchCard(m, hasReport){
       <div class="cric-card-team">
         ${teamBadge(m.teams.away.abbr)}
         <span class="nm">${m.teams.away.name}</span>
-        ${m.teams.away.score!=null ? `<span class="sc tnum">${m.teams.away.score}${m.teams.away.wkts!=null?'/'+m.teams.away.wkts:''}</span><span class="ov">(${m.teams.away.overs} ov)</span>` : ''}
+        ${m.teams.away.score!=null ? `<span class="sc tnum">${m.teams.away.score}${m.teams.away.wkts!=null?'/'+m.teams.away.wkts:''}</span>${m.teams.away.overs?`<span class="ov">(${m.teams.away.overs} ov)</span>`:''}` : ''}
       </div>
       <div class="cric-card-team">
         ${teamBadge(m.teams.home.abbr)}
         <span class="nm">${m.teams.home.name}</span>
-        ${m.teams.home.score!=null ? `<span class="sc tnum">${m.teams.home.score}${m.teams.home.wkts!=null?'/'+m.teams.home.wkts:''}</span><span class="ov">(${m.teams.home.overs} ov)</span>` : ''}
+        ${m.teams.home.score!=null ? `<span class="sc tnum">${m.teams.home.score}${m.teams.home.wkts!=null?'/'+m.teams.home.wkts:''}</span>${m.teams.home.overs?`<span class="ov">(${m.teams.home.overs} ov)</span>`:''}` : ''}
       </div>
     </div>
     <div class="cric-card-result">${m.resultLine}</div>
@@ -5290,6 +5290,19 @@ const ARTICLES = [
     ],
     related:'epl-mw12-brentford-old-trafford',
   },
+  {id:'laliga-md14-raphinha-hattrick-deportivo', sport:'football', league:'La Liga', cat:'recap',
+    headline:'Raphinha Hat-Trick as Barcelona Win 5-1 at Deportivo and Go Five Points Clear',
+    dek:'Lamine Yamal scored inside two minutes, Dani Olmo headed a second and Raphinha added three after half-time. With Real Madrid beaten by Alavés on Saturday, Barcelona lead Atlético by five.',
+    byline:'Clutch Room Football Desk', mins:3, time:'Nov 29, 2026',
+    qa:[['What was the score?','Deportivo 1, Barcelona 5 on Nov 29. Lamine Yamal (2\'), Dani Olmo (20\') and Raphinha (50\', 83\', 90+1\') scored; Pierre-Emerick Aubameyang (9\') replied for Deportivo.'],
+        ['Where does it leave the table?','Barcelona have 39 points from 14 games, five clear of Atlético Madrid and six ahead of Real Madrid.']],
+    body:[
+      'Lamine Yamal needed less than two minutes to put Barcelona ahead at Riazor. Pierre-Emerick Aubameyang equalised for Deportivo in the 9th minute, but Dani Olmo headed Barcelona back in front in the 20th and they did not look back.',
+      'Raphinha took over after the break. He headed in the third in the 50th minute, volleyed the fourth in the 83rd and completed his hat-trick in stoppage time.',
+      'The win came a day after Real Madrid lost 2-1 at home to Alavés and Atlético Madrid won 3-2 at Elche. Barcelona now have 39 points from 14 games, five more than Atlético and six more than Madrid.',
+    ],
+    related:'laliga-md14-alaves-stun-madrid',
+  },
 ];
 
 /* ---------------- insider wire (illustrative — credits real outlets, not fabricated individual quotes) ---------------- */
@@ -5852,17 +5865,18 @@ const F1_SEASON_RESULTS = [
       {pos:22, driver:'V. Bottas', team:'Cadillac', gap:'DNS'},
     ]},
   {round:21, gp:'Las Vegas, USA', winner:'M. Verstappen', team:'Red Bull', note:'Verstappen wins from 2nd on the grid; Antonelli started on pole and finished 4th', podium:[{driver:'M. Verstappen',team:'Red Bull'},{driver:'L. Norris',team:'McLaren'},{driver:'O. Piastri',team:'McLaren'}]},
+  {round:22, gp:'Lusail, Qatar', winner:'K. Antonelli', team:'Mercedes', note:'Antonelli wins from 2nd on the grid; polesitter Russell finishes 2nd for a Mercedes one-two; Verstappen recovers from 6th to 4th', podium:[{driver:'K. Antonelli',team:'Mercedes'},{driver:'G. Russell',team:'Mercedes'},{driver:'O. Piastri',team:'McLaren'}]},
 ];
 const F1_STANDINGS = [
-  {pos:1, driver:'K. Antonelli', team:'Mercedes', pts:402},
-  {pos:2, driver:'M. Verstappen', team:'Red Bull', pts:304},
-  {pos:3, driver:'L. Hamilton', team:'Ferrari', pts:267},
-  {pos:4, driver:'G. Russell', team:'Mercedes', pts:264},
-  {pos:5, driver:'L. Norris', team:'McLaren', pts:264},
-  {pos:6, driver:'C. Leclerc', team:'Ferrari', pts:250},
-  {pos:7, driver:'O. Piastri', team:'McLaren', pts:167},
-  {pos:8, driver:'I. Hadjar', team:'Red Bull', pts:122},
-  {pos:9, driver:'L. Lawson', team:'Racing Bulls', pts:89},
+  {pos:1, driver:'K. Antonelli', team:'Mercedes', pts:427},
+  {pos:2, driver:'M. Verstappen', team:'Red Bull', pts:316},
+  {pos:3, driver:'G. Russell', team:'Mercedes', pts:282},
+  {pos:4, driver:'L. Hamilton', team:'Ferrari', pts:275},
+  {pos:5, driver:'L. Norris', team:'McLaren', pts:274},
+  {pos:6, driver:'C. Leclerc', team:'Ferrari', pts:256},
+  {pos:7, driver:'O. Piastri', team:'McLaren', pts:182},
+  {pos:8, driver:'I. Hadjar', team:'Red Bull', pts:126},
+  {pos:9, driver:'L. Lawson', team:'Racing Bulls', pts:91},
   {pos:10, driver:'P. Gasly', team:'Alpine', pts:52},
 ];
 function renderF1Results(){
@@ -6199,6 +6213,7 @@ const FEATURED_ID = 'barca-villarreal-sabah-comeback';
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 const ARTICLE_IMG = {
+  'laliga-md14-raphinha-hattrick-deportivo':{src:'assets/photos/raphinha.jpg', pos:'50% 18%'},
   'laliga-md14-alaves-stun-madrid':{crests:['RMA','ALA'], bg:'#F5F4F0'},
   'nfl-week12-thu-fri-walkoffs':{crests:['PHI','BUF'], bg:'#004C54'},
   'epl-mw12-brentford-old-trafford':{crests:['MUN','BRE'], bg:'#DA291C'},
@@ -6561,9 +6576,9 @@ function renderMLBHub(){
 
 /* Next race for the F1 hub. Times verified against ESPN's F1 schedule (UTC). */
 const F1_NEXT = {
-  name:'Qatar Grand Prix', round:22, circuit:'Lusail International Circuit',
-  note:'George Russell took pole ahead of Kimi Antonelli, Lando Norris and Oscar Piastri. Max Verstappen, who won in Las Vegas, starts sixth.',
-  sessions:[['Practice 1','Fri · 8:30 AM ET','4:30 PM local'],['Practice 2','Fri · 12:00 PM ET','8:00 PM local'],['Practice 3','Sat · 9:30 AM ET','5:30 PM local'],['Qualifying','Sat · 1:00 PM ET','9:00 PM local'],['Race','Sun · 11:00 AM ET','7:00 PM local']],
+  name:'Abu Dhabi Grand Prix', round:23, circuit:'Yas Marina Circuit',
+  note:'The season finale. Kimi Antonelli won in Qatar from second on the grid, leading George Russell home for a Mercedes one-two, with Oscar Piastri third and Max Verstappen fourth.',
+  sessions:[['Practice 1','Fri · 4:30 AM ET','1:30 PM local'],['Practice 2','Fri · 8:00 AM ET','5:00 PM local'],['Practice 3','Sat · 5:30 AM ET','2:30 PM local'],['Qualifying','Sat · 9:00 AM ET','6:00 PM local'],['Race','Sun · 8:00 AM ET','5:00 PM local']],
 };
 function renderF1Hub(){
   const s = sportById('f1');
@@ -6595,9 +6610,9 @@ function renderF1Hub(){
       <div class="g-path-step"><span class="g-eyebrow">Last race · ${last.gp}</span><span class="res">${last.winner}</span><span class="vs">${last.team}</span></div>
       <div class="g-path-step on"><span class="g-eyebrow">Drivers' champion</span><span class="res">${champ.driver}</span><span class="vs">${champ.team} · ${champ.pts} pts</span></div>
       <div class="g-path-step"><span class="g-eyebrow">Constructors' champion</span><span class="res">Mercedes</span><span class="vs">Clinched in São Paulo</span></div>
-      <div class="g-path-step"><span class="g-eyebrow">Still to race</span><span class="res">2 rounds</span><span class="vs">Qatar, Abu Dhabi</span></div>
+      <div class="g-path-step"><span class="g-eyebrow">Still to race</span><span class="res">1 round</span><span class="vs">Abu Dhabi, Dec 6</span></div>
     </div>
-    ${gSecHead('02','Standings','Drivers\' championship.','Top 10 · after Las Vegas')}
+    ${gSecHead('02','Standings','Drivers\' championship.','Top 10 · after Qatar')}
     <div class="g-f1-std">${renderF1Standings()}</div>
     ${gSecHead('03','Season','Every round.', F1_SEASON_RESULTS.length+' races run · R14 cancelled · tap for podium')}
     <div class="g-f1-res">${renderF1Results()}</div>
@@ -9201,7 +9216,7 @@ setInterval(function(){
 }, 1000);
 
 /* ---------------- F1 scroll-driven helmet + MLB scroll progress ---------------- */
-const F1_RACE_TARGET = new Date('2026-11-29T16:00:00Z').getTime();
+const F1_RACE_TARGET = new Date('2026-12-06T13:00:00Z').getTime();
 let scrollTicking = false;
 function onScrollEffects(){
   const helmet = document.getElementById('f1-helmet');

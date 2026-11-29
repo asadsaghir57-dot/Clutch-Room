@@ -1260,6 +1260,18 @@ h1,h2,h3,h4,.disp,
   .g-grid > .g-card ~ .g-card .g-score-cover .ic{display:none;}
   .g-capped > .g-card:nth-child(n+7){display:none !important;}
 }
+/* merged top strip: live games from other sports sit beside the sport picker */
+.sb-live-wrap{flex:none;display:flex;align-items:stretch;border-right:1px solid rgba(255,255,255,0.1);}
+.sb-live{display:flex;align-items:center;gap:9px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#F2F1EE;white-space:nowrap;background:rgba(226,69,59,0.12);}
+.sb-live + .sb-live{border-left:1px solid rgba(255,255,255,0.1);}
+.sb-live:hover{background:rgba(226,69,59,0.22);}
+.sb-live .dot{width:7px;height:7px;border-radius:50%;background:#E2453B;animation:sbpulse 1.6s ease-in-out infinite;}
+.sb-live .lbl{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E2453B;}
+.sb-live .b-icon{width:14px;height:14px;display:inline-flex;}
+.sb-live .b-icon svg{width:100%;height:100%;}
+.sb-live b{font-weight:700;color:#fff;}
+@keyframes sbpulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.sb-live .dot{animation:none;}}
 </style>
 </head>
 <body>
@@ -5941,7 +5953,13 @@ function scorebarGames(sport){
   return out.length ? out : null;
 }
 function scorebarHtml(activeSportId){
-  const current = activeSportId || 'mlb';
+  const current = activeSportId || ((SPORTS.find(x=>x.live)||{}).id) || 'nfl';
+  const liveChips = SPORTS.filter(x=>x.live && x.id!==current).map(x=>{
+    const gl = GAMES[x.id] && (GAMES[x.id].games.find(gg=>/^LIVE/i.test(gg.status||'')) || GAMES[x.id].games[0]);
+    if(!gl) return '';
+    const sc = t => t.score!=null ? t.score : (t.record||'');
+    return `<a class="sb-live" href="#/sport/${x.id}" title="${(gl.note||'').replace(/"/g,'&quot;')}"><span class="dot"></span><span class="lbl">Live</span><span class="b-icon">${SPORT_ICONS[x.id]||''}</span><span>${gl.away.abbr} <b class="tnum">${sc(gl.away)}</b></span><span>${gl.home.abbr} <b class="tnum">${sc(gl.home)}</b></span></a>`;
+  }).join('');
   const s = sportById(current);
   const fxGames = scorebarGames(current);
   const g = fxGames ? {games:fxGames} : GAMES[current];
@@ -5951,6 +5969,7 @@ function scorebarHtml(activeSportId){
         ${SPORTS.map(sp=>`<option value="${sp.id}" ${sp.id===current?'selected':''}>${sp.name}</option>`).join('')}
       </select>
     </div>
+    ${liveChips ? `<div class="sb-live-wrap">${liveChips}</div>` : ''}
     ${g ? `<div class="scorebar-context" title="${s.status||''}">${s.status||s.sub||''}</div><div class="scorebar-games">${g.games.map(x=>gameCardHtml(x, current)).join('')}</div>`
         : `<div class="scorebar-empty">No games scheduled for ${s.name} right now</div>`}
     <span class="scorebar-updated">${g && g.games.some(x=>x.status && x.status.toUpperCase().startsWith('LIVE')) ? '<span class="scorebar-live-dot"></span>' : ''}Updated <span id="updated-secs">0</span>s ago</span>
@@ -6002,7 +6021,6 @@ function masthead(ctx){
   const sport = ctx.sport ? sportById(ctx.sport) : null;
   return `
   <div class="masthead">
-    ${liveNowHtml()}
     ${scorebarHtml(ctx.sport)}
     <div class="wrap masthead-top">
       <a class="logo disp" href="#/">CLUTCH<span class="dot">·</span>ROOM</a>

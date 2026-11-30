@@ -1454,6 +1454,12 @@ a.game-card:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
 .gm-side-col{display:flex;flex-direction:column;gap:14px;}
 @media (max-width:820px){.gm-grid{grid-template-columns:1fr;}.gm-stories{grid-template-columns:1fr !important;}.gm-teams{gap:10px;}.gm-crest{width:64px;height:64px;}.gm-name{font-size:16px;}.gm-score{font-size:28px;padding:8px 12px;}.gm-hero{padding:20px 14px 26px;}}
 .gm-meta .gm-status .dot{width:7px !important;height:7px !important;min-width:7px;padding:0 !important;flex:none;border-radius:50%;background:#FF7A6E !important;display:inline-block;}
+
+/* ---- score strip: cards never slide under the labels; long notes truncate ---- */
+.scorebar-games{flex:1 0 auto;}
+.scorebar .game-card{max-width:290px;}
+.scorebar .game-status{display:block;max-width:258px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.scorebar-full{position:sticky;right:0;background:#0F0F0F;z-index:2;box-shadow:-12px 0 16px -6px rgba(0,0,0,.7);}
 </style>
 </head>
 <body>
@@ -6234,7 +6240,7 @@ function gameCardHtml(g, sport){
   </div>`;
   };
   return `<a class="game-card" href="${gameHref(g, sport)}" aria-label="${g.away.abbr} vs ${g.home.abbr} — match details">
-    <span class="game-status ${live?'live':''}">${g.status}${g.note?' · '+g.note:''}</span>
+    <span class="game-status ${live?'live':''}" title="${(g.status+(g.note?' · '+g.note:'')).replace(/"/g,'&quot;')}">${g.status}${g.note?' · '+g.note:''}</span>
     ${row(g.away, g.away_score)}
     ${row(g.home, g.home_score)}
   </a>`;
@@ -6368,7 +6374,7 @@ function scorebarHtml(activeSportId){
     ${liveChips ? `<div class="sb-live-wrap">${liveChips}</div>` : ''}
     ${g ? `<div class="scorebar-context" title="${s.status||''}">${s.status||s.sub||''}</div><div class="scorebar-games">${g.games.map(x=>gameCardHtml(x, current)).join('')}</div>`
         : `<div class="scorebar-empty">No games scheduled for ${s.name} right now</div>`}
-    <span class="scorebar-updated">${g && g.games.some(x=>x.status && x.status.toUpperCase().startsWith('LIVE')) ? '<span class="scorebar-live-dot"></span>' : ''}Updated <span id="updated-secs">0</span>s ago</span>
+    <span class="scorebar-updated">${g && g.games.some(x=>x.status && x.status.toUpperCase().startsWith('LIVE')) ? '<span class="scorebar-live-dot"></span>' : ''}Updated&nbsp;<span id="updated-secs">0</span>s&nbsp;ago</span>
     <a class="scorebar-full" href="#/sport/${current}">Full Hub »</a>
   </div></div>`;
 }

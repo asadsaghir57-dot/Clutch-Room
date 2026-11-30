@@ -1396,6 +1396,23 @@ h1,h2,h3,h4,.disp,
 .cric-past-stories a:hover{text-decoration:underline;}
 @media (max-width:720px){.cric-past summary{grid-template-columns:auto 1fr auto;gap:12px;padding:14px;}.cric-past-res{grid-column:2 / 4;grid-row:2;font-size:10.5px;}.cric-past-chev{grid-column:3;grid-row:1;}}
 @media (max-width:720px){.bento-head{margin-top:64px;}.g-watch .g-head{margin-top:56px;}}
+
+/* ---- highlights carousel polish ---- */
+.g-watch .g-head{align-items:flex-end;}
+.g-vids-ctl{display:flex;align-items:center;gap:10px;}
+.g-vids-ctl .g-note{margin-right:8px;}
+.g-vids-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease,border-color .15s ease,opacity .15s ease;}
+.g-vids-btn:hover:not(:disabled){border-color:var(--ink);}
+.g-vids-btn:disabled{opacity:.3;cursor:default;}
+.g-vids-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.g-vids-wrap{position:relative;margin-top:28px;}
+.g-vids-wrap::after{content:"";position:absolute;top:0;right:0;bottom:8px;width:72px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--paper));transition:opacity .2s ease;}
+.g-vids-wrap.at-end::after{opacity:0;}
+.g-vids{grid-auto-columns:calc((100% - 48px) / 3.3);scrollbar-width:none;}
+.g-vids::-webkit-scrollbar{display:none;}
+.g-vid-media{box-shadow:0 0 0 1px var(--line);}
+@media (max-width:720px){.g-vids-btn{display:none;}.g-vids{grid-auto-columns:82%;}.g-vids-wrap{margin-top:20px;}.g-vids-wrap::after{width:40px;}}
+.team-logo.flag{border-radius:3px;width:24px;height:16px;padding:0;object-fit:cover;background:none;box-shadow:0 0 0 1px rgba(255,255,255,.15);}
 </style>
 </head>
 <body>
@@ -1413,8 +1430,8 @@ const SPORTS = [
     headline:'Brewers Beat Rays 4-1 in Game 5, Win First World Series Title',
     status:'Offseason · Brewers won the World Series 4-1 · Cy Youngs: Cam Schlittler (AL), Jacob Misiorowski (NL)', deep:'full', sub:'Postseason coverage, pitching matchups and roster watch', live:false},
   {id:'nfl', name:'NFL', accent:'away', heat:76,
-    headline:'Caleb Williams Hits Odunze With 3 Seconds Left as Bears Beat Lions 39-35 on Thanksgiving',
-    status:'Week 12: CHI 39-35 DET · PHI 39-38 DAL · BUF 13-10 KC · PIT 27-5 DEN', deep:'none', sub:'National Football League', live:false},
+    headline:'Deshaun Watson Carted Off With a Season-Threatening Knee Injury as Raiders Beat Browns 16-13',
+    status:'Week 12 Sunday: NYG 34-30 IND · NE 35-10 LAC · HOU 26-23 BAL (OT) · LV 16-13 CLE · MNF: CAR at TB', deep:'none', sub:'National Football League', live:false},
   {id:'tennis', name:'Tennis', accent:'court', heat:67,
     headline:'Carlos Alcaraz Beats Alexander Zverev 6-2, 7-6 to Win the ATP Finals in Turin',
     status:'ATP Finals: Alcaraz beat Zverev 6-2, 7-6 in the final after edging Shelton 3-6, 6-3, 7-6', deep:'full', sub:'ATP & WTA tour coverage, seeds, withdrawals and lines', live:false},
@@ -1435,7 +1452,7 @@ const SPORTS = [
     status:'Baumgardner won the IBF lightweight title · Foster unified the WBC, WBO and IBF super featherweight titles', deep:'light', sub:'Professional boxing'},
   {id:'cricket', name:'Cricket', accent:'away', heat:90,
     headline:'India Need 303 More on the Final Day After New Zealand Set 418 in Christchurch',
-    status:'NZ v IND 2nd Test, Day 4: NZ 356 & 307/5d, India 246 & 115/1 · India need 303', deep:'light', sub:'International & league cricket', live:true},
+    status:'NZ v IND, Day 4 · India 246 & 115/1, need 303 to win', deep:'light', sub:'International & league cricket', live:true},
 ];
 const sportById = id => SPORTS.find(s=>s.id===id);
 const tierOf = h => h>=85?1:h>=65?2:h>=45?3:4;
@@ -5470,6 +5487,25 @@ const ARTICLES = [
     ],
     related:'epl-mw12-brentford-old-trafford',
   },
+  {id:'nfl-watson-knee-injury-week12', sport:'nfl', league:'NFL', cat:'injury',
+    headline:'Deshaun Watson\'s Season Likely Over After a \'Significant\' Knee Injury Against the Raiders',
+    dek:'Carted off with 1:15 left in Sunday night\'s 16-13 loss and admitted to hospital for further tests, the Browns quarterback faces another long road back — and Shedeur Sanders inherits a 6-5 team still in the AFC playoff race.',
+    byline:'Clutch Room NFL Desk', mins:5, time:'Nov 30, 2026',
+    injuries:[
+      {name:'Deshaun Watson (QB)', status:'Out', detail:'Left knee · admitted to University Hospitals, further testing Monday · expected to miss the rest of the season (ESPN / NFL Network)'},
+      {name:'Earlier in 2026', status:'Missed 1 start', detail:'Concussion protocol · Shedeur Sanders started Week 9 at New Orleans'},
+    ],
+    qa:[['How did Deshaun Watson get hurt?','Scrambling left on a 4-yard run with 1:15 to play, he was hit by Raiders linebacker Quay Walker and cornerback Taron Johnson as he was driven out of bounds into the Las Vegas sideline. His left leg appeared to hyperextend, and he was carted off with the leg stabilized.'],
+        ['Is his season over?','The Browns have only confirmed a knee injury and further testing. ESPN\'s Adam Schefter and NFL Network\'s Ian Rapoport report the injury is expected to end his season, and coach Todd Monken called it "significant."'],
+        ['Who starts at quarterback for Cleveland now?','Second-year quarterback Shedeur Sanders, who replaced Watson on Sunday night and started Week 9 at New Orleans. Dillon Gabriel is expected to move up to backup, with rookie Taylen Green behind him.']],
+    body:[
+      'The Cleveland Browns\' 16-13 loss to the Las Vegas Raiders on Sunday Night Football ended with the worst possible image for the franchise: Deshaun Watson on a cart, his left leg stabilized and a towel over his face. With 1:15 remaining and Cleveland trailing by three, Watson scrambled left for a 4-yard gain and was hit by Raiders linebacker Quay Walker and cornerback Taron Johnson as he was driven out of bounds into the Las Vegas sideline. His left leg appeared to hyperextend as he went down, and he stayed on the turf for several minutes before he was helped onto the cart to applause from the Huntington Bank Field crowd.',
+      'The Browns said afterward that Watson had sustained a knee injury and had been admitted to University Hospitals as a precaution, with further testing to determine the severity. Head coach Todd Monken did not hide his concern. "It does not look good," he told reporters, declining to go into specifics beyond calling the injury "significant." ESPN\'s Adam Schefter and NFL Network\'s Ian Rapoport reported overnight that the injury is expected to end Watson\'s season. He left the stadium with his left knee braced and wrapped.',
+      'It is the latest entry in a long injury file. Since Cleveland acquired him from Houston in 2022, Watson has played in only 29 of the Browns\' 85 games. A shoulder injury ended his 2023 season after six games, and he tore his Achilles tendon in October 2024 before re-tearing it during his recovery, an injury that kept him out of the 2025 season entirely. Earlier this year he also missed a start in the concussion protocol, with Shedeur Sanders starting the Week 9 overtime loss at New Orleans in his place. Monken said he felt for a player who had put in so much work to get back on the field.',
+      'That comeback had been working. Watson entered Sunday 6-3 as a starter with 2,118 passing yards, seven touchdowns and four interceptions, and he had run for 292 yards — third most among NFL quarterbacks — and two scores. Against the Raiders he completed 24 of 37 passes for 270 yards and a touchdown and added 26 yards on four carries before the injury.',
+      'Now the job belongs to Sanders. The second-year quarterback came in cold on Sunday night on fourth-and-6 from the Las Vegas 43, and his pass for tight end Harold Fannin Jr. was deflected and fell incomplete, sealing the loss. Cleveland is 6-5 and one tiebreaker outside the projected AFC playoff field, with Dillon Gabriel expected to move up to backup and rookie Taylen Green behind him. For Watson, 31, the questions are bigger than this season: whether, after a third major injury in four years, there is a way back at all.',
+    ],
+  },
 ];
 
 /* ---------------- insider wire (illustrative — credits real outlets, not fabricated individual quotes) ---------------- */
@@ -6114,9 +6150,10 @@ function heatMeter(heat){
 function gameCardHtml(g, sport){
   const live = g.status && g.status.toUpperCase().startsWith('LIVE');
   const row = (t,score)=>{
-    const logo = teamLogo(sport, t.abbr);
+    const flag = sport==='cricket' && {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'}[t.abbr];
+    const logo = flag ? `https://a.espncdn.com/i/teamlogos/cricket/500/${flag}.png` : teamLogo(sport, t.abbr);
     return `<div class="game-row">
-    <div class="team">${logo ? `<img class="team-logo" src="${logo}" alt="" loading="lazy">` : ''}<span class="team-abbr">${t.abbr}</span>${t.record?`<span class="team-record">${t.record}</span>`:''}</div>
+    <div class="team">${logo ? `<img class="team-logo${flag?' flag':''}" src="${logo}" alt="" loading="lazy">` : ''}<span class="team-abbr">${t.abbr}</span>${t.record?`<span class="team-record">${t.record}</span>`:''}</div>
     ${score!==undefined ? `<span class="team-score tnum">${score}</span>` : ''}
   </div>`;
   };
@@ -6728,7 +6765,7 @@ const HIGHLIGHTS = [
 const YT_PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M27 34.3 44.7 24 27 13.7z" fill="#fff"/></svg>';
 function gVideoCard(v){
   return `<a class="g-vid" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener" ${v.league?`data-league="${v.league}"`:''}>
-    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg" alt="" loading="lazy"><span class="g-vid-play">${YT_PLAY}</span></span>
+    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg'"><span class="g-vid-play">${YT_PLAY}</span></span>
     <span class="g-vid-meta"><span class="g-eyebrow">${v.ch} · ${v.when}</span><span class="t">${v.title}</span><span class="go">Watch on YouTube ↗</span></span>
   </a>`;
 }
@@ -6736,9 +6773,25 @@ function gWatchRail(sport, num){
   const vids = HIGHLIGHTS.filter(v=>!sport || v.sport===sport);
   if(!vids.length) return '';
   return `<section class="g-watch" id="rail-watch">
-    <div class="g-head"><div><span class="g-eyebrow">${num?num+' / ':''}Watch</span><h2>Highlights, from the source.</h2></div><span class="g-note">Official channels · opens YouTube</span></div>
-    <div class="g-vids">${vids.map(gVideoCard).join('')}</div>
+    <div class="g-head"><div><span class="g-eyebrow">${num?num+' / ':''}Watch</span><h2>Highlights, from the source.</h2></div>
+      <div class="g-vids-ctl"><span class="g-note">${vids.length} videos · official channels</span>
+        <button class="g-vids-btn" type="button" aria-label="Previous videos" disabled onclick="gVidsScroll(this,-1)">←</button>
+        <button class="g-vids-btn" type="button" aria-label="Next videos" onclick="gVidsScroll(this,1)">→</button></div></div>
+    <div class="g-vids-wrap"><div class="g-vids" onscroll="gVidsEdges(this)">${vids.map(gVideoCard).join('')}</div></div>
   </section>`;
+}
+function gVidsScroll(btn, dir){
+  const row = btn.closest('.g-watch').querySelector('.g-vids');
+  row.scrollBy({left: dir * row.clientWidth * 0.9, behavior:'smooth'});
+}
+function gVidsEdges(row){
+  const w = row.parentElement;
+  w.classList.toggle('at-start', row.scrollLeft < 8);
+  w.classList.toggle('at-end', row.scrollLeft + row.clientWidth > row.scrollWidth - 8);
+  const sec = row.closest('.g-watch'); if(!sec) return;
+  const [p,n] = sec.querySelectorAll('.g-vids-btn');
+  if(p) p.disabled = row.scrollLeft < 8;
+  if(n) n.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
 }
 function gRails(arts, startNum){
   const byCat = c => [...arts.filter(a=>a.cat===c)].reverse();

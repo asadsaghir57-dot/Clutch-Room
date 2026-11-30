@@ -1460,6 +1460,29 @@ a.game-card:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
 .scorebar .game-card{max-width:290px;}
 .scorebar .game-status{display:block;max-width:258px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .scorebar-full{position:sticky;right:0;background:#0F0F0F;z-index:2;box-shadow:-12px 0 16px -6px rgba(0,0,0,.7);}
+
+/* ---- multi-sport scores band ---- */
+.g-scores-tabs{margin-top:26px;}
+.g-band .g-scores-tabs .g-tab{color:#9F9D97;}
+.g-band .g-scores-tabs .g-tab.on{color:#fff;}
+.g-band .g-scores{margin-top:18px;}
+a.g-score{color:inherit;text-decoration:none;transition:background .15s ease;}
+a.g-score:hover{background:#171614;}
+a.g-score:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
+.g-score .st{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.g-score .st .pip{width:6px;height:6px;border-radius:50%;background:#FF7A6E;flex:none;}
+.g-score .st.live{color:#FF7A6E;}
+.g-score .tm .nm{display:flex;align-items:center;gap:10px;}
+.g-score .tm .nm img{width:22px;height:22px;object-fit:contain;}
+.g-score .tm .nm img.flag{width:26px;height:17px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.15);}
+.g-score .tm .pt{font-size:17px;}
+.g-score .go{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6F6D66;margin-top:auto;transition:color .15s ease;}
+a.g-score:hover .go{color:#fff;}
+.g-score .tm:hover .nm{text-decoration:none;}
+.g-scores[hidden]{display:none !important;}
+.g-eyebrow{font-size:11px;}
+.g-fcard .lbl{font-size:11px;}
+.sub-links{font-size:11px;}
 </style>
 </head>
 <body>
@@ -6584,7 +6607,7 @@ function footer(){
 }
 
 /* Editor-picked lead story for the homepage hero. null = auto (hottest sport's best story). */
-const FEATURED_ID = 'barca-villarreal-sabah-comeback';
+const FEATURED_ID = null;
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 const ARTICLE_IMG = {
@@ -6753,37 +6776,48 @@ function gFilterStories(sport, btn){
 }
 /* Latest NFL week with any finished or live game: real scores for the black band. */
 function gScoresBand(){
-  const fx = FIXTURES.nfl;
-  if(!fx) return '';
-  const weeks = fx.weeks;
-  let wk = [...weeks].reverse().find(w=>w.games.some(g=>g.status.indexOf('FINAL')===0)) || weeks[weeks.length-1];
-  const live = g => /LIVE|Q[1-4]|HALF/i.test(g.status);
-  const games = [...wk.games].sort((a,b)=>{
-    const r = g => live(g)?0 : g.status.indexOf('FINAL')===0?1 : 2;
-    return r(a)-r(b);
-  }).slice(0,8);
-  const row = (abbr, pts, win, played) => {
-    const logo = teamLogo('nfl', abbr);
-    return `<a class="tm ${win?'w':''}" href="#/nfl-team/${abbr}"><span class="nm">${logo?`<img src="${logo}" alt="" loading="lazy">`:''}${abbr}</span><span class="pt ${played?'':'na'}">${played?pts:'—'}</span></a>`;
+  /* Latest scores across the sports with results, one tab each; every card opens its game page. */
+  const SB = [['nfl','NFL'],['football','Football'],['basketball','NBA'],['cricket','Cricket']];
+  const flagCode = {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'};
+  const panels = SB.map(([sp,label])=>{
+    const games = (scorebarGames(sp) || (GAMES[sp]&&GAMES[sp].games) || []).slice(0,8);
+    return {sp,label,games};
+  }).filter(p=>p.games.length);
+  if(!panels.length) return '';
+  const sc = (g,side) => g[side+'_score']!=null ? g[side+'_score'] : (g[side].score!=null ? g[side].score : (g[side].record||''));
+  const card = (g, sp) => {
+    const a = sc(g,'away'), b = sc(g,'home');
+    const na = parseFloat(a), nb = parseFloat(b), cmp = !isNaN(na) && !isNaN(nb) && /^\d+$/.test(String(a)) && /^\d+$/.test(String(b));
+    const live = /^LIVE/i.test(g.status||'');
+    const row = (t, pts, win) => {
+      const logo = sp==='cricket' && flagCode[t.abbr] ? `https://a.espncdn.com/i/teamlogos/cricket/500/${flagCode[t.abbr]}.png` : teamLogo(sp, t.abbr);
+      return `<span class="tm ${win?'w':''}"><span class="nm">${logo?`<img class="${sp==='cricket'?'flag':''}" src="${logo}" alt="" loading="lazy">`:''}${t.abbr}</span><span class="pt tnum">${pts!==''?pts:'—'}</span></span>`;
+    };
+    const tag = (g.note||'').split(' · ')[0];
+    return `<a class="g-score" href="${gameHref(g, sp)}">
+      <span class="st ${live?'live':''}">${live?'<span class="pip"></span>':''}${g.status}${tag?` · ${tag}`:''}</span>
+      ${row(g.away, a, cmp && na>nb)}
+      ${row(g.home, b, cmp && nb>na)}
+      <span class="go">Match details →</span>
+    </a>`;
   };
   return `<section class="g-band"><div class="wrap">
     <div class="g-head">
-      <div><span class="g-eyebrow">02 / Scores</span><h2>${wk.week.split('·')[0].trim()}, NFL.</h2></div>
-      <a class="g-btn on-dark" href="#/sport/nfl">Full schedule <span aria-hidden="true">↗</span></a>
+      <div><span class="g-eyebrow">02 / Scores</span><h2>Latest scores.</h2></div>
+      <a class="g-btn on-dark" id="g-scores-hub" href="#/sport/${panels[0].sp}">Full schedule <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="g-scores">${games.map(g=>{
-      const played = !!g.score;
-      const [ap,hp] = played ? g.score.split('-').map(Number) : [null,null];
-      const isLive = live(g);
-      return `<div class="g-score">
-        <span class="st ${isLive?'live':''}">${isLive?'<span class="pip" style="width:6px;height:6px;border-radius:50%;background:#E2453B"></span>':''}${g.status}</span>
-        ${row(g.away, ap, played && ap>hp, played)}
-        ${row(g.home, hp, played && hp>ap, played)}
-      </div>`;
-    }).join('')}</div>
+    <div class="g-tabs g-scores-tabs" role="group" aria-label="Scores by sport">
+      ${panels.map((p,i)=>`<button class="g-tab ${i===0?'on':''}" aria-pressed="${i===0}" onclick="gScoresTab(this,'${p.sp}')">${p.label}</button>`).join('')}
+    </div>
+    ${panels.map((p,i)=>`<div class="g-scores" data-sp="${p.sp}" ${i===0?'':'hidden'}>${p.games.map(g=>card(g,p.sp)).join('')}</div>`).join('')}
   </div></section>`;
 }
-/* Floating hero cards: club context for a Barça lead, otherwise the hero sport's latest results. */
+function gScoresTab(btn, sp){
+  const band = btn.closest('.g-band');
+  band.querySelectorAll('.g-scores-tabs .g-tab').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  band.querySelectorAll('.g-scores').forEach(el=>{ el.hidden = el.dataset.sp!==sp; });
+  const hub = band.querySelector('#g-scores-hub'); if(hub) hub.href = '#/sport/'+sp;
+}
 function gHeroCards(hero){
   const txt = (hero.headline+' '+(hero.dek||'')).toLowerCase();
   if(hero.sport==='football' && /barcelona|barça|barca/.test(txt) && FOOTBALL_STANDINGS.laliga){
@@ -6831,9 +6865,11 @@ function renderHome(){
     return forSport[0];
   };
   let hero = FEATURED_ID ? articleById(FEATURED_ID) : null;
+  /* Auto: the newest story that has a full-bleed real photo (not a cut-out or crests). */
+  if(!hero) hero = [...ARTICLES].reverse().find(a=>{ if(a.cat==='debate') return false; const im = ARTICLE_IMG[a.id] || gAutoMedia(a); return im && im.src && !im.cut; }) || null;
   if(!hero) for(const s of ranked){ hero = heroFor(s.id); if(hero) break; }
   const forTake = debate.takes.find(t=>t.side==='for');
-  const heroImg = (ARTICLE_IMG[hero.id] && !ARTICLE_IMG[hero.id].cut && !ARTICLE_IMG[hero.id].crests) ? ARTICLE_IMG[hero.id] : null;
+  const heroImg = (()=>{ const im = ARTICLE_IMG[hero.id] || gAutoMedia(hero); return im && im.src && !im.cut ? im : null; })();
 
   const latest = [...ARTICLES].reverse().filter(a=>a.id!==hero.id && a.cat!=='debate');
   const tabSports = SPORTS.filter(s=>latest.some(a=>a.sport===s.id)).sort((a,b)=>b.heat-a.heat).slice(0,7);

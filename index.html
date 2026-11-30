@@ -1362,6 +1362,39 @@ h1,h2,h3,h4,.disp,
 .sn-card .sn-media{display:block;margin:-1px -1px 4px;}
 .sn-card .sn-media .g-media{aspect-ratio:16/8;border-radius:0;}
 .sn-card:hover .g-media img{transform:scale(1.03);}
+
+/* ---- cricket: live scorecard + past-match tiles ---- */
+.cric-flag{width:30px;height:20px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.12);flex:none;}
+.cric-ledger{display:flex;flex-direction:column;margin:6px 0 22px;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.cric-ledger-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);}
+.cric-ledger-row:last-child{border-bottom:none;}
+.cric-ledger-row .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-muted);width:14px;}
+.cric-ledger-row .tm{font-weight:700;flex:1;}
+.cric-ledger-row .ln{font-family:'JetBrains Mono',monospace;font-size:13px;}
+.cric-ledger-row.on{background:color-mix(in srgb,var(--live) 10%,transparent);}
+.cric-ledger-row.on .ln{color:var(--ink);font-weight:700;}
+.cric-past-head{display:flex;align-items:baseline;justify-content:space-between;margin:40px 0 14px;}
+.cric-past-head .sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-muted);}
+.cric-past-list{display:flex;flex-direction:column;gap:10px;}
+.cric-past{border:1px solid var(--line);border-radius:12px;background:var(--paper-raised);overflow:hidden;transition:border-color .15s ease;}
+.cric-past:hover,.cric-past[open]{border-color:color-mix(in srgb,var(--ink) 25%,var(--line));}
+.cric-past summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:18px;padding:16px 20px;}
+.cric-past summary::-webkit-details-marker{display:none;}
+.cric-past-flags{display:flex;gap:6px;}
+.cric-past-main{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.cric-past-main .t{font-family:var(--g-sans);font-weight:800;font-size:17px;letter-spacing:-.01em;}
+.cric-past-main .s{font-size:12.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cric-past-res{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.cric-past-chev{font-size:14px;color:var(--ink-muted);transition:transform .2s ease;}
+.cric-past[open] .cric-past-chev{transform:rotate(180deg);}
+.cric-past-body{padding:4px 20px 22px;border-top:1px solid var(--line);}
+.cric-past-body .cric-report-tabs{margin:16px 0;}
+.cric-past-stories{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);}
+.cric-past-stories .g-eyebrow{margin-bottom:8px;}
+.cric-past-stories a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--line);}
+.cric-past-stories a:last-child{border-bottom:none;}
+.cric-past-stories a:hover{text-decoration:underline;}
+@media (max-width:720px){.cric-past summary{grid-template-columns:auto 1fr auto;gap:12px;padding:14px;}.cric-past-res{grid-column:2 / 4;grid-row:2;font-size:10.5px;}.cric-past-chev{grid-column:3;grid-row:1;}}
 </style>
 </head>
 <body>
@@ -1400,8 +1433,8 @@ const SPORTS = [
     headline:'Alycia Baumgardner Wins IBF Lightweight Title, Becomes Two-Division Champion',
     status:'Baumgardner won the IBF lightweight title · Foster unified the WBC, WBO and IBF super featherweight titles', deep:'light', sub:'Professional boxing'},
   {id:'cricket', name:'Cricket', accent:'away', heat:90,
-    headline:'New Zealand Lead India by 243 After Day 3 in Christchurch',
-    status:'NZ v IND 2nd Test, Day 3: NZ 356 & 133/3, India 246 · NZ lead by 243', deep:'light', sub:'International & league cricket', live:true},
+    headline:'India Need 303 More on the Final Day After New Zealand Set 418 in Christchurch',
+    status:'NZ v IND 2nd Test, Day 4: NZ 356 & 307/5d, India 246 & 115/1 · India need 303', deep:'light', sub:'International & league cricket', live:true},
 ];
 const sportById = id => SPORTS.find(s=>s.id===id);
 const tierOf = h => h>=85?1:h>=65?2:h>=45?3:4;
@@ -1891,11 +1924,13 @@ const CRICKET_LIVE_MATCH = {
   venue:'Hagley Oval, Christchurch', date:'Nov 27 - Dec 1, 2026',
   status:'live',
   teams:{
-    away:{abbr:'IND', name:'India', score:'246 all out', wkts:null, overs:''},
-    home:{abbr:'NZ', name:'New Zealand', score:'356 & 133', wkts:3, overs:'46'},
+    away:{abbr:'IND', name:'India', score:'246 & 115', wkts:1, overs:'52'},
+    home:{abbr:'NZ', name:'New Zealand', score:'356 & 307/5d', wkts:null, overs:''},
   },
-  resultLine:'Stumps, Day 3: India were bowled out for 246 in reply to New Zealand\'s 356. New Zealand closed on 133/3 in their second innings, a lead of 243 runs.',
+  resultLine:'Stumps, Day 4: New Zealand declared on 307/5 to set India 418 to win. India closed on 115/1 — KL Rahul 50* and Devdutt Padikkal 36* — needing another 303 on the final day.',
 };
+/* Live scorecard for CRICKET_LIVE_MATCH: every innings total, plus the full card of the innings in progress (ESPN). */
+const CRICKET_LIVE_CARD = {"innings": [{"team": "New Zealand", "abbr": "NZ", "line": "356 all out (116.3 ov)"}, {"team": "India", "abbr": "IND", "line": "246 all out (86.1 ov)"}, {"team": "New Zealand", "abbr": "NZ", "line": "307/5 dec (75 ov)"}, {"team": "India", "abbr": "IND", "line": "115/1 (52 ov) · target 418", "current": true}], "current": {"team": "India", "total": "115/1 (52 ov)", "extras": "(lb 4, w 1, nb 2)", "batting": [{"name": "YBK Jaiswal", "dismissal": "caught wk", "r": 22, "b": 55, "fours": 3, "sixes": 0}, {"name": "KL Rahul", "dismissal": "not out", "r": 50, "b": 145, "fours": 3, "sixes": 0}, {"name": "D Padikkal", "dismissal": "not out", "r": 36, "b": 114, "fours": 3, "sixes": 0}, {"name": "Akash Deep", "dismissal": "", "r": 0, "b": 0, "fours": 0, "sixes": 0}, {"name": "M Prasidh Krishna", "dismissal": "", "r": 0, "b": 0, "fours": 0, "sixes": 0}], "bowling": [{"name": "MJ Henry", "o": "11.0", "m": 4, "r": 24, "w": 0, "econ": 2.18}, {"name": "KA Jamieson", "o": "14.0", "m": 5, "r": 28, "w": 0, "econ": 2.0}, {"name": "NG Smith", "o": "11.0", "m": 3, "r": 26, "w": 1, "econ": 2.36}, {"name": "JA Duffy", "o": "10.0", "m": 4, "r": 12, "w": 0, "econ": 1.2}, {"name": "GD Phillips", "o": "6.0", "m": 0, "r": 21, "w": 0, "econ": 3.5}]}, "asOf": "Stumps, Day 4 · ESPN"};
 const CRICKET_SCORECARDS = {
   'pak-sl-1st-odi':{
     title:'Pakistan vs Sri Lanka', series:'Pakistan ODI Tri-Series 2026',
@@ -3250,41 +3285,82 @@ function renderCricketScorecardTable(matchId){
   </div>`).join('')}`;
 }
 function showCricInnings(matchId, idx){
-  document.querySelectorAll(`.cric-sc-tabs .chip`).forEach((c,i)=>{
+  const root = document.getElementById('cric-'+matchId) || document;
+  root.querySelectorAll(`.cric-sc-tabs .chip`).forEach((c,i)=>{
     const on = i===idx;
     c.classList.toggle('on', on);
     c.setAttribute('aria-pressed', on?'true':'false');
   });
-  document.querySelectorAll(`.cric-innings`).forEach(el=>{
+  root.querySelectorAll(`.cric-innings`).forEach(el=>{
     el.style.display = Number(el.dataset.inn)===idx ? '' : 'none';
   });
 }
-function renderCricketWidgets(){
-  // Always surface the most recently completed match's scorecard (last entry added to
-  // CRICKET_SCORECARDS) rather than one matched to the upcoming live match's teams — a team
-  // match can pick an older result and bury the latest one, which is the whole point of this widget.
-  const reportMatchId = Object.keys(CRICKET_SCORECARDS).slice(-1)[0];
-  return `
-    ${renderCricketMatchCard(CRICKET_LIVE_MATCH, !!reportMatchId)}
-    ${reportMatchId ? `
-    <div class="cric-report" id="cric-report">
-      <div class="cric-report-head"><h3 class="disp">${CRICKET_SCORECARDS[reportMatchId].title}</h3><span class="sub">${CRICKET_SCORECARDS[reportMatchId].result}</span></div>
-      <div class="cric-report-tabs">
-        <span class="chip on" data-view="summary" role="button" tabindex="0" aria-pressed="true" onclick="showCricView('summary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">Summary</span>
-        <span class="chip" data-view="scorecard" role="button" tabindex="0" aria-pressed="false" onclick="showCricView('scorecard')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">Scorecard</span>
+function cricFlag(abbr){
+  const code = {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'}[abbr];
+  return code ? `<img class="cric-flag" src="https://a.espncdn.com/i/teamlogos/cricket/500/${code}.png" alt="">` : '';
+}
+function renderCricketLiveCard(){
+  const L = CRICKET_LIVE_CARD; if(!L) return '';
+  const c = L.current;
+  return `<div class="cric-report cric-live-report" id="cric-report">
+    <div class="cric-report-head"><h3 class="disp">${CRICKET_LIVE_MATCH.teams.away.name} vs ${CRICKET_LIVE_MATCH.teams.home.name} · live scorecard</h3><span class="sub">${L.asOf}</span></div>
+    <div class="cric-ledger">${L.innings.map((inn,i)=>`<div class="cric-ledger-row${inn.current?' on':''}"><span class="n">${i+1}</span>${cricFlag(inn.abbr)}<span class="tm">${inn.team}</span><span class="ln tnum">${inn.line}</span></div>`).join('')}</div>
+    <div class="cric-innings">
+      <div class="cric-bat-table">
+        <div class="cric-bat-row cric-bat-head"><span class="nm">${c.team} batting · in progress</span><span>R</span><span>B</span><span>4s</span><span>6s</span><span>SR</span></div>
+        ${c.batting.map(b=>`<div class="cric-bat-row"><span class="nm">${b.name}<span class="dismissal">${b.dismissal}</span></span><span class="tnum">${b.r}</span><span class="tnum">${b.b}</span><span class="tnum">${b.fours}</span><span class="tnum">${b.sixes}</span><span class="tnum">${b.b?(b.r*100/b.b).toFixed(2):'—'}</span></div>`).join('')}
+        <div class="cric-bat-extras">Extras <span class="tnum">${c.extras}</span></div>
+        <div class="cric-bat-total">Total <span class="tnum">${c.total}</span></div>
       </div>
-      <div class="cric-view" data-view="summary">${renderCricketSummary(reportMatchId)}</div>
-      <div class="cric-view" data-view="scorecard" style="display:none;">${renderCricketScorecardTable(reportMatchId)}</div>
-    </div>` : ''}
+      <div class="cric-bowl-table">
+        <div class="cric-bowl-row cric-bowl-head"><span class="nm">Bowling</span><span>O</span><span>M</span><span>R</span><span>W</span><span>Econ</span></div>
+        ${c.bowling.map(b=>`<div class="cric-bowl-row"><span class="nm">${b.name}</span><span class="tnum">${b.o}</span><span class="tnum">${b.m}</span><span class="tnum">${b.r}</span><span class="tnum">${b.w}</span><span class="tnum">${b.econ.toFixed(2)}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+/* Finished matches: one compact tile each, closed by default; open it for the summary,
+   full scorecard and the stories written about that game. */
+function renderCricketPastTile(id){
+  const m = CRICKET_SCORECARDS[id];
+  const [t1,t2] = m.innings.map(i=>i.abbr);
+  const names = m.innings.map(i=>i.team);
+  const stories = [...ARTICLES].reverse().filter(a=>a.sport==='cricket' && names.every(n=>a.headline.includes(n.split(' ')[0])||a.dek.includes(n))).slice(0,3);
+  return `<details class="cric-past" id="cric-${id}">
+    <summary>
+      <span class="cric-past-flags">${cricFlag(t1)}${cricFlag(t2)}</span>
+      <span class="cric-past-main"><span class="t">${m.title}</span><span class="s">${m.series} · ${m.matchInfo}</span></span>
+      <span class="cric-past-res">${m.result}</span>
+      <span class="cric-past-chev" aria-hidden="true">↓</span>
+    </summary>
+    <div class="cric-past-body">
+      <div class="cric-report-tabs">
+        <span class="chip on" data-view="summary" role="button" tabindex="0" onclick="showCricView('${id}','summary')">Summary</span>
+        <span class="chip" data-view="scorecard" role="button" tabindex="0" onclick="showCricView('${id}','scorecard')">Scorecard</span>
+      </div>
+      <div class="cric-view" data-view="summary">${renderCricketSummary(id)}</div>
+      <div class="cric-view" data-view="scorecard" style="display:none;">${renderCricketScorecardTable(id)}</div>
+      ${stories.length ? `<div class="cric-past-stories"><span class="g-eyebrow">Stories from this match</span>${stories.map(a=>`<a href="#/article/${a.id}">${a.headline} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
+    </div>
+  </details>`;
+}
+function renderCricketWidgets(){
+  const past = Object.keys(CRICKET_SCORECARDS).reverse();
+  return `
+    ${renderCricketMatchCard(CRICKET_LIVE_MATCH, !!CRICKET_LIVE_CARD)}
+    ${renderCricketLiveCard()}
+    ${past.length ? `<div class="cric-past-head"><span class="g-eyebrow">Recent results</span><span class="sub">Tap a match for the scorecard</span></div>
+    <div class="cric-past-list">${past.map(renderCricketPastTile).join('')}</div>` : ''}
   `;
 }
-function showCricView(view){
-  document.querySelectorAll('.cric-report-tabs .chip').forEach(c=>{
+function showCricView(id, view){
+  const root = document.getElementById('cric-'+id); if(!root) return;
+  root.querySelectorAll('.cric-report-tabs .chip').forEach(c=>{
     const on = c.dataset.view===view;
     c.classList.toggle('on', on);
     c.setAttribute('aria-pressed', on?'true':'false');
   });
-  document.querySelectorAll('.cric-view').forEach(el=>{
+  root.querySelectorAll('.cric-view').forEach(el=>{
     el.style.display = el.dataset.view===view ? '' : 'none';
   });
 }

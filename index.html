@@ -1485,6 +1485,65 @@ a.g-score:hover .go{color:#fff;}
 .sub-links{font-size:11px;}
 .wire{scrollbar-width:none;}.wire::-webkit-scrollbar{display:none;}
 .inj-initials{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--g-sans);font-weight:800;font-size:20px;letter-spacing:-.01em;}
+
+/* ---- flags on covers: the flag is the tile, no white frame ---- */
+.g-media.crest.flags .disc{width:38%;aspect-ratio:auto;height:auto;background:none;padding:0;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.18);}
+.g-media.crest.flags .disc img{width:100%;height:auto;display:block;object-fit:fill;}
+.g-media.crest.flags .disc img[src*="espncdn"]{background:#fff;aspect-ratio:3/2;object-fit:contain;padding:8%;box-sizing:border-box;}
+.cric-flag,.team-logo.flag,.g-score .tm .nm img.flag{object-fit:cover;background:none;}
+
+/* ---- cricket live hero ---- */
+.ch-hero{position:relative;margin-top:22px;border-radius:16px;padding:26px 30px 28px;color:#fff;overflow:hidden;
+  background:linear-gradient(102deg,var(--ac) 0 calc(50% - 1.5px),rgba(255,255,255,.5) calc(50% - 1.5px) calc(50% + 1.5px),var(--hc) calc(50% + 1.5px) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
+.ch-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));}
+.ch-hero>*{position:relative;z-index:1;}
+.ch-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.ch-pill{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px;}
+.ch-pill.live{color:#FF7A6E;}
+.ch-pill .dot{width:7px;height:7px;border-radius:50%;background:#FF7A6E;animation:pulse 1.3s ease-in-out infinite;}
+.ch-meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.8);}
+.ch-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:26px;}
+.ch-team{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.ch-flag{width:88px;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.2);}
+.ch-flag img{display:block;width:100%;height:auto;}
+.ch-flag b{display:block;padding:18px 0;background:#fff;color:#111;}
+.ch-name{font-family:var(--g-sans);font-weight:800;font-size:20px;letter-spacing:-.01em;}
+.ch-score{font-family:var(--g-sans);font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1;}
+.ch-ov{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.75);}
+.ch-vs{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;background:rgba(0,0,0,.55);padding:8px 12px;border-radius:999px;}
+.ch-chase{margin:26px auto 0;max-width:640px;}
+.ch-chase-top{display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.85);}
+.ch-chase-top b{color:#fff;font-size:13px;}
+.ch-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden;}
+.ch-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FF9933,#fff);}
+.ch-result{max-width:760px;margin:22px auto 0;text-align:center;font-size:15px;line-height:1.55;color:rgba(255,255,255,.92);}
+.ch-actions{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;}
+.ch-actions .g-btn{cursor:pointer;}
+@media (max-width:720px){.ch-hero{padding:20px 16px 22px;}.ch-teams{gap:10px;}.ch-flag{width:60px;}.ch-name{font-size:15px;}.ch-score{font-size:24px;}.ch-meta{font-size:10px;}}
+/* ---- live scorecard polish ---- */
+.cric-live-report{margin-top:34px;}
+.cric-live-report .cric-report-head h3{font-family:var(--g-sans);font-weight:800;font-size:22px;letter-spacing:-.01em;text-transform:none;}
+.cric-live-report .cric-bat-table,.cric-live-report .cric-bowl-table{border:1px solid var(--line);border-radius:12px;padding:6px 18px 4px;background:var(--paper-raised);margin-top:18px;box-sizing:border-box;}
+.cric-live-report .cric-bat-row .nm,.cric-live-report .cric-bowl-row .nm{font-family:var(--g-sans);font-size:15px;font-weight:600;letter-spacing:0;}
+.cric-live-report .cric-bat-head .nm,.cric-live-report .cric-bowl-head .nm{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;}
+.cric-live-report .cric-bat-row:last-of-type,.cric-live-report .cric-bowl-row:last-child{border-bottom:none;}
+.cric-bat-row.is-in .nm{color:var(--ink);font-weight:800;}
+.cric-bat-row.is-in span.tnum:first-of-type{font-weight:800;}
+.in-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3FBF6E;margin-left:8px;vertical-align:middle;}
+.cric-ledger-row .tm{font-family:var(--g-sans);}
+.ch-teams{align-items:start;}.ch-vs{align-self:center;margin-top:-10px;}
+
+.cric-recent{display:block;color:inherit;text-decoration:none;}
+.cric-past-row{display:grid;grid-template-columns:auto 1fr minmax(0,38%) auto;align-items:center;gap:18px;padding:16px 20px;}
+.cric-recent .cric-past-res{text-transform:none;letter-spacing:0;font-family:var(--g-sans);font-weight:600;font-size:13.5px;line-height:1.4;color:var(--ink);}
+.cric-recent:hover .cric-past-chev{color:var(--ink);}
+.cric-earlier{margin-top:18px;}
+.cric-earlier .cric-past-list{margin-top:12px;}
+@media (max-width:720px){.cric-past-row{grid-template-columns:auto 1fr auto;gap:12px;padding:14px;}.cric-recent .cric-past-res{grid-column:1 / 4;grid-row:2;}}
+.g-media.crest.flags .disc{width:auto;height:30%;max-width:42%;}
+.g-media.crest.flags .disc img{height:100%;width:auto;max-width:100%;object-fit:cover;}
+@media (max-width:720px){.ch-chase-top{flex-direction:column;gap:4px;font-size:10.5px;}.cric-ledger-row{gap:10px;padding:11px 12px;}.cric-ledger-row .tm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;}.cric-ledger-row .ln{white-space:nowrap;font-size:11.5px;}.cric-ledger-row .n{display:none;}}
 </style>
 </head>
 <body>
@@ -3331,28 +3390,37 @@ function teamBadge(abbr){
 }
 function renderCricketMatchCard(m, hasReport){
   const live = m.status === 'live';
-  const clickable = hasReport ? ' role="button" tabindex="0" onclick="document.getElementById(\'cric-report\').scrollIntoView({behavior:\'smooth\',block:\'start\'})" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}"' : '';
-  return `<div class="cric-card ${live?'is-live':''}${hasReport?' is-clickable':''}"${clickable}>
-    <div class="cric-card-head">
-      <span class="cric-card-title">${m.teams.away.name} vs ${m.teams.home.name}</span>
-      ${live ? `<span class="cric-live-tag"><span class="dot"></span>LIVE</span>` : ''}
+  const code = {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'};
+  const A = m.teams.away, H = m.teams.home;
+  let ac = (typeof CRIC_COLORS!=='undefined' && CRIC_COLORS[A.abbr]) || '#1A1A1A', hc = (typeof CRIC_COLORS!=='undefined' && CRIC_COLORS[H.abbr]) || '#1A1A1A';
+  const score = t => t.score!=null ? `${t.score}${t.wkts!=null?'/'+t.wkts:''}` : '';
+  /* Chase meter: only when the live card states a target for the innings in progress. */
+  let chase = '';
+  const L = typeof CRICKET_LIVE_CARD!=='undefined' ? CRICKET_LIVE_CARD : null;
+  const cur = L && L.innings.find(i=>i.current);
+  const tm = cur && cur.line.match(/^(\d+)\/(\d+).*target (\d+)/);
+  if(live && tm){
+    const [ , runs, wk, target] = tm.map(Number);
+    const pct = Math.min(100, Math.round(runs/target*100));
+    chase = `<div class="ch-chase"><div class="ch-chase-top"><span>${cur.team} chasing ${target}</span><span class="tnum"><b>${target-runs}</b> to win · ${10-wk} wickets left</span></div>
+      <div class="ch-bar"><span style="width:${pct}%"></span></div></div>`;
+  }
+  const gm = typeof GAMES!=='undefined' && GAMES.cricket && GAMES.cricket.games.find(g=>[g.away.abbr,g.home.abbr].sort().join()===[A.abbr,H.abbr].sort().join() && (!live || /^LIVE/i.test(g.status)));
+  const side = (t, c) => `<div class="ch-team"><span class="ch-flag">${code[t.abbr]?`<img src="${cricFlagUrl(code[t.abbr])}" alt="">`:`<b>${t.abbr}</b>`}</span>
+      <span class="ch-name">${t.name}</span><span class="ch-score tnum">${score(t)}</span>${t.overs?`<span class="ch-ov">${t.overs} ov</span>`:''}</div>`;
+  return `<section class="ch-hero ${live?'is-live':''}" style="--ac:${ac};--hc:${hc}">
+    <div class="ch-top">
+      <span class="ch-pill ${live?'live':''}">${live?'<span class="dot"></span>Live':'Next up'}</span>
+      <span class="ch-meta">${m.series} · ${m.matchInfo || m.matchLabel} · ${m.venue}</span>
     </div>
-    <div class="cric-card-sub">${m.series} · ${m.matchInfo || m.matchLabel} · ${m.venue}</div>
-    <div class="cric-card-teams">
-      <div class="cric-card-team">
-        ${teamBadge(m.teams.away.abbr)}
-        <span class="nm">${m.teams.away.name}</span>
-        ${m.teams.away.score!=null ? `<span class="sc tnum">${m.teams.away.score}${m.teams.away.wkts!=null?'/'+m.teams.away.wkts:''}</span>${m.teams.away.overs?`<span class="ov">(${m.teams.away.overs} ov)</span>`:''}` : ''}
-      </div>
-      <div class="cric-card-team">
-        ${teamBadge(m.teams.home.abbr)}
-        <span class="nm">${m.teams.home.name}</span>
-        ${m.teams.home.score!=null ? `<span class="sc tnum">${m.teams.home.score}${m.teams.home.wkts!=null?'/'+m.teams.home.wkts:''}</span>${m.teams.home.overs?`<span class="ov">(${m.teams.home.overs} ov)</span>`:''}` : ''}
-      </div>
+    <div class="ch-teams">${side(A)}<span class="ch-vs">vs</span>${side(H)}</div>
+    ${chase}
+    <p class="ch-result">${m.resultLine}</p>
+    <div class="ch-actions">
+      ${hasReport ? `<button class="g-btn light" type="button" onclick="document.getElementById('cric-report').scrollIntoView({behavior:'smooth',block:'start'})">${live?'Live scorecard':'Scorecard'} <span aria-hidden="true">↓</span></button>` : ''}
+      ${gm ? `<a class="g-btn on-dark" href="${gameHref(gm,'cricket')}">Match page <span aria-hidden="true">↗</span></a>` : ''}
     </div>
-    <div class="cric-card-result">${m.resultLine}</div>
-    ${hasReport ? `<div class="cric-card-jump">${live?'View live scorecard':'View scorecard'} ↓</div>` : ''}
-  </div>`;
+  </section>`;
 }
 function topBatters(inn,n){ return [...inn.batting].sort((a,b)=>b.r-a.r).slice(0,n); }
 function topBowlers(inn,n){ return [...inn.bowling].sort((a,b)=>b.w-a.w || a.econ-b.econ).slice(0,n); }
@@ -3420,9 +3488,16 @@ function showCricInnings(matchId, idx){
     el.style.display = Number(el.dataset.inn)===idx ? '' : 'none';
   });
 }
+/* Edge-to-edge national flags (flagcdn SVG). West Indies is a board, not a country:
+   it keeps its crest from ESPN. Keys are ESPN cricket team ids. */
+const CRIC_FLAG_ISO = {'1':'gb-eng','2':'au','3':'za','5':'nz','6':'in','7':'pk','8':'lk','25':'bd'};
+function cricFlagUrl(code){
+  const iso = CRIC_FLAG_ISO[String(code)];
+  return iso ? `https://flagcdn.com/${iso}.svg` : `https://a.espncdn.com/i/teamlogos/cricket/500/${code}.png`;
+}
 function cricFlag(abbr){
   const code = {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'}[abbr];
-  return code ? `<img class="cric-flag" src="https://a.espncdn.com/i/teamlogos/cricket/500/${code}.png" alt="">` : '';
+  return code ? `<img class="cric-flag" src="${cricFlagUrl(code)}" alt="">` : '';
 }
 function renderCricketLiveCard(){
   const L = CRICKET_LIVE_CARD; if(!L) return '';
@@ -3433,7 +3508,7 @@ function renderCricketLiveCard(){
     <div class="cric-innings">
       <div class="cric-bat-table">
         <div class="cric-bat-row cric-bat-head"><span class="nm">${c.team} batting · in progress</span><span>R</span><span>B</span><span>4s</span><span>6s</span><span>SR</span></div>
-        ${c.batting.map(b=>`<div class="cric-bat-row"><span class="nm">${b.name}<span class="dismissal">${b.dismissal}</span></span><span class="tnum">${b.r}</span><span class="tnum">${b.b}</span><span class="tnum">${b.fours}</span><span class="tnum">${b.sixes}</span><span class="tnum">${b.b?(b.r*100/b.b).toFixed(2):'—'}</span></div>`).join('')}
+        ${c.batting.filter(b=>b.b>0||b.dismissal).map(b=>`<div class="cric-bat-row ${/not out/i.test(b.dismissal)?'is-in':''}"><span class="nm">${b.name}${/not out/i.test(b.dismissal)?'<span class="in-dot" title="Not out"></span>':''}<span class="dismissal">${b.dismissal}</span></span><span class="tnum">${b.r}</span><span class="tnum">${b.b}</span><span class="tnum">${b.fours}</span><span class="tnum">${b.sixes}</span><span class="tnum">${b.b?(b.r*100/b.b).toFixed(2):'—'}</span></div>`).join('')}
         <div class="cric-bat-extras">Extras <span class="tnum">${c.extras}</span></div>
         <div class="cric-bat-total">Total <span class="tnum">${c.total}</span></div>
       </div>
@@ -3474,8 +3549,18 @@ function renderCricketWidgets(){
   return `
     ${renderCricketMatchCard(CRICKET_LIVE_MATCH, !!CRICKET_LIVE_CARD)}
     ${renderCricketLiveCard()}
-    ${past.length ? `<div class="cric-past-head"><span class="g-eyebrow">Recent results</span><span class="sub">Tap a match for the scorecard</span></div>
-    <div class="cric-past-list">${past.map(renderCricketPastTile).join('')}</div>` : ''}
+    ${(()=>{ const code={ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'};
+      const recent = ((GAMES.cricket&&GAMES.cricket.games)||[]).filter(g=>!/^LIVE/i.test(g.status));
+      if(!recent.length) return '';
+      return `<div class="cric-past-head"><span class="g-eyebrow">Recent results</span><span class="sub">Tap a match for details</span></div>
+      <div class="cric-past-list">${recent.map(g=>{ const parts=(g.note||'').split(' · ');
+        return `<a class="cric-past cric-recent" href="${gameHref(g,'cricket')}"><span class="cric-past-row">
+          <span class="cric-past-flags">${[g.away,g.home].map(t=>code[t.abbr]?`<img class="cric-flag" src="${cricFlagUrl(code[t.abbr])}" alt="">`:'').join('')}</span>
+          <span class="cric-past-main"><span class="t">${CRIC_NAMES[g.away.abbr]||g.away.abbr} vs ${CRIC_NAMES[g.home.abbr]||g.home.abbr}</span><span class="s">${parts[0]} · ${g.away.abbr} ${g.away.record||''} · ${g.home.abbr} ${g.home.record||''}</span></span>
+          <span class="cric-past-res">${parts.slice(1).join(' · ')||g.status}</span>
+          <span class="cric-past-chev" aria-hidden="true">↗</span></span></a>`; }).join('')}</div>`; })()}
+    ${past.length ? `<details class="fx-earlier cric-earlier"><summary>Earlier full scorecards (${past.length})</summary>
+    <div class="cric-past-list">${past.map(renderCricketPastTile).join('')}</div></details>` : ''}
   `;
 }
 function showCricView(id, view){
@@ -6242,7 +6327,7 @@ function gameCardHtml(g, sport){
   const live = g.status && g.status.toUpperCase().startsWith('LIVE');
   const row = (t,score)=>{
     const flag = sport==='cricket' && {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'}[t.abbr];
-    const logo = flag ? `https://a.espncdn.com/i/teamlogos/cricket/500/${flag}.png` : teamLogo(sport, t.abbr);
+    const logo = flag ? cricFlagUrl(flag) : teamLogo(sport, t.abbr);
     return `<div class="game-row">
     <div class="team">${logo ? `<img class="team-logo${flag?' flag':''}" src="${logo}" alt="" loading="lazy">` : ''}<span class="team-abbr">${t.abbr}</span>${t.record?`<span class="team-record">${t.record}</span>`:''}</div>
     ${score!==undefined ? `<span class="team-score tnum">${score}</span>` : ''}
@@ -6289,7 +6374,7 @@ function gTeamColor(sport, abbr){
 }
 function gTeamLogo(sport, abbr){
   const flag = sport==='cricket' && {ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'}[abbr];
-  return flag ? `https://a.espncdn.com/i/teamlogos/cricket/500/${flag}.png` : teamLogo(sport, abbr);
+  return flag ? cricFlagUrl(flag) : teamLogo(sport, abbr);
 }
 function renderGamePage(key){
   const hit = findGame(decodeURIComponent(key));
@@ -6668,7 +6753,7 @@ const G_US_TEAMS = {
   cricket:{'England':['1','#0B2A5B'],'Australia':['2','#0B4A2E'],'South Africa':['3','#0A5A3A'],'West Indies':['4','#7A1F3D'],'New Zealand':['5','#101820'],'India':['6','#0B4EA2'],"India's":['6','#0B4EA2'],'Pakistan':['7','#0B5A2A'],'Sri Lanka':['8','#1B2F6B'],'Sri Lankan':['8','#1B2F6B'],'Bangladesh':['25','#006A4E']},
 };
 function gUsLogo(sport, code){
-  return sport==='cricket' ? `https://a.espncdn.com/i/teamlogos/cricket/500/${code}.png` : `https://a.espncdn.com/i/teamlogos/${sport==='basketball'?'nba':'mlb'}/500/${code}.png`;
+  return sport==='cricket' ? cricFlagUrl(code) : `https://a.espncdn.com/i/teamlogos/${sport==='basketball'?'nba':'mlb'}/500/${code}.png`;
 }
 function gUsCrests(a){
   const map = G_US_TEAMS[a.sport]; if(!map) return null;
@@ -6776,7 +6861,7 @@ function gScoresBand(){
     const na = parseFloat(a), nb = parseFloat(b), cmp = !isNaN(na) && !isNaN(nb) && /^\d+$/.test(String(a)) && /^\d+$/.test(String(b));
     const live = /^LIVE/i.test(g.status||'');
     const row = (t, pts, win) => {
-      const logo = sp==='cricket' && flagCode[t.abbr] ? `https://a.espncdn.com/i/teamlogos/cricket/500/${flagCode[t.abbr]}.png` : teamLogo(sp, t.abbr);
+      const logo = sp==='cricket' && flagCode[t.abbr] ? cricFlagUrl(flagCode[t.abbr]) : teamLogo(sp, t.abbr);
       return `<span class="tm ${win?'w':''}"><span class="nm">${logo?`<img class="${sp==='cricket'?'flag':''}" src="${logo}" alt="" loading="lazy">`:''}${t.abbr}</span><span class="pt tnum">${pts!==''?pts:'—'}</span></span>`;
     };
     const tag = (g.note||'').split(' · ')[0];

@@ -1483,6 +1483,7 @@ a.g-score:hover .go{color:#fff;}
 .g-eyebrow{font-size:11px;}
 .g-fcard .lbl{font-size:11px;}
 .sub-links{font-size:11px;}
+.wire{scrollbar-width:none;}.wire::-webkit-scrollbar{display:none;}
 </style>
 </head>
 <body>
@@ -1535,7 +1536,7 @@ const CAT = {
   analysis:{label:'Sports News', cls:'pill-analysis'},
 };
 
-/* ---------------- live scoreboard strip data (illustrative) ---------------- */
+/* ---------------- live scoreboard strip data (sourced: ESPN scoreboards) ---------------- */
 const GAMES = {
   mlb:{context:'BREWERS WIN THE WORLD SERIES: MILWAUKEE BEATS TAMPA BAY 4-1 IN GAME 5 AT TROPICANA FIELD, WINS THE SERIES 4 GAMES TO 1 FOR THE FRANCHISE\'S FIRST WORLD SERIES TITLE · GOLD GLOVES (NOV 1): TANNER BIBEE (GUARDIANS) BECOMES THE FIRST ROOKIE PITCHER EVER TO WIN ONE; CODY BELLINGER (YANKEES), MATT OLSON (BRAVES, HIS 4TH) AND PETE CROW-ARMSTRONG (CUBS) ALSO WIN · AL/NL MVP DUE NOV 12', games:[
     {status:'FINAL', away:{abbr:'MIL',record:'4'}, home:{abbr:'TB',record:'1'}, note:'World Series Gm5 · Tropicana Field · Jacob Misiorowski struck out two and allowed just two hits and a walk over 5.2 scoreless innings before exiting with a right calf cramp to a standing ovation; JoJo Romero and the bullpen protected the lead, and closer Trevor Megill worked a six-out save, his first of the season, to finish it off 4-1; Milwaukee wins the World Series 4 games to 1 for the first title in franchise history'},
@@ -1722,7 +1723,7 @@ const GAMES = {
   ]},
 };
 
-/* ---------------- full fixture lists (illustrative schedule data) ---------------- */
+/* ---------------- full fixture lists (sourced: ESPN scoreboards and league schedules) ---------------- */
 const FIXTURES = {
   nfl: {label:'NFL — 2026 Season · Week 12', weeks:[
     {week:'Week 7 · Oct 22-26', games:[
@@ -3531,7 +3532,7 @@ function selectCompetition(league){
   document.querySelector('.hub-head')?.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-/* ---------------- sample articles (illustrative — not live results) ---------------- */
+/* ---------------- articles (written from sourced results; see each story) ---------------- */
 const ARTICLES = [
   {id:'dodgers-nlds-clinch-recap', sport:'mlb', cat:'recap',
     headline:'Andy Pages\' Two-Run Single Sends Dodgers Back to the NLCS',
@@ -5613,22 +5614,6 @@ const ARTICLES = [
   },
 ];
 
-/* ---------------- insider wire (illustrative — credits real outlets, not fabricated individual quotes) ---------------- */
-const INSIDER = [
-  {outlet:'ESPN', team:'Texans · NFL', scope:'nfl', abbr:'HOU', note:'Beat reporters say Houston\'s head coach is taking over defensive play-calling duties starting this week.', time:'17h ago'},
-  {outlet:'ESPN', team:'Cowboys · NFL', scope:'nfl', abbr:'DAL', note:'A fine issued earlier this month was rescinded after the player\'s appeal — league cited an inconsistent standard.', time:'21h ago'},
-  {outlet:'The Athletic', team:'Celtics · NBA', scope:'basketball', abbr:'BOS', note:'Reporters tracking Boston\'s rotation say the bench-heavy minutes split from opening week is already shifting back toward the starters in close games.', time:'6h ago'},
-  {outlet:'The Athletic', team:'Lakers · NBA', scope:'basketball', abbr:'LAL', note:'A veteran starter managing a minor ailment is considered a game-time call for the team\'s next game, pending the final morning shootaround.', time:'3h ago'},
-];
-function insiderCard(n){
-  const logo = teamLogo(n.scope, n.abbr);
-  return `<div class="wire-card">
-    <div class="wire-top"><span class="wire-team-wrap">${logo ? `<img class="wire-logo" src="${logo}" alt="" loading="lazy">` : ''}<span class="wire-team">${n.team}</span></span><span class="wire-time">${n.time}</span></div>
-    <p class="wire-note">${n.note}</p>
-    <div class="wire-src">According to <b>${n.outlet}</b> <span class="src-link">Source ↗</span></div>
-  </div>`;
-}
-
 const SPORT_ICONS = {
   football: '<svg viewBox="0 0 28 28"><defs><clipPath id="fballClip"><circle cx="14" cy="14" r="11.4"/></clipPath></defs><circle cx="14" cy="14" r="11.5" fill="#F7F6F1" stroke="#1A1A1A" stroke-width="1.1"/><g clip-path="url(#fballClip)" fill="none" stroke="#1A1A1A" stroke-width="1"><ellipse cx="14" cy="14" rx="11.4" ry="4.2"/><ellipse cx="14" cy="14" rx="11.4" ry="4.2" transform="rotate(60 14 14)"/><ellipse cx="14" cy="14" rx="11.4" ry="4.2" transform="rotate(120 14 14)"/></g></svg>',
   mlb: '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5" fill="#F7F2E3" stroke="#D8CFAE" stroke-width="1"/><path d="M7 5 Q14 14 7 23" fill="none" stroke="#B3261E" stroke-width="1.2"/><path d="M21 5 Q14 14 21 23" fill="none" stroke="#B3261E" stroke-width="1.2"/><path d="M6.1 7.5 L7.9 7.9M5.4 11 L7.4 11M5.4 17 L7.4 17M6.1 20.5 L7.9 20.1M21.9 7.5 L20.1 7.9M22.6 11 L20.6 11M22.6 17 L20.6 17M21.9 20.5 L20.1 20.1" stroke="#B3261E" stroke-width="0.8"/></svg>',
@@ -6957,8 +6942,6 @@ function renderHome(){
       </a>
     </div>
 
-    <div class="bento-head"><div><span class="g-eyebrow">05 / Insider wire</span><h2 style="margin-top:14px">Beat notes, tracked.</h2></div></div>
-    <div class="wire">${INSIDER.map(insiderCard).join('')}</div>
   </main>
   ${footer()}`;
 }

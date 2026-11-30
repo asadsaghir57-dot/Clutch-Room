@@ -1484,6 +1484,7 @@ a.g-score:hover .go{color:#fff;}
 .g-fcard .lbl{font-size:11px;}
 .sub-links{font-size:11px;}
 .wire{scrollbar-width:none;}.wire::-webkit-scrollbar{display:none;}
+.inj-initials{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--g-sans);font-weight:800;font-size:20px;letter-spacing:-.01em;}
 </style>
 </head>
 <body>
@@ -7330,15 +7331,17 @@ const TEAM_COLORS_SECONDARY = {
    'missed' is the matches-missed count at time of research, not live-recalculated. */
 const TEAM_INJURIES = {
   BAR: [
-    {name:'Roony Bardghji', position:'Right winger', age:20, reason:'Cruciate ligament tear', since:'10/08/2026', expectedReturn:'10/05/2027', missed:43,
+    {name:'Roony Bardghji', position:'Right winger', age:21, reason:'Cruciate ligament tear', since:'10/08/2026', expectedReturn:'10/05/2027', missed:43,
       status:'Out', returnText:'Expected back spring 2027',
       photo:'https://www.fcbarcelona.com/photo-resources/2026/07/21/279612fb-8157-4cc6-8cf9-b2bff451487f/28-Bardghji.png?width=200&height=200'},
-    {name:'Andreas Christensen', position:'Centre-back', age:30, reason:'Muscle injury', since:'19/09/2026', expectedReturn:'16/11/2026', missed:9,
-      status:'Out', returnText:'Expected back Nov 16, 2026', photo:'assets/players/andreas-christensen.jpg'},
-    {name:'Xavi Espart', position:'Right-back', age:19, reason:'Injury to the ankle', since:'26/10/2026', expectedReturn:'12/12/2026', missed:8,
+    {name:'Xavi Espart', position:'Right-back', age:19, reason:'Injury to the ankle', since:'26/10/2026', expectedReturn:'12/12/2026', missed:10,
       status:'Out', returnText:'Expected back mid-Dec 2026', photo:'assets/players/xavi-espart.jpg'},
-    {name:'Rodri', position:'Defensive midfield', age:30, reason:'Hamstring injury', since:'03/11/2026', expectedReturn:'01/12/2026', missed:5,
-      status:'Out', returnText:'Expected back Dec 1, 2026', photo:'assets/players/rodri.jpg'},
+    {name:'Alejandro Balde', position:'Left-back', age:23, reason:'Ankle injury', since:'25/11/2026', expectedReturn:'', missed:2,
+      status:'Out', returnText:'Return date not yet set'},
+    {name:'Marc Bernal', position:'Defensive midfield', age:19, reason:'Strain', since:'26/11/2026', expectedReturn:'09/12/2026', missed:4,
+      status:'Out', returnText:'Expected back Dec 9, 2026'},
+    {name:'Hamza Abdelkarim', position:'Centre-forward', age:18, reason:'Strain', since:'17/11/2026', expectedReturn:'06/12/2026', missed:5,
+      status:'Out', returnText:'Expected back Dec 6, 2026'},
   ],
 };
 function renderTeamInjuries(abbr){
@@ -7351,7 +7354,7 @@ function renderTeamInjuries(abbr){
       ${list.map(p => `<div class="inj-card">
         <div class="inj-accent"><span style="background:${c1}"></span><span style="background:${c2}"></span></div>
         <div class="inj-card-body">
-          <img class="inj-photo" src="${p.photo}" alt="" loading="lazy">
+          ${p.photo ? `<img class="inj-photo" src="${p.photo}" alt="" loading="lazy">` : `<span class="inj-photo inj-initials" style="background:${c1}">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>`}
           <div class="inj-info">
             <div class="inj-top"><span class="inj-name">${p.name}</span><span class="inj-pill inj-pill-${p.status.toLowerCase()}">${p.status}</span></div>
             <div class="inj-reason">${p.reason}</div>

@@ -1395,6 +1395,7 @@ h1,h2,h3,h4,.disp,
 .cric-past-stories a:last-child{border-bottom:none;}
 .cric-past-stories a:hover{text-decoration:underline;}
 @media (max-width:720px){.cric-past summary{grid-template-columns:auto 1fr auto;gap:12px;padding:14px;}.cric-past-res{grid-column:2 / 4;grid-row:2;font-size:10.5px;}.cric-past-chev{grid-column:3;grid-row:1;}}
+@media (max-width:720px){.bento-head{margin-top:64px;}.g-watch .g-head{margin-top:56px;}}
 </style>
 </head>
 <body>
@@ -1624,7 +1625,7 @@ const GAMES = {
     {status:'FINAL/OT', away:{abbr:'TB',record:'19'}, home:{abbr:'PIT',record:'26'}, note:'Week 7 · Steelers win in OT'},
   ]},
   cricket:{context:'STUMPS, DAY 4: PAKISTAN 434/9 DECL & 57/1 (21.2 OV), LEAD SRI LANKA\'S 446 ALL OUT (117.2 OV) BY 45 RUNS AT RAWALPINDI — TAYYAB ARIF OUT LBW FOR 11 EARLY IN THE SECOND INNINGS, AZAN AWAIS (22*) AND MOHAMMAD TAHA (24*) UNBEATEN, ADDING AN UNBROKEN 42 SINCE LUNCH, BEFORE BAD LIGHT ENDED PLAY EARLY — DAY 5, THE FINAL DAY, RESUMES FRIDAY — DEBUTANT SAQIB KHAN FINISHES WITH A MAIDEN TEST SEVEN-WICKET HAUL, 7/130 OFF 34 OVERS, AFTER REMOVING BOTH OVERNIGHT CENTURIONS: DHANANJAYA DE SILVA c GHAZI GHORI FOR 167 (246 BALLS, 20 FOURS) AT 404/5, THEN CAPTAIN KUSAL MENDIS c GHAZI GHORI FOR 119 (202 BALLS, 10 FOURS, 4 SIXES) AT 412/6 — RAZAULLAH TOOK THE FINAL WICKET, MILAN RATHNAYAKA c TAYYAB ARIF FOR 12 · PAKISTAN HAD DECLARED AT 434/9: SAUD SHAKEEL FALLS FOR 93, SEVEN SHORT OF A CENTURY, DEBUTANT ARAFAT MINHAS MAKES A MAIDEN FIFTY OF 52 — ASITHA FERNANDO AND DILSHAN MADUSHANKA EACH TAKE 3 WICKETS · IND VS NZ 3RD ODI AT HAMILTON ABANDONED WITHOUT A BALL BOWLED DUE TO RAIN, INDIA LEAD THE 5-MATCH SERIES 2-0 WITH THE 4TH ODI AT BAY OVAL NOV 13 · IND BEAT NZ BY 4 RUNS (DLS) IN A LOW-SCORING 2ND ODI AT WELLINGTON: NEW ZEALAND BOWLED OUT FOR 134 IN 41 OVERS — DARYL MITCHELL 55, MITCHELL SANTNER 31; GURNOOR BRAR A CAREER-BEST 4/30 — INDIA\'S RAIN-CUT CHASE FELL AT 113/7 IN 26 OVERS (SHREYAS IYER 30, KL RAHUL 26*) BUT GOT HOME BY 4 RUNS ON DLS, BRAR NAMED PLAYER OF THE MATCH · IND BEAT NZ BY 5 WICKETS (DLS) IN THE 1ST ODI AT EDEN PARK: NEW ZEALAND BOWLED OUT FOR 185 IN 40.2 OVERS — ARSHDEEP SINGH 4-FOR, GURNOOR BRAR 3, ANSHUL KAMBOJ 2 — RAIN RESET INDIA\'S TARGET TO 143 FROM 32 OVERS, KOHLI (74) AND GILL (37) GOT INDIA THERE AT 143/5 IN 22.4 OVERS, KAMBOJ NAMED PLAYER OF THE MATCH · SOUTH AFRICA BEAT AUSTRALIA 2-1 IN THE TEST SERIES (WIN BY 176 RUNS IN THE NEWLANDS DECIDER), CLIMBING TO NO. 1 IN THE ICC TEST RANKINGS FOR THE FIRST TIME IN NEARLY A DECADE — SOUTH AFRICA ALSO WON THE ODI LEG 2-1 · INDIA TAKE THE IND-NZ T20I SERIES 3-2 AFTER NEW ZEALAND WIN THE LAST TWO (87 RUNS IN AUCKLAND, 7 WICKETS IN HAMILTON) · PAKISTAN WIN ODI TRI-SERIES: FAKHAR ZAMAN\'S 127 AND ARAFAT MINHAS\' MATCH-TURNING 61 CHASE DOWN SRI LANKA\'S 325/8 TO WIN THE FINAL BY 3 WICKETS AT GADDAFI STADIUM — PAKISTAN\'S FIRST HOME TRI-SERIES TITLE AFTER FALLING SHORT IN 1994, 2004 AND 2025 · ENGLAND BEAT SRI LANKA BY 55 RUNS IN DEAD-RUBBER 6TH MATCH: DUCKETT\'S CAREER-BEST 167 · SRI LANKA BEAT PAKISTAN BY 8 WICKETS IN 5TH ODI: MADUSHANKA\'S CAREER-BEST 5/34 · PAKISTAN BEAT ENGLAND BY 1 WICKET IN 4TH ODI: SHADAB KHAN UNBEATEN 113', games:[
-    {status:'LIVE', away:{abbr:'IND',record:'246'}, home:{abbr:'NZ',record:'356 & 133/3'}, note:'2nd Test · Hagley Oval, Christchurch · Stumps, Day 3 · New Zealand lead by 243 runs'},
+    {status:'LIVE', away:{abbr:'IND',record:'246 & 115/1'}, home:{abbr:'NZ',record:'356 & 307/5d'}, note:'2nd Test · Hagley Oval, Christchurch · Stumps, Day 4 · India need 303 to win'},
     {status:'FINAL', away:{abbr:'SL',record:'98 & 316'}, home:{abbr:'PAK',record:'325 & 90/2'}, note:'2nd Test · Rawalpindi · Pakistan won by 8 wickets and take the series 1-0'},
     {status:'DRAW', away:{abbr:'SL',record:'446'}, home:{abbr:'PAK',record:'434/9d & 284/8'}, note:'1st Test · Rawalpindi · Match drawn; Saud Shakeel made 93 in Pakistan\'s second innings'},
     {status:'ABANDONED', away:{abbr:'IND'}, home:{abbr:'NZ'}, note:'3rd ODI · Seddon Park, Hamilton · Abandoned without a ball bowled due to persistent rain; India still lead the 5-match series 2-0 with two games to play — 4th ODI at Bay Oval, Mount Maunganui, Nov 13'},
@@ -6423,6 +6424,8 @@ const G_PHOTO_NAMES = [
   ['Djokovic',{src:'assets/photos/djokovic.jpg', pos:'50% 18%'}],
   ['Musetti',{src:'assets/photos/musetti.jpg', pos:'50% 18%'}],
   ['Antonelli',{src:'assets/photos/antonelli.jpg', pos:'50% 22%'}],
+  ['Davidovich Fokina',{src:'assets/photos/davidovich.jpg', pos:'50% 20%'}],
+  ['Mercedes',{src:'assets/photos/antonelli.jpg', pos:'50% 22%'}],
   ['Russell',{src:'assets/photos/russell.jpg', pos:'50% 20%'}],
   ['Wembanyama',{src:'assets/photos/wembanyama.jpg', pos:'50% 15%'}],
 ];
@@ -6433,12 +6436,14 @@ function gTeamIndex(){
   const fb = {}, nfl = {};
   Object.values(FOOTBALL_STANDINGS).forEach(t=>t.rows.forEach(r=>{ fb[r.team]=r.abbr; }));
   Object.assign(fb, G_TEAM_ALIASES.football);
-  NFL_STANDINGS.forEach(d=>d.teams.forEach(t=>{ nfl[t.name]=t.abbr; nfl[t.name.split(' ').pop()]=t.abbr; }));
+  const cities = {};
+  NFL_STANDINGS.forEach(d=>d.teams.forEach(t=>{ nfl[t.name]=t.abbr; nfl[t.name.split(' ').pop()]=t.abbr; const c=t.name.split(' ').slice(0,-1).join(' '); cities[c]=(cities[c]||[]).concat(t.abbr); }));
+  Object.entries(cities).forEach(([c,ab])=>{ if(ab.length===1 && !nfl[c]) nfl[c]=ab[0]; });
   return (G_TEAM_INDEX = {football:fb, nfl:nfl});
 }
 /* US leagues + cricket: team name in a headline -> real ESPN logo and brand colour. */
 const G_US_TEAMS = {
-  basketball:{'Hawks':['atl','#C8102E'],'Celtics':['bos','#007A33'],'Nets':['bkn','#1A1A1A'],'Hornets':['cha','#1D1160'],'Bulls':['chi','#CE1141'],'Cavaliers':['cle','#860038'],'Mavericks':['dal','#00538C'],'Nuggets':['den','#0E2240'],'Pistons':['det','#C8102E'],'Warriors':['gs','#1D428A'],'Rockets':['hou','#CE1141'],'Pacers':['ind','#002D62'],'Clippers':['lac','#C8102E'],'Lakers':['lal','#552583'],'Grizzlies':['mem','#5D76A9'],'Heat':['mia','#98002E'],'Bucks':['mil','#00471B'],'Timberwolves':['min','#0C2340'],'Pelicans':['no','#0C2340'],'Knicks':['ny','#006BB6'],'Thunder':['okc','#007AC1'],'Magic':['orl','#0077C0'],'76ers':['phi','#006BB6'],'Suns':['phx','#1D1160'],'Trail Blazers':['por','#E03A3E'],'Blazers':['por','#E03A3E'],'Portland':['por','#E03A3E'],'Kings':['sac','#5A2D81'],'Spurs':['sa','#1A1A1A'],'Raptors':['tor','#CE1141'],'Jazz':['utah','#002B5C'],'Wizards':['wsh','#002B5C'],'Miami':['mia','#98002E'],'Philadelphia':['phi','#006BB6']},
+  basketball:{'Hawks':['atl','#C8102E'],'Celtics':['bos','#007A33'],'Nets':['bkn','#1A1A1A'],'Hornets':['cha','#1D1160'],'Bulls':['chi','#CE1141'],'Cavaliers':['cle','#860038'],'Mavericks':['dal','#00538C'],'Nuggets':['den','#0E2240'],'Pistons':['det','#C8102E'],'Warriors':['gs','#1D428A'],'Rockets':['hou','#CE1141'],'Pacers':['ind','#002D62'],'Clippers':['lac','#C8102E'],'Lakers':['lal','#552583'],'Grizzlies':['mem','#5D76A9'],'Heat':['mia','#98002E'],'Bucks':['mil','#00471B'],'Timberwolves':['min','#0C2340'],'Pelicans':['no','#0C2340'],'Knicks':['ny','#006BB6'],'Thunder':['okc','#007AC1'],'Magic':['orl','#0077C0'],'76ers':['phi','#006BB6'],'Suns':['phx','#1D1160'],'Trail Blazers':['por','#E03A3E'],'Blazers':['por','#E03A3E'],'Portland':['por','#E03A3E'],'Kings':['sac','#5A2D81'],'Spurs':['sa','#1A1A1A'],'Raptors':['tor','#CE1141'],'Jazz':['utah','#002B5C'],'Wizards':['wsh','#002B5C'],'Miami':['mia','#98002E'],'Philadelphia':['phi','#006BB6'],'Dončić':['lal','#552583']},
   mlb:{'Dodgers':['lad','#005A9C'],'Brewers':['mil','#12284B'],'Milwaukee':['mil','#12284B'],'Guardians':['cle','#0C2340'],'Rays':['tb','#092C5C'],'Tampa Bay':['tb','#092C5C'],'White Sox':['chw','#27251F'],'Yankees':['nyy','#0C2340'],'Blue Jays':['tor','#134A8E'],'Mariners':['sea','#0C2C56'],'Phillies':['phi','#E81828'],'Padres':['sd','#2F241D'],'Cubs':['chc','#0E3386'],'Tigers':['det','#0C2340'],'Mets':['nym','#002D72'],'Red Sox':['bos','#BD3039'],'Astros':['hou','#002D62'],'Braves':['atl','#CE1141'],'Orioles':['bal','#DF4601'],'Twins':['min','#002B5C'],'Royals':['kc','#004687'],'Giants':['sf','#FD5A1E'],'Cardinals':['stl','#C41E3A'],'Reds':['cin','#C6011F'],'Pirates':['pit','#27251F'],'Rangers':['tex','#003278'],'Angels':['laa','#BA0021'],'Rockies':['col','#33006F'],'Diamondbacks':['ari','#A71930'],'Marlins':['mia','#00A3E0'],'Nationals':['wsh','#AB0003']},
   cricket:{'England':['1','#0B2A5B'],'Australia':['2','#0B4A2E'],'South Africa':['3','#0A5A3A'],'West Indies':['4','#7A1F3D'],'New Zealand':['5','#101820'],'India':['6','#0B4EA2'],"India's":['6','#0B4EA2'],'Pakistan':['7','#0B5A2A'],'Sri Lanka':['8','#1B2F6B'],'Sri Lankan':['8','#1B2F6B'],'Bangladesh':['25','#006A4E']},
 };
@@ -6672,10 +6677,10 @@ function renderHome(){
   </main>
 
   ${gScoresBand()}
-  <section class="wrap">${gWatchRail(null,'02b')}</section>
+  <section class="wrap">${gWatchRail(null,'03')}</section>
 
   <main class="wrap">
-    <div class="bento-head"><div><span class="g-eyebrow">03 / Every sport</span><h2 style="margin-top:14px">Every sport.</h2></div><span class="sub">${primary.length} sports leading right now</span></div>
+    <div class="bento-head"><div><span class="g-eyebrow">04 / Every sport</span><h2 style="margin-top:14px">Every sport.</h2></div><span class="sub">${primary.length} sports leading right now</span></div>
     <div class="bento">
       ${primary.map((s,i)=>sportTileHtml(s,i)).join('')}
     </div>
@@ -6696,7 +6701,7 @@ function renderHome(){
       </a>
     </div>
 
-    <div class="bento-head"><div><span class="g-eyebrow">04 / Insider wire</span><h2 style="margin-top:14px">Beat notes, tracked.</h2></div></div>
+    <div class="bento-head"><div><span class="g-eyebrow">05 / Insider wire</span><h2 style="margin-top:14px">Beat notes, tracked.</h2></div></div>
     <div class="wire">${INSIDER.map(insiderCard).join('')}</div>
   </main>
   ${footer()}`;
@@ -9259,7 +9264,9 @@ function renderMatchPage(id){
   };
   const prefix = `h2h-${id}`;
   const statGroups = m.statGroups || (m.stats && m.stats.length ? [{title:null, items:m.stats}] : null);
-  const barColorStyle = `--h2h-home:${TEAM_COLORS[m.home.abbr] || 'var(--court)'};--h2h-away:${TEAM_COLORS[m.away.abbr] || 'var(--ink-muted)'};`;
+  /* Bars use the same brand colours as the hero (Real Madrid white, clash -> alternate);
+     a near-black club colour would vanish on the dark card, so it lifts to a mid grey. */
+  const barColorStyle = (()=>{ const [hc,ac] = gPairColors(m.home.abbr, m.away.abbr); const lift=c=>gColorDist(c,'#141414')<60?'#8A8A8F':c; return `--h2h-home:${lift(hc)};--h2h-away:${lift(ac)};`; })();
   return `
   ${masthead({sport:m.sport})}
   <main class="wrap">
@@ -9365,7 +9372,7 @@ function renderArticle(id){
       ${HIGHLIGHTS.filter(v=>v.art===a.id).map(v=>`<div class="g-side-vid"><span class="g-eyebrow">Watch the highlights</span>${gVideoCard(v)}</div>`).join('')}
       ${a.qa ? `<div class="g-side-box"><span class="g-eyebrow">Quick answers</span>${a.qa.map(([q,ans])=>`<div class="g-qa"><span class="q">${q}</span><span class="ans">${ans}</span></div>`).join('')}</div>` : ''}
       ${matchLinks.map(([mid,label])=>`<a class="g-side-link" href="#/match/${mid}"><span class="g-eyebrow">Match centre ↗</span><span class="t">${label}</span></a>`).join('')}
-      ${rel ? `<a class="g-side-link" href="#/article/${rel.id}"><span class="g-eyebrow">${a.cat==='analysis'?'The quick recap':'The full breakdown'} ↗</span><span class="t">${rel.headline}</span></a>` : ''}
+      ${rel ? `<a class="g-side-link" href="#/article/${rel.id}"><span class="g-eyebrow">${a.cat==='analysis'?'The quick recap':rel.cat==='analysis'?'The full breakdown':'Also this round'} ↗</span><span class="t">${rel.headline}</span></a>` : ''}
       ${a.odds ? `<div class="g-side-box"><span class="g-eyebrow">${a.odds.title}</span>${a.odds.rows.map(r=>`<div class="odds-row"><span>${r[0]}</span><span class="line tnum">${r[1]}</span></div>`).join('')}<span class="g-note">${a.odds.asOf}</span></div>` : ''}
       ${a.injuries ? `<div class="g-side-box"><span class="g-eyebrow">Injury watch</span>${a.injuries.map(x=>`<div class="g-qa"><span class="q">${x.name} · ${x.status}</span><span class="ans">${x.detail}</span></div>`).join('')}</div>` : ''}
     </aside>

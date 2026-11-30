@@ -1421,6 +1421,12 @@ h1,h2,h3,h4,.disp,
 .g-form .f-w,.g-fcard.form .g-form .f-w{background:#1F7A3F;color:#fff;}
 .g-form .f-l,.g-fcard.form .g-form .f-l,.g-fcard:not(.navy):not(.club) .g-form .f-l{background:#C62828;color:#fff;}
 .g-form .f-d,.g-fcard.form .g-form .f-d{background:#5A5A5F;color:#fff;}
+
+.g-vids-tabs{margin-top:22px;}
+.g-vids-tabs .ct{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.6;margin-left:4px;}
+.g-yt-search{display:flex;flex-direction:column;gap:6px;}
+.g-yt-search .g-eyebrow{display:flex;align-items:center;gap:8px;}
+.g-yt-search .g-eyebrow svg{width:22px;height:16px;}
 </style>
 </head>
 <body>
@@ -6770,22 +6776,31 @@ const G_RAIL_TITLE = {recap:'Results, explained.', preview:'What to watch.', inj
 /* Official YouTube highlights. Every entry is a real upload checked against YouTube's oEmbed
    (channel + title) before it was added; links open YouTube in a new tab. Newest first. */
 const HIGHLIGHTS = [
-  {vid:'jXmdND-z0_8', sport:'nfl', ch:'NFL', title:'Eagles vs. Cowboys — Thanksgiving Day highlights', when:'Week 12', art:'nfl-week12-thu-fri-walkoffs'},
-  {vid:'lEUIS0nPcZo', sport:'nfl', ch:'NFL', title:'Caleb Williams — every throw and run on Thanksgiving', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
-  {vid:'a_DpQZHtyIQ', sport:'nfl', ch:'Chicago Bears', title:'Rome Odunze\'s best plays from his 2-TD game vs. Lions', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
-  {vid:'cEolhaIbpec', sport:'nfl', ch:'NFL', title:'Best plays from Thanksgiving week', when:'Week 12'},
-  {vid:'G_FfByX4QBI', sport:'f1', ch:'Formula 1', title:'Race highlights — 2026 Qatar Grand Prix', when:'Round 22'},
-  {vid:'DKdixNrWU4Q', sport:'f1', ch:'Formula 1', title:'Drivers react after the race — Qatar Grand Prix', when:'Round 22'},
-  {vid:'Oc5YPaVODYU', sport:'football', league:'La Liga', ch:'FC Barcelona', title:'Deportivo 1–5 FC Barcelona — highlights', when:'Matchday 14', art:'laliga-md14-raphinha-hattrick-deportivo'},
-  {vid:'QJ3Cj16Gl_U', sport:'football', league:'La Liga', ch:'Real Madrid', title:'Real Madrid 1–2 Alavés — highlights', when:'Matchday 14', art:'laliga-md14-alaves-stun-madrid'},
-  {vid:'XDmHFmGl5zI', sport:'football', league:'Premier League', ch:'Arsenal', title:'Arsenal 2–2 Manchester City — highlights', when:'Matchweek 12', art:'epl-mw12-arsenal-city-timber'},
-  {vid:'OltyVJ7AmR8', sport:'football', league:'Premier League', ch:'Brentford FC', title:'Manchester United 0–4 Brentford — extended highlights', when:'Matchweek 12', art:'epl-mw12-brentford-old-trafford'},
-  {vid:'gha7xIkWFgo', sport:'football', league:'Premier League', ch:'Premier League', title:'Every goal in Matchweek 12', when:'Matchweek 12'},
+  {vid:'jXmdND-z0_8', date:'2026-11-26', sport:'nfl', ch:'NFL', title:'Eagles vs. Cowboys — Thanksgiving Day highlights', when:'Week 12', art:'nfl-week12-thu-fri-walkoffs'},
+  {vid:'lEUIS0nPcZo', date:'2026-11-26', sport:'nfl', ch:'NFL', title:'Caleb Williams — every throw and run on Thanksgiving', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
+  {vid:'a_DpQZHtyIQ', date:'2026-11-26', sport:'nfl', ch:'Chicago Bears', title:'Rome Odunze\'s best plays from his 2-TD game vs. Lions', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
+  {vid:'cEolhaIbpec', date:'2026-11-28', sport:'nfl', ch:'NFL', title:'Best plays from Thanksgiving week', when:'Week 12'},
+  {vid:'G_FfByX4QBI', date:'2026-11-29', sport:'f1', ch:'Formula 1', title:'Race highlights — 2026 Qatar Grand Prix', when:'Round 22'},
+  {vid:'DKdixNrWU4Q', date:'2026-11-29', sport:'f1', ch:'Formula 1', title:'Drivers react after the race — Qatar Grand Prix', when:'Round 22'},
+  {vid:'Oc5YPaVODYU', date:'2026-11-29', sport:'football', league:'La Liga', ch:'FC Barcelona', title:'Deportivo 1–5 FC Barcelona — highlights', when:'Matchday 14', art:'laliga-md14-raphinha-hattrick-deportivo'},
+  {vid:'QJ3Cj16Gl_U', date:'2026-11-28', sport:'football', league:'La Liga', ch:'Real Madrid', title:'Real Madrid 1–2 Alavés — highlights', when:'Matchday 14', art:'laliga-md14-alaves-stun-madrid'},
+  {vid:'XDmHFmGl5zI', date:'2026-11-29', sport:'football', league:'Premier League', ch:'Arsenal', title:'Arsenal 2–2 Manchester City — highlights', when:'Matchweek 12', art:'epl-mw12-arsenal-city-timber'},
+  {vid:'OltyVJ7AmR8', date:'2026-11-28', sport:'football', league:'Premier League', ch:'Brentford FC', title:'Manchester United 0–4 Brentford — extended highlights', when:'Matchweek 12', art:'epl-mw12-brentford-old-trafford'},
+  {vid:'gha7xIkWFgo', date:'2026-11-30', sport:'football', league:'Premier League', ch:'Premier League', title:'Every goal in Matchweek 12', when:'Matchweek 12'},
+  {vid:'ehu6OJkKvLE', date:'2026-11-29', sport:'basketball', ch:'NBA', title:'Pelicans at Trail Blazers — full game highlights', when:'Nov 29'},
+  {vid:'xstiIpuJ4Ks', date:'2026-11-27', sport:'basketball', ch:'NBA', title:'Warriors at Trail Blazers — NBA Cup highlights', when:'Nov 27'},
+  {vid:'bWisFSAXl1c', date:'2026-11-22', sport:'tennis', ch:'ATP Tour', title:'Zverev vs. Alcaraz — ATP Finals final highlights', when:'Turin'},
+  {vid:'vprYQcJIDt4', date:'2026-11-12', sport:'tennis', ch:'WTA', title:'Sabalenka vs. Andreeva — WTA Finals highlights', when:'Group 2', art:'andreeva-stuns-sabalenka-wta-finals'},
+  {vid:'FqOTXaY-i_w', date:'2026-10-31', sport:'padel', ch:'beIN SPORTS USA', title:'Coello/Tapia vs. Tello/Arce — Kuwait Major final', when:'Final', art:'kuwait-major-final-recap'},
+  {vid:'B4GJazslV4Q', date:'2026-10-28', sport:'mlb', ch:'MLB', title:'Brewers vs. Rays — World Series Game 5 highlights', when:'Game 5', art:'world-series-game5-recap'},
+  {vid:'0oAF0n0vzrE', date:'2026-10-18', sport:'boxing', ch:'DAZN Boxing', title:'Dubois vs. Wardley 2 — highlights', when:'Rematch', art:'boxing-dubois-wardley-2'},
+  {vid:'pkRezbbG2oo', date:'2026-10-17', sport:'ufc', ch:'UFC Brasil', title:'UFC Edmonton: Buckley vs. Malott — highlights', when:'Fight Night', art:'ufc-fight-night-buckley-malott'},
 ];
+HIGHLIGHTS.sort((a,b)=>b.date.localeCompare(a.date));
 const YT_PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M27 34.3 44.7 24 27 13.7z" fill="#fff"/></svg>';
 function gVideoCard(v){
-  return `<a class="g-vid" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener" ${v.league?`data-league="${v.league}"`:''}>
-    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg'"><span class="g-vid-play">${YT_PLAY}</span></span>
+  return `<a class="g-vid" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener" data-sport="${v.sport}" ${v.league?`data-league="${v.league}"`:''}>
+    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${v.vid}/sddefault.jpg'}else{this.onerror=null;this.src='https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg'}"><span class="g-vid-play">${YT_PLAY}</span></span>
     <span class="g-vid-meta"><span class="g-eyebrow">${v.ch} · ${v.when}</span><span class="t">${v.title}</span><span class="go">Watch on YouTube ↗</span></span>
   </a>`;
 }
@@ -6797,8 +6812,37 @@ function gWatchRail(sport, num){
       <div class="g-vids-ctl"><span class="g-note">${vids.length} videos · official channels</span>
         <button class="g-vids-btn" type="button" aria-label="Previous videos" disabled onclick="gVidsScroll(this,-1)">←</button>
         <button class="g-vids-btn" type="button" aria-label="Next videos" onclick="gVidsScroll(this,1)">→</button></div></div>
+    ${!sport ? `<div class="g-tabs g-vids-tabs" role="group" aria-label="Filter highlights by sport">
+      <button class="g-tab on" aria-pressed="true" onclick="gVidsFilter(this,'all')">All <span class="ct">${vids.length}</span></button>
+      ${SPORTS.filter(s=>vids.some(v=>v.sport===s.id)).map(s=>`<button class="g-tab" aria-pressed="false" onclick="gVidsFilter(this,'${s.id}')">${s.name} <span class="ct">${vids.filter(v=>v.sport===s.id).length}</span></button>`).join('')}
+    </div>` : ''}
     <div class="g-vids-wrap"><div class="g-vids" onscroll="gVidsEdges(this)">${vids.map(gVideoCard).join('')}</div></div>
   </section>`;
+}
+/* No verified clip yet: send readers to the competition's official YouTube channel,
+   pre-searched for this match. Labelled as a search, never as a specific video. */
+const YT_CHANNELS = {
+  nfl:['NFL','@NFL'], mlb:['MLB','@MLB'], basketball:['NBA','@NBA'], f1:['Formula 1','@Formula1'],
+  ufc:['UFC','@UFC'], padel:['Premier Padel','@PremierPadel'], boxing:['DAZN Boxing','@DAZNBoxing'],
+  'Premier League':['Premier League','@premierleague'], 'La Liga':['LALIGA','@LaLiga'],
+  'Champions League':['CBS Sports Golazo','@CBSSportsGolazo'], tennis:['Tennis TV','@tennistv'],
+};
+function gHighlightSearch(a){
+  if(a.cat!=='recap') return '';
+  const ucl = a.sport==='football' && /Champions|UCL|Matchday/i.test(a.headline+' '+(a.league||'')+' '+a.id);
+  const ch = YT_CHANNELS[a.league] || (ucl ? YT_CHANNELS['Champions League'] : null) || YT_CHANNELS[a.sport];
+  const q = encodeURIComponent(a.headline.replace(/[^\w\s.'-]/g,' ').split(/\s+/).filter(Boolean).slice(0,9).join(' ') + ' highlights');
+  const url = ch ? `https://www.youtube.com/${ch[1]}/search?query=${q}` : `https://www.youtube.com/results?search_query=${q}`;
+  return `<a class="g-side-link g-yt-search" href="${url}" target="_blank" rel="noopener">
+    <span class="g-eyebrow">${YT_PLAY} Highlights</span>
+    <span class="t">Find this game's highlights on ${ch ? ch[0]+'\'s official YouTube' : 'YouTube'} ↗</span>
+    <span class="g-note">${ch ? 'Opens a search on the official channel' : 'Opens a YouTube search'}</span></a>`;
+}
+function gVidsFilter(btn, sport){
+  const sec = btn.closest('.g-watch');
+  sec.querySelectorAll('.g-vids-tabs .g-tab').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  sec.querySelectorAll('.g-vid').forEach(c=>{ c.style.display = (sport==='all' || c.dataset.sport===sport) ? '' : 'none'; });
+  const row = sec.querySelector('.g-vids'); row.scrollLeft = 0; gVidsEdges(row);
 }
 function gVidsScroll(btn, dir){
   const row = btn.closest('.g-watch').querySelector('.g-vids');
@@ -6891,6 +6935,7 @@ function renderMLBHub(){
     <div class="g-path">
       ${MLB_POSTSEASON_PATH.map(p=>`<div class="g-path-step${p.current?' on':''}"><span class="g-eyebrow">${p.rnd}</span><span class="res">${p.res}</span>${p.vs?`<span class="vs">vs ${p.vs}</span>`:''}</div>`).join('')}
     </div>
+    ${gWatchRail('mlb')}
     ${gRails(arts, 2)}
   </main>
   ${footer()}`;
@@ -6954,6 +6999,7 @@ function renderLightHub(sport){
       ${gHubHead(s)}
     </div>
     ${sport==='cricket' ? renderCricketWidgets() : ''}
+    ${gWatchRail(sport)}
     ${arts.length ? `<section class="g-rail">
       ${gSecHead('01','Latest','Every story.', `${arts.length} ${arts.length===1?'story':'stories'}`)}
       <div class="g-grid">${[...arts].reverse().map(gStoryCard).join('')}</div>
@@ -7077,6 +7123,7 @@ function renderPlaceholderHub(sport){
     <div class="hub-head">
       ${gHubHead(s)}
     </div>
+    ${gWatchRail(sport)}
     ${ARTICLES.some(a=>a.sport===sport) ? `<section class="g-rail">${gSecHead('01','Latest','Every story.')}<div class="g-grid">${[...ARTICLES].reverse().filter(a=>a.sport===sport).map(gStoryCard).join('')}</div></section>` : `<p class="g-quiet">Nothing new in ${s.name} this week. We'll cover it when there's something worth reading.</p>`}
   </main>
   ${footer()}`;
@@ -9442,7 +9489,9 @@ function renderArticle(id){
     </article>
 
     <aside class="g-art-side">
-      ${HIGHLIGHTS.filter(v=>v.art===a.id).map(v=>`<div class="g-side-vid"><span class="g-eyebrow">Watch the highlights</span>${gVideoCard(v)}</div>`).join('')}
+      ${(()=>{ const vids = HIGHLIGHTS.filter(v=>v.art===a.id);
+        if(vids.length) return vids.map(v=>`<div class="g-side-vid"><span class="g-eyebrow">Watch the highlights</span>${gVideoCard(v)}</div>`).join('');
+        return gHighlightSearch(a); })()}
       ${a.qa ? `<div class="g-side-box"><span class="g-eyebrow">Quick answers</span>${a.qa.map(([q,ans])=>`<div class="g-qa"><span class="q">${q}</span><span class="ans">${ans}</span></div>`).join('')}</div>` : ''}
       ${matchLinks.map(([mid,label])=>`<a class="g-side-link" href="#/match/${mid}"><span class="g-eyebrow">Match centre ↗</span><span class="t">${label}</span></a>`).join('')}
       ${rel ? `<a class="g-side-link" href="#/article/${rel.id}"><span class="g-eyebrow">${a.cat==='analysis'?'The quick recap':rel.cat==='analysis'?'The full breakdown':'Also this round'} ↗</span><span class="t">${rel.headline}</span></a>` : ''}

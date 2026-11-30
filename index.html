@@ -1323,6 +1323,45 @@ h1,h2,h3,h4,.disp,
 .g-sport:hover .g-media img{transform:scale(1.04);}
 @media (max-width:760px){.bento{grid-template-columns:1fr;}.b-tile.g-sport.b-2{grid-column:auto;}.g-sport.b-2 .gs-media .g-media{aspect-ratio:16/10;}.g-sport.b-2 .gs-name{font-size:30px;}}
 .g-foot-credit{font-size:11.5px;color:#8F8D87;padding-top:14px;padding-bottom:4px;}
+
+/* ---- YouTube highlights ---- */
+.g-watch{margin-top:8px;}
+.g-vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:thin;}
+.g-vid{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none;scroll-snap-align:start;min-width:0;}
+.g-vid-media{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0F0F0F;display:block;}
+.g-vid-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.7,.3,1),filter .3s ease;filter:saturate(.95) brightness(.88);}
+.g-vid-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.g-vid-play svg{width:58px;height:41px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45));transition:transform .2s cubic-bezier(.34,1.56,.64,1);}
+.g-vid:hover .g-vid-media img{transform:scale(1.04);filter:none;}
+.g-vid:hover .g-vid-play svg{transform:scale(1.12);}
+.g-vid-meta{display:flex;flex-direction:column;gap:6px;}
+.g-vid-meta .t{font-family:var(--g-sans);font-weight:700;font-size:15.5px;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.g-vid-meta .go{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);}
+.g-vid:hover .go{color:#FF3355;}
+.g-vid:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px;}
+.g-side-vid{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.g-side-vid .g-vid-meta .t{font-size:14.5px;}
+@media (max-width:720px){.g-vids{grid-auto-columns:78%;}}
+
+/* ---- fallback cover (no photo, no crests): quiet, textured, no giant numbers ---- */
+.g-media.g-fallback{background:radial-gradient(130% 110% at 100% 0%, color-mix(in srgb,var(--tone) 85%,#fff 6%) 0%, var(--tone) 38%, #0F0F0F 100%);}
+.g-media.g-fallback::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 1px, transparent 1px 14px);}
+.g-media.g-fallback .wm{position:absolute;right:-8%;bottom:-14%;width:62%;aspect-ratio:1;opacity:.16;filter:grayscale(1) brightness(2.2);transform:rotate(-12deg);transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+.g-media.g-fallback .wm svg{width:100%;height:100%;}
+.g-card:hover .g-media.g-fallback .wm,.sn-card:hover .g-media.g-fallback .wm{transform:rotate(-4deg) scale(1.04);}
+.g-media.g-fallback .lbl{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:12px;color:#fff;}
+.g-media.g-fallback .ic{width:34px;height:34px;flex:none;}
+.g-media.g-fallback .ic svg{width:100%;height:100%;}
+.g-media.g-fallback .nm{display:block;font-family:var(--g-sans);font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.05;}
+.g-media.g-fallback .lg{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:4px;}
+/* flags sit on rounded tiles instead of discs */
+.g-media.crest.flags .disc{border-radius:12px;aspect-ratio:3/2;width:36%;background:#fff;padding:0;overflow:hidden;}
+.g-media.crest.flags .disc img{width:100%;height:100%;object-fit:cover;}
+/* Sports News cards get covers */
+.sn-card{overflow:hidden;}
+.sn-card .sn-media{display:block;margin:-1px -1px 4px;}
+.sn-card .sn-media .g-media{aspect-ratio:16/8;border-radius:0;}
+.sn-card:hover .g-media img{transform:scale(1.03);}
 </style>
 </head>
 <body>
@@ -6302,22 +6341,14 @@ const G_PHOTO_NAMES = [
   ['Lamine Yamal',{src:'assets/photos/yamal.jpg', pos:'50% 14%'}],
   ['Raphinha',{src:'assets/photos/raphinha.jpg', pos:'50% 18%'}],
   /* Wikimedia Commons, CC BY / CC BY-SA — credited in the footer */
-  ['Andreeva',{src:'assets/photos/andreeva.jpg', pos:'50% 22%'}],
   ['Sabalenka',{src:'assets/photos/sabalenka.jpg', pos:'50% 20%'}],
   ['Rybakina',{src:'assets/photos/rybakina.jpg', pos:'50% 20%'}],
   ['Zverev',{src:'assets/photos/zverev.jpg', pos:'50% 20%'}],
   ['Djokovic',{src:'assets/photos/djokovic.jpg', pos:'50% 18%'}],
   ['Musetti',{src:'assets/photos/musetti.jpg', pos:'50% 18%'}],
-  ['Tsitsipas',{src:'assets/photos/tsitsipas.jpg', pos:'50% 20%'}],
   ['Antonelli',{src:'assets/photos/antonelli.jpg', pos:'50% 22%'}],
-  ['Hamilton',{src:'assets/photos/hamilton.jpg', pos:'50% 20%'}],
   ['Russell',{src:'assets/photos/russell.jpg', pos:'50% 20%'}],
-  ['Kohli',{src:'assets/photos/kohli.jpg', pos:'50% 20%'}],
-  ['Duckett',{src:'assets/photos/duckett.jpg', pos:'50% 25%'}],
   ['Wembanyama',{src:'assets/photos/wembanyama.jpg', pos:'50% 15%'}],
-  ['Giannis',{src:'assets/photos/giannis.jpg', pos:'50% 18%'}],
-  ['Flagg',{src:'assets/photos/flagg.jpg', pos:'50% 15%'}],
-  ['Durant',{src:'assets/photos/durant.jpg', pos:'50% 18%'}],
 ];
 const G_TEAM_ALIASES = {football:{'Barça':'BAR','Man City':'MCI','Man Utd':'MUN','Atlético':'ATM','Spurs':'TOT','PSG':'PSG','Inter':'INT','Bayern':'BAY','Leeds':'LEE','Newcastle':'NEW','Brighton':'BHA','Tottenham':'TOT','Dortmund':'BVB','Leipzig':'RBL','Real Madrid':'RMA','Villa':'AVL','Forest':'NFO'}};
 let G_TEAM_INDEX = null;
@@ -6329,6 +6360,26 @@ function gTeamIndex(){
   NFL_STANDINGS.forEach(d=>d.teams.forEach(t=>{ nfl[t.name]=t.abbr; nfl[t.name.split(' ').pop()]=t.abbr; }));
   return (G_TEAM_INDEX = {football:fb, nfl:nfl});
 }
+/* US leagues + cricket: team name in a headline -> real ESPN logo and brand colour. */
+const G_US_TEAMS = {
+  basketball:{'Hawks':['atl','#C8102E'],'Celtics':['bos','#007A33'],'Nets':['bkn','#1A1A1A'],'Hornets':['cha','#1D1160'],'Bulls':['chi','#CE1141'],'Cavaliers':['cle','#860038'],'Mavericks':['dal','#00538C'],'Nuggets':['den','#0E2240'],'Pistons':['det','#C8102E'],'Warriors':['gs','#1D428A'],'Rockets':['hou','#CE1141'],'Pacers':['ind','#002D62'],'Clippers':['lac','#C8102E'],'Lakers':['lal','#552583'],'Grizzlies':['mem','#5D76A9'],'Heat':['mia','#98002E'],'Bucks':['mil','#00471B'],'Timberwolves':['min','#0C2340'],'Pelicans':['no','#0C2340'],'Knicks':['ny','#006BB6'],'Thunder':['okc','#007AC1'],'Magic':['orl','#0077C0'],'76ers':['phi','#006BB6'],'Suns':['phx','#1D1160'],'Trail Blazers':['por','#E03A3E'],'Blazers':['por','#E03A3E'],'Portland':['por','#E03A3E'],'Kings':['sac','#5A2D81'],'Spurs':['sa','#1A1A1A'],'Raptors':['tor','#CE1141'],'Jazz':['utah','#002B5C'],'Wizards':['wsh','#002B5C'],'Miami':['mia','#98002E'],'Philadelphia':['phi','#006BB6']},
+  mlb:{'Dodgers':['lad','#005A9C'],'Brewers':['mil','#12284B'],'Milwaukee':['mil','#12284B'],'Guardians':['cle','#0C2340'],'Rays':['tb','#092C5C'],'Tampa Bay':['tb','#092C5C'],'White Sox':['chw','#27251F'],'Yankees':['nyy','#0C2340'],'Blue Jays':['tor','#134A8E'],'Mariners':['sea','#0C2C56'],'Phillies':['phi','#E81828'],'Padres':['sd','#2F241D'],'Cubs':['chc','#0E3386'],'Tigers':['det','#0C2340'],'Mets':['nym','#002D72'],'Red Sox':['bos','#BD3039'],'Astros':['hou','#002D62'],'Braves':['atl','#CE1141'],'Orioles':['bal','#DF4601'],'Twins':['min','#002B5C'],'Royals':['kc','#004687'],'Giants':['sf','#FD5A1E'],'Cardinals':['stl','#C41E3A'],'Reds':['cin','#C6011F'],'Pirates':['pit','#27251F'],'Rangers':['tex','#003278'],'Angels':['laa','#BA0021'],'Rockies':['col','#33006F'],'Diamondbacks':['ari','#A71930'],'Marlins':['mia','#00A3E0'],'Nationals':['wsh','#AB0003']},
+  cricket:{'England':['1','#0B2A5B'],'Australia':['2','#0B4A2E'],'South Africa':['3','#0A5A3A'],'West Indies':['4','#7A1F3D'],'New Zealand':['5','#101820'],'India':['6','#0B4EA2'],"India's":['6','#0B4EA2'],'Pakistan':['7','#0B5A2A'],'Sri Lanka':['8','#1B2F6B'],'Sri Lankan':['8','#1B2F6B'],'Bangladesh':['25','#006A4E']},
+};
+function gUsLogo(sport, code){
+  return sport==='cricket' ? `https://a.espncdn.com/i/teamlogos/cricket/500/${code}.png` : `https://a.espncdn.com/i/teamlogos/${sport==='basketball'?'nba':'mlb'}/500/${code}.png`;
+}
+function gUsCrests(a){
+  const map = G_US_TEAMS[a.sport]; if(!map) return null;
+  const h = a.headline, found = [];
+  Object.keys(map).sort((x,y)=>y.length-x.length).forEach(name=>{
+    const re = new RegExp('(^|[^\\w])'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w])');
+    const m = h.match(re);
+    if(m && !found.some(f=>f.code===map[name][0]) && !found.some(f=>m.index>=f.at && m.index<f.at+f.len)) found.push({code:map[name][0], color:map[name][1], at:m.index, len:name.length+1});
+  });
+  found.sort((x,y)=>x.at-y.at);
+  return found.length ? {us:found.slice(0,2).map(f=>({logo:gUsLogo(a.sport,f.code), color:f.color, flag:a.sport==='cricket'}))} : null;
+}
 function gAutoMedia(a){
   const h = a.headline;
   const named = G_PHOTO_NAMES.map(([nm,ph])=>[h.indexOf(nm),ph]).filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]);
@@ -6338,6 +6389,7 @@ function gAutoMedia(a){
     const hit = Object.keys(stars).find(k=>h.includes(stars[k]));
     if(hit){ const ph = teamHeroPhoto(a.sport, hit); if(ph) return {src:ph.src, cut:ph.cut, pos:ph.pos, bg:(a.sport==='nfl'?NFL_TEAM_COLORS[hit]:(TEAM_HERO_COLORS[hit]||TEAM_COLORS[hit]))||ph.bg||'#0F0F0F'}; }
   }
+  const us = gUsCrests(a); if(us) return us;
   if(a.sport==='football' && /Cl[aá]sico/.test(h) && !/Barcelona|Barça|Madrid/.test(h)) return {crests:['BAR','RMA']};
   const idx = gTeamIndex()[a.sport];
   if(idx){
@@ -6365,18 +6417,19 @@ function gMedia(a){
     const bg = cols.length>1 ? `linear-gradient(102deg, ${cols[0]} 0 calc(50% - 1.5px), rgba(255,255,255,.55) calc(50% - 1.5px) calc(50% + 1.5px), ${cols[1]} calc(50% + 1.5px) 100%)` : cols[0];
     return `<div class="g-media crest" style="background:${bg}">${im.crests.map(c=>{const l=teamLogo(a.sport==='nfl'?'nfl':'football',c);return l?`<span class="disc"><img src="${l}" alt="" loading="lazy"></span>`:''}).join('')}</div>`;
   }
+  if(im && im.us){
+    const cols = im.us.map(u=>u.color);
+    if(cols.length>1 && gColorDist(cols[0],cols[1])<=110) cols[1] = gIsLight(cols[0]) ? '#141414' : '#3A3A3D';
+    const bg = cols.length>1 ? `linear-gradient(102deg, ${cols[0]} 0 calc(50% - 1.5px), rgba(255,255,255,.55) calc(50% - 1.5px) calc(50% + 1.5px), ${cols[1]} calc(50% + 1.5px) 100%)` : `radial-gradient(120% 120% at 50% 0%, ${cols[0]}, #0F0F0F 85%)`;
+    return `<div class="g-media crest${im.us[0].flag?' flags':''}" style="background:${bg}">${im.us.map(u=>`<span class="disc"><img src="${u.logo}" alt="" loading="lazy"></span>`).join('')}</div>`;
+  }
   if(im) return `<div class="g-media"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></div>`;
   const sp = sportById(a.sport);
-  const sc = gScoreFrom(a.headline);
-  if(sc) return `<div class="g-media g-score-cover" style="background:${SPORT_COVER[a.sport]||'#0F0F0F'}">
-    <span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span>
-    <span class="sc">${sc}</span>
-    <span class="lg">${a.league||sp.name}</span>
+  const tone = SPORT_COVER[a.sport]||'#1A1A1A';
+  return `<div class="g-media g-fallback" style="--tone:${tone}">
+    <span class="wm" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span>
+    <span class="lbl"><span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span><span><span class="nm">${sp.name}</span><span class="lg">${a.league||({recap:'Recap',analysis:'Analysis',preview:'Preview',debate:'Debate'})[a.cat]||''}</span></span></span>
   </div>`;
-  return `<div class="g-media" style="background:${SPORT_COVER[a.sport]||'#0F0F0F'}"><div class="g-cover">
-    <span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span>
-    <span><span class="nm">${sp.name}</span><br><span class="lg">${a.league||({recap:'Recap',analysis:'Analysis',preview:'Preview',debate:'Debate'})[a.cat]||''}</span></span>
-  </div></div>`;
 }
 function gStoryCard(a){
   const sp = sportById(a.sport);
@@ -6543,6 +6596,7 @@ function renderHome(){
   </main>
 
   ${gScoresBand()}
+  <section class="wrap">${gWatchRail(null,'02b')}</section>
 
   <main class="wrap">
     <div class="bento-head"><div><span class="g-eyebrow">03 / Every sport</span><h2 style="margin-top:14px">Every sport.</h2></div><span class="sub">${primary.length} sports leading right now</span></div>
@@ -6575,6 +6629,36 @@ function renderHome(){
 /* G sport-hub header: black panel with the sport's lead line and its three newest stories
    (replaces the old all-caps status dump). */
 const G_RAIL_TITLE = {recap:'Results, explained.', preview:'What to watch.', injury:'Who\'s out.', debate:'Arguments worth having.'};
+/* Official YouTube highlights. Every entry is a real upload checked against YouTube's oEmbed
+   (channel + title) before it was added; links open YouTube in a new tab. Newest first. */
+const HIGHLIGHTS = [
+  {vid:'jXmdND-z0_8', sport:'nfl', ch:'NFL', title:'Eagles vs. Cowboys — Thanksgiving Day highlights', when:'Week 12', art:'nfl-week12-thu-fri-walkoffs'},
+  {vid:'lEUIS0nPcZo', sport:'nfl', ch:'NFL', title:'Caleb Williams — every throw and run on Thanksgiving', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
+  {vid:'a_DpQZHtyIQ', sport:'nfl', ch:'Chicago Bears', title:'Rome Odunze\'s best plays from his 2-TD game vs. Lions', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
+  {vid:'cEolhaIbpec', sport:'nfl', ch:'NFL', title:'Best plays from Thanksgiving week', when:'Week 12'},
+  {vid:'G_FfByX4QBI', sport:'f1', ch:'Formula 1', title:'Race highlights — 2026 Qatar Grand Prix', when:'Round 22'},
+  {vid:'DKdixNrWU4Q', sport:'f1', ch:'Formula 1', title:'Drivers react after the race — Qatar Grand Prix', when:'Round 22'},
+  {vid:'Oc5YPaVODYU', sport:'football', league:'La Liga', ch:'FC Barcelona', title:'Deportivo 1–5 FC Barcelona — highlights', when:'Matchday 14', art:'laliga-md14-raphinha-hattrick-deportivo'},
+  {vid:'QJ3Cj16Gl_U', sport:'football', league:'La Liga', ch:'Real Madrid', title:'Real Madrid 1–2 Alavés — highlights', when:'Matchday 14', art:'laliga-md14-alaves-stun-madrid'},
+  {vid:'XDmHFmGl5zI', sport:'football', league:'Premier League', ch:'Arsenal', title:'Arsenal 2–2 Manchester City — highlights', when:'Matchweek 12', art:'epl-mw12-arsenal-city-timber'},
+  {vid:'OltyVJ7AmR8', sport:'football', league:'Premier League', ch:'Brentford FC', title:'Manchester United 0–4 Brentford — extended highlights', when:'Matchweek 12', art:'epl-mw12-brentford-old-trafford'},
+  {vid:'gha7xIkWFgo', sport:'football', league:'Premier League', ch:'Premier League', title:'Every goal in Matchweek 12', when:'Matchweek 12'},
+];
+const YT_PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M27 34.3 44.7 24 27 13.7z" fill="#fff"/></svg>';
+function gVideoCard(v){
+  return `<a class="g-vid" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener" ${v.league?`data-league="${v.league}"`:''}>
+    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg" alt="" loading="lazy"><span class="g-vid-play">${YT_PLAY}</span></span>
+    <span class="g-vid-meta"><span class="g-eyebrow">${v.ch} · ${v.when}</span><span class="t">${v.title}</span><span class="go">Watch on YouTube ↗</span></span>
+  </a>`;
+}
+function gWatchRail(sport, num){
+  const vids = HIGHLIGHTS.filter(v=>!sport || v.sport===sport);
+  if(!vids.length) return '';
+  return `<section class="g-watch" id="rail-watch">
+    <div class="g-head"><div><span class="g-eyebrow">${num?num+' / ':''}Watch</span><h2>Highlights, from the source.</h2></div><span class="g-note">Official channels · opens YouTube</span></div>
+    <div class="g-vids">${vids.map(gVideoCard).join('')}</div>
+  </section>`;
+}
 function gRails(arts, startNum){
   const byCat = c => [...arts.filter(a=>a.cat===c)].reverse();
   const rails = ['recap','preview','injury','debate'].map(c=>({c, items:byCat(c)})).filter(r=>r.items.length);
@@ -6617,6 +6701,7 @@ function renderHub(sport){
       ${gHubHead(s)}
       ${s.leagues ? `<div class="league-chips">${s.leagues.map((l,i)=>`<span class="chip ${i===0?'on':''}" data-league="${l}" role="button" tabindex="0" aria-pressed="${i===0?'true':'false'}" onclick="filterLeague('${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${l}</span>`).join('')}</div>` : ''}
     </div>
+    ${gWatchRail(sport)}
     ${gRails(arts)}
     ${sport==='football' ? `<p id="no-league-articles" class="fixtures-fallback" style="margin-top:34px;">No recaps, previews, injury notes or debates for this competition yet — the fixtures and league list below still cover it.</p>` : ''}
     ${sport==='football' ? `
@@ -6699,6 +6784,7 @@ function renderF1Hub(){
     <div class="g-f1-std">${renderF1Standings()}</div>
     ${gSecHead('03','Season','Every round.', F1_SEASON_RESULTS.length+' races run · R14 cancelled · tap for podium')}
     <div class="g-f1-res">${renderF1Results()}</div>
+    ${gWatchRail('f1')}
     ${gRails(ARTICLES.filter(a=>a.sport==='f1'), 4)}
   </main>
   ${footer()}`;
@@ -6732,6 +6818,7 @@ function renderNFLHub(){
     <div class="hub-head">
       ${gHubHead(s)}
     </div>
+    ${gWatchRail('nfl')}
     ${gRails(ARTICLES.filter(a=>a.sport==='nfl'))}
     <div id="rail-fixtures">
       ${gSecHead('Schedule','Results &amp; fixtures','Week by week.')}
@@ -6745,6 +6832,7 @@ function renderNFLHub(){
 function analysisCard(a){
   const s = sportById(a.sport);
   return `<a class="sn-card" href="#/article/${a.id}" data-sport="${a.sport}" style="--accent:var(--${s.accent})">
+    <span class="sn-media">${gMedia(a)}</span>
     <span class="sn-card-top"><span class="sn-card-sport">${s.name}</span>${catPill(a.cat)}</span>
     <h3>${a.headline}</h3>
     <p>${a.dek}</p>
@@ -9198,6 +9286,7 @@ function renderArticle(id){
     </article>
 
     <aside class="g-art-side">
+      ${HIGHLIGHTS.filter(v=>v.art===a.id).map(v=>`<div class="g-side-vid"><span class="g-eyebrow">Watch the highlights</span>${gVideoCard(v)}</div>`).join('')}
       ${a.qa ? `<div class="g-side-box"><span class="g-eyebrow">Quick answers</span>${a.qa.map(([q,ans])=>`<div class="g-qa"><span class="q">${q}</span><span class="ans">${ans}</span></div>`).join('')}</div>` : ''}
       ${matchLinks.map(([mid,label])=>`<a class="g-side-link" href="#/match/${mid}"><span class="g-eyebrow">Match centre ↗</span><span class="t">${label}</span></a>`).join('')}
       ${rel ? `<a class="g-side-link" href="#/article/${rel.id}"><span class="g-eyebrow">${a.cat==='analysis'?'The quick recap':'The full breakdown'} ↗</span><span class="t">${rel.headline}</span></a>` : ''}

@@ -1671,6 +1671,24 @@ a.g-score:hover .go{color:#fff;}
 .fx-group h4{margin-top:6px;}
 .fx-note{margin-top:8px;}
 .fx-cards .fx-teams{gap:8px;}.fx-cards .fx-teams .vs{margin:0 3px;}.fx-cards .fx-teams>*{flex:none;}.fx-cards .fx-status{white-space:normal;max-width:96px;text-align:right;line-height:1.3;}
+
+/* ---- hub crest art stays inside the title column ---- */
+.g-hub-art.crests{left:30%;width:24%;gap:14px;}
+.g-hub-art.crests .d{width:96px;height:96px;}
+.g-hub-art.crests.flags .d{width:120px;height:auto;}
+@media (max-width:1100px){.g-hub-art.crests{left:auto;right:4%;width:auto;top:24px;bottom:auto;opacity:.5;}.g-hub-art.crests .d{width:64px;height:64px;}}
+/* ---- MLB road to the title ---- */
+.g-path-step{position:relative;gap:6px;}
+.g-path-step .opp{position:absolute;top:16px;right:16px;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.15);}
+.g-path-step .opp img{width:70%;height:70%;object-fit:contain;}
+.g-path-step .nt{font-size:13px;color:var(--ink-muted);margin-top:4px;}
+.g-path-step.on .nt{color:rgba(255,255,255,.75);}
+.nav-off{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin-left:6px;}
+.g-hub-art.crests{z-index:1;opacity:1;}
+.g-vids-wrap:has(.g-vids>.g-vid:nth-child(-n+3):last-child)::after{display:none;}
+.g-hub-art.crests img{opacity:1;-webkit-mask-image:none;mask-image:none;width:66%;height:66%;object-fit:contain;}
+.g-hub-art.crests.flags img{width:100%;height:auto;}
+@media (max-width:860px){.g-hub-art.crests{top:18px;right:16px;left:auto;bottom:auto;height:auto;width:auto;gap:8px;-webkit-mask-image:none;mask-image:none;opacity:1;}.g-hub-art.crests .d{width:44px;height:44px;box-shadow:none;}.g-hub-art.crests.flags .d{width:56px;}}
 </style>
 </head>
 <body>
@@ -1686,7 +1704,7 @@ const SPORTS = [
     leagues:['All','Champions League','Premier League','La Liga'], live:false},
   {id:'mlb', name:'MLB', accent:'court', heat:20,
     headline:'Brewers Beat Rays 4-1 in Game 5, Win First World Series Title',
-    status:'Offseason · Brewers won the World Series 4-1 · Cy Youngs: Cam Schlittler (AL), Jacob Misiorowski (NL)', deep:'full', sub:'Postseason coverage, pitching matchups and roster watch', live:false},
+    status:'Offseason · Brewers won the World Series 4-1 · Cy Youngs: Cam Schlittler (AL), Jacob Misiorowski (NL)', deep:'full', sub:'Off-season · 2026 champions: Milwaukee Brewers', live:false},
   {id:'nfl', name:'NFL', accent:'away', heat:76,
     headline:'Deshaun Watson Carted Off With a Season-Threatening Knee Injury as Raiders Beat Browns 16-13',
     status:'MNF: Panthers 38-20 at Bucs · Week 13 opens Thu: Chiefs at Rams, 8:15 PM ET', deep:'none', sub:'National Football League', live:false},
@@ -6635,6 +6653,9 @@ function subnavHtml(sport){
   </div></div>`;
 }
 
+/* Main nav = sports in season; everything else lives under More Sports (MLB is in its off-season). */
+const NAV_PRIMARY = ['football','nfl','basketball','tennis'];
+const NAV_LABEL = {basketball:'NBA', nfl:'NFL'};
 function masthead(ctx){
   const sport = ctx.sport ? sportById(ctx.sport) : null;
   return `
@@ -6643,11 +6664,11 @@ function masthead(ctx){
     <div class="wrap masthead-top">
       <a class="logo disp" href="#/">CLUTCH<span class="dot">·</span>ROOM</a>
       <nav class="nav">
-        ${SPORTS.filter(s=>s.deep==='full').map(s=>`<a href="#/sport/${s.id}" class="${ctx.sport===s.id?'active':''}" style="--accent:var(--${s.accent})">${s.name}</a>`).join('')}
+        ${NAV_PRIMARY.map(id=>sportById(id)).filter(Boolean).map(s=>`<a href="#/sport/${s.id}" class="${ctx.sport===s.id?'active':''}" style="--accent:var(--${s.accent})">${NAV_LABEL[s.id]||s.name}</a>`).join('')}
         <span class="nav-more">
           <span class="nav-more-trigger" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">More Sports <span class="chev">▾</span></span>
           <span class="nav-more-list" role="menu">
-            ${SPORTS.filter(s=>s.deep!=='full').map(s=>`<a href="#/sport/${s.id}" role="menuitem">${s.name}</a>`).join('')}
+            ${SPORTS.filter(s=>!NAV_PRIMARY.includes(s.id)).map(s=>`<a href="#/sport/${s.id}" role="menuitem">${s.name}${s.id==='mlb'?' <span class="nav-off">Off-season</span>':''}</a>`).join('')}
           </span>
         </span>
         <a href="#/sports-news" class="${ctx.page==='sports-news'?'active':''}">Sports News</a>
@@ -7220,7 +7241,7 @@ HIGHLIGHTS.sort((a,b)=>b.date.localeCompare(a.date));
 const YT_PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M27 34.3 44.7 24 27 13.7z" fill="#fff"/></svg>';
 function gVideoCard(v){
   return `<a class="g-vid" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener" data-sport="${v.sport}" ${v.league?`data-league="${v.league}"`:''}>
-    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${v.vid}/sddefault.jpg'}else{this.onerror=null;this.src='https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg'}"><span class="g-vid-play">${YT_PLAY}</span></span>
+    <span class="g-vid-media"><img src="https://i.ytimg.com/vi/${v.vid}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${v.vid}/sddefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${v.vid}/sddefault.jpg'}else{this.onerror=null;this.src='https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg'}"><span class="g-vid-play">${YT_PLAY}</span></span>
     <span class="g-vid-meta"><span class="g-eyebrow">${v.ch} · ${v.when}</span><span class="t">${v.title}</span><span class="go">Watch on YouTube ↗</span></span>
   </a>`;
 }
@@ -7229,9 +7250,9 @@ function gWatchRail(sport, num){
   if(!vids.length) return '';
   return `<section class="g-watch" id="rail-watch">
     <div class="g-head"><div><span class="g-eyebrow">${num?num+' / ':''}Watch</span><h2>Highlights, from the source.</h2></div>
-      <div class="g-vids-ctl"><span class="g-note">${vids.length} videos · official channels</span>
-        <button class="g-vids-btn" type="button" aria-label="Previous videos" disabled onclick="gVidsScroll(this,-1)">←</button>
-        <button class="g-vids-btn" type="button" aria-label="Next videos" onclick="gVidsScroll(this,1)">→</button></div></div>
+      <div class="g-vids-ctl"><span class="g-note">${vids.length} video${vids.length===1?'':'s'} · official channels</span>
+        ${vids.length>3?`<button class="g-vids-btn" type="button" aria-label="Previous videos" disabled onclick="gVidsScroll(this,-1)">←</button>
+        <button class="g-vids-btn" type="button" aria-label="Next videos" onclick="gVidsScroll(this,1)">→</button>`:''}</div></div>
     ${!sport ? `<div class="g-tabs g-vids-tabs" role="group" aria-label="Filter highlights by sport">
       <button class="g-tab on" aria-pressed="true" onclick="gVidsFilter(this,'all')">All <span class="ct">${vids.length}</span></button>
       ${SPORTS.filter(s=>vids.some(v=>v.sport===s.id)).map(s=>`<button class="g-tab" aria-pressed="false" onclick="gVidsFilter(this,'${s.id}')">${s.name} <span class="ct">${vids.filter(v=>v.sport===s.id).length}</span></button>`).join('')}
@@ -7359,9 +7380,9 @@ function renderHub(sport){
 }
 
 const MLB_POSTSEASON_PATH = [
-  {rnd:'NLDS', res:'Won 4-1'},
-  {rnd:'NLCS', res:'Won 4-0', vs:'Dodgers'},
-  {rnd:'World Series', res:'Won 4-1', vs:'Rays', current:true},
+  {rnd:'NLDS', res:'Won 3-1', vs:'Padres', code:'sd', note:'Clinched in Game 4 at San Diego, Oct 7'},
+  {rnd:'NLCS', res:'Won 4-0', vs:'Dodgers', code:'lad', note:'Swept last year\'s champions'},
+  {rnd:'World Series', res:'Won 4-1', vs:'Rays', code:'tb', note:'First title in franchise history', current:true},
 ];
 function renderMLBHub(){
   const s = sportById('mlb');
@@ -7372,7 +7393,7 @@ function renderMLBHub(){
     <div class="hub-head">${gHubHead(s)}</div>
     ${gSecHead('01','Champions','Milwaukee\'s road to the title.','2026 postseason')}
     <div class="g-path">
-      ${MLB_POSTSEASON_PATH.map(p=>`<div class="g-path-step${p.current?' on':''}"><span class="g-eyebrow">${p.rnd}</span><span class="res">${p.res}</span>${p.vs?`<span class="vs">vs ${p.vs}</span>`:''}</div>`).join('')}
+      ${MLB_POSTSEASON_PATH.map(p=>`<div class="g-path-step${p.current?' on':''}">${p.code?`<span class="opp"><img src="${gUsLogo('mlb',p.code)}" alt=""></span>`:''}<span class="g-eyebrow">${p.rnd}</span><span class="res">${p.res}</span>${p.vs?`<span class="vs">vs ${p.vs}</span>`:''}${p.note?`<span class="nt">${p.note}</span>`:''}</div>`).join('')}
     </div>
     ${gWatchRail('mlb')}
     ${gRails(arts, 2)}

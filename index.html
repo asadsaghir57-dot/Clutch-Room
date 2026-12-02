@@ -1701,6 +1701,20 @@ a.g-score:hover .go{color:#fff;}
 .tf-chip.on .ct{color:var(--paper);opacity:.7;}
 .tf-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 .g-empty{margin-top:24px;color:var(--ink-muted);}
+
+/* ---- game page: performers + winner emphasis ---- */
+.gm-side.lost .gm-score{opacity:.5;}
+.gm-perf{margin-top:24px;}
+.gm-perf-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;}
+.gm-p{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;background:var(--paper-raised);border:1px solid var(--line);border-left:4px solid var(--tc);}
+.gm-p .lg{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1px var(--line);}
+.gm-p .lg img{width:70%;height:70%;object-fit:contain;}
+.gm-p .who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;}
+.gm-p .who b{font-family:var(--g-sans);font-size:16px;font-weight:800;letter-spacing:-.01em;}
+.gm-p .who span{font-size:12.5px;color:var(--ink-muted);}
+.gm-p .pts{display:flex;flex-direction:column;align-items:flex-end;}
+.gm-p .pts b{font-family:var(--g-sans);font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;}
+.gm-p .pts span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-muted);}
 </style>
 </head>
 <body>
@@ -6570,7 +6584,10 @@ function gTeamName(sport, abbr){
   if(sport==='basketball' && typeof BASKETBALL_STANDINGS!=='undefined'){ for(const d of BASKETBALL_STANDINGS) for(const t of d.teams) if(t.abbr===abbr) return t.name; }
   return abbr.length>4 ? abbr.charAt(0)+abbr.slice(1).toLowerCase() : abbr;
 }
+/* NBA brand primaries, keyed by the site's team abbreviations. */
+const NBA_COLORS = {ATL:'#C8102E',BOS:'#007A33',BKN:'#1A1A1A',CHA:'#1D1160',CHI:'#CE1141',CLE:'#860038',DAL:'#00538C',DEN:'#0E2240',DET:'#C8102E',GSW:'#1D428A',HOU:'#CE1141',IND:'#002D62',LAC:'#C8102E',LAL:'#552583',MEM:'#5D76A9',MIA:'#98002E',MIL:'#00471B',MIN:'#0C2340',NOP:'#0C2340',NYK:'#006BB6',OKC:'#007AC1',ORL:'#0077C0',PHI:'#006BB6',PHX:'#1D1160',POR:'#E03A3E',SAC:'#5A2D81',SAS:'#1A1A1A',TOR:'#CE1141',UTA:'#002B5C',WAS:'#002B5C'};
 function gTeamColor(sport, abbr){
+  if(sport==='basketball' && NBA_COLORS[abbr]) return NBA_COLORS[abbr];
   if(sport==='cricket') return CRIC_COLORS[abbr]||'#1A1A1A';
   if(sport==='nfl') return NFL_TEAM_COLORS[abbr]||'#1A1A1A';
   if(sport==='football') return TEAM_HERO_COLORS[abbr]||TEAM_COLORS[abbr]||'#1A1A1A';
@@ -6600,8 +6617,10 @@ function renderGamePage(key){
   const q = encodeURIComponent(`${A.name} vs ${H.name} highlights`);
   const searchUrl = ch ? `https://www.youtube.com/${ch[1]}/search?query=${q}` : `https://www.youtube.com/results?search_query=${q}`;
   const teamHref = t => sport==='nfl' ? `#/nfl-team/${t.abbr}` : sport==='football' && TEAM_COLORS[t.abbr] ? `#/football-team/${t.abbr}` : null;
+  const na = parseFloat(A.score), nh = parseFloat(H.score), numeric = /^\d+$/.test(String(A.score)) && /^\d+$/.test(String(H.score)) && /^FINAL/i.test(g.status||'');
+  const lost = t => numeric && ((t===A && na<nh) || (t===H && nh<na));
   const side = (t, ink) => { const href=teamHref(t); const inner=`<span class="gm-crest">${t.logo?`<img src="${t.logo}" alt="">`:`<b>${t.abbr}</b>`}</span><span class="gm-name">${t.name}</span>`;
-    return `<div class="gm-side" style="color:${ink}">${href?`<a href="${href}">${inner}</a>`:inner}${t.score!==''?`<span class="gm-score tnum">${t.score}</span>`:''}</div>`; };
+    return `<div class="gm-side${lost(t)?' lost':''}" style="color:${ink}">${href?`<a href="${href}">${inner}</a>`:inner}${t.score!==''?`<span class="gm-score tnum">${t.score}</span>`:''}</div>`; };
   const cricLive = sport==='cricket' && typeof CRICKET_LIVE_CARD!=='undefined' && CRICKET_LIVE_CARD && (CRICKET_LIVE_CARD.teams||[]).slice().sort().join()===[A.abbr,H.abbr].sort().join() && (live || (CRICKET_LIVE_CARD.final && /DRAW|FINAL/i.test(g.status) && /2nd Test/.test(g.note||'')));
   const noteParts = (g.note||'').split(' · ');
   return `
@@ -6616,8 +6635,16 @@ function renderGamePage(key){
       <article class="gm-main">
         ${(()=>{ const detail = noteParts.slice(1).join(' · ');
           const fin = /^FINAL|^DRAW/i.test(g.status||'');
-          const line = detail || (A.score!=='' && H.score!=='' ? `${fin?'Final':g.status}: ${A.name} ${A.score}, ${H.name} ${H.score}${noteParts[0]?' · '+noteParts[0]:''}.` : g.note);
+          const venueOnly = detail.replace(/ ?·? ?Top scorers:.*$/,'').trim();
+          const fxNote = (sport==='football'||sport==='nfl');
+          const res = numeric ? (na===nh ? `${A.name} and ${H.name} drew ${na}-${nh}` : `${(na>nh?A:H).name} beat ${(na>nh?H:A).name} ${Math.max(na,nh)}-${Math.min(na,nh)}`) : '';
+          const where = fxNote ? (g.note?` in ${g.note.replace(' · ',' ')}`:'') : `${venueOnly?' at '+venueOnly:''}${noteParts[0]?' on '+noteParts[0].replace(/ · NBA Cup/,''):''}`;
+          const line = (!fxNote && venueOnly && venueOnly.length>40 ? venueOnly : '') || (res ? res+where+'.' : '') || venueOnly || (A.score!=='' && H.score!=='' ? `${fin?'Final':g.status}: ${A.name} ${A.score}, ${H.name} ${H.score}${noteParts[0]?' · '+noteParts[0]:''}.` : g.note);
           return line ? `<div class="g-side-box gm-summary"><span class="g-eyebrow">Match summary</span><p>${line}</p></div>` : ''; })()}
+        ${(()=>{ const m = (g.note||'').match(/Top scorers: (.+?) (\d+) \((\w+)\), (.+?) (\d+) \((\w+)\)/);
+          if(!m) return '';
+          const P = [[m[1],m[2],m[3]],[m[4],m[5],m[6]]];
+          return `<div class="gm-perf"><span class="g-eyebrow">Top performers</span><div class="gm-perf-row">${P.map(([n,p,ab])=>{ const lg=gTeamLogo(sport,ab); return `<div class="gm-p" style="--tc:${gTeamColor(sport,ab)}">${lg?`<span class="lg"><img src="${lg}" alt=""></span>`:''}<span class="who"><b>${n}</b><span>${gTeamName(sport,ab)}</span></span><span class="pts"><b>${p}</b><span>PTS</span></span></div>`; }).join('')}</div></div>`; })()}
         ${cricLive ? renderCricketLiveCard() : ''}
         ${both.length||either.length ? `<div class="g-head gm-head"><div><span class="g-eyebrow">${both.length?'Coverage':'More on these teams'}</span><h2>${both.length?'Stories from this game.':'Related stories.'}</h2></div></div>
           <div class="g-grid gm-stories">${(both.length?both:either).map(gStoryCard).join('')}</div>` : ''}

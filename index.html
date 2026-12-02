@@ -1689,6 +1689,18 @@ a.g-score:hover .go{color:#fff;}
 .g-hub-art.crests img{opacity:1;-webkit-mask-image:none;mask-image:none;width:66%;height:66%;object-fit:contain;}
 .g-hub-art.crests.flags img{width:100%;height:auto;}
 @media (max-width:860px){.g-hub-art.crests{top:18px;right:16px;left:auto;bottom:auto;height:auto;width:auto;gap:8px;-webkit-mask-image:none;mask-image:none;opacity:1;}.g-hub-art.crests .d{width:44px;height:44px;box-shadow:none;}.g-hub-art.crests.flags .d{width:56px;}}
+
+/* ---- team filter chips ---- */
+.team-filter{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px;}
+.tf-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);font-family:var(--g-sans);font-weight:600;font-size:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
+.tf-chip:first-child{padding-left:14px;}
+.tf-chip img{width:22px;height:15px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(127,127,127,.25);}
+.tf-chip .ct{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-muted);}
+.tf-chip:hover{border-color:var(--ink-muted);}
+.tf-chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.tf-chip.on .ct{color:var(--paper);opacity:.7;}
+.tf-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.g-empty{margin-top:24px;color:var(--ink-muted);}
 </style>
 </head>
 <body>
@@ -3719,7 +3731,7 @@ function renderCricketWidgets(){
       if(!recent.length) return '';
       return `<div class="cric-past-head"><span class="g-eyebrow">Recent results</span><span class="sub">Tap a match for details</span></div>
       <div class="cric-past-list">${recent.map(g=>{ const parts=(g.note||'').split(' · ');
-        return `<a class="cric-past cric-recent" href="${gameHref(g,'cricket')}"><span class="cric-past-row">
+        return `<a class="cric-past cric-recent" data-teams="${g.away.abbr},${g.home.abbr}" href="${gameHref(g,'cricket')}"><span class="cric-past-row">
           <span class="cric-past-flags">${[g.away,g.home].map(t=>code[t.abbr]?`<img class="cric-flag" src="${cricFlagUrl(code[t.abbr])}" alt="">`:'').join('')}</span>
           <span class="cric-past-main"><span class="t">${CRIC_NAMES[g.away.abbr]||g.away.abbr} vs ${CRIC_NAMES[g.home.abbr]||g.home.abbr}</span><span class="s">${parts[0]} · ${g.away.abbr} ${g.away.record||''} · ${g.home.abbr} ${g.home.record||''}</span></span>
           <span class="cric-past-res">${parts.slice(1).join(' · ')||g.status}</span>
@@ -7005,9 +7017,18 @@ function gMedia(a){
     <span class="lbl"><span class="ic" aria-hidden="true">${SPORT_ICONS[a.sport]||''}</span><span><span class="nm">${sp.name}</span><span class="lg">${a.league||({recap:'Recap',analysis:'Analysis',preview:'Preview',debate:'Debate'})[a.cat]||''}</span></span></span>
   </div>`;
 }
+/* Cricket stories are tagged with every national team named in the headline or dek. */
+const CRIC_CODE_ABBR = {'1':'ENG','2':'AUS','3':'SA','4':'WI','5':'NZ','6':'IND','7':'PAK','8':'SL','25':'BAN'};
+function cricTeamsOf(a){
+  const txt = a.headline+' '+(a.dek||''); const out = [];
+  Object.entries(G_US_TEAMS.cricket).forEach(([name,[code]])=>{
+    if(new RegExp('(^|[^\\w])'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w])').test(txt)){ const ab = CRIC_CODE_ABBR[code]; if(ab && !out.includes(ab)) out.push(ab); }
+  });
+  return out;
+}
 function gStoryCard(a){
   const sp = sportById(a.sport);
-  return `<a class="g-card" href="#/article/${a.id}" data-sport="${a.sport}" data-league="${a.league||'All'}">
+  return `<a class="g-card" href="#/article/${a.id}" data-sport="${a.sport}" data-league="${a.league||'All'}"${a.sport==='cricket'?` data-teams="${cricTeamsOf(a).join(',')}"`:''}>
     ${gMedia(a)}
     <span class="g-eyebrow">${a.league||sp.name} · ${a.mins} min read</span>
     <span class="ttl">${a.headline}</span>
@@ -7449,6 +7470,25 @@ function renderF1Hub(){
   ${footer()}`;
 }
 
+function gCricTeamBar(arts){
+  const counts = {};
+  arts.forEach(a=>cricTeamsOf(a).forEach(t=>counts[t]=(counts[t]||0)+1));
+  const teams = Object.keys(counts).sort((x,y)=>counts[y]-counts[x] || CRIC_NAMES[x].localeCompare(CRIC_NAMES[y]));
+  if(teams.length<2) return '';
+  const code = Object.fromEntries(Object.entries(CRIC_CODE_ABBR).map(([c,a])=>[a,c]));
+  return `<div class="team-filter" role="group" aria-label="Filter stories by team">
+    <button class="tf-chip on" aria-pressed="true" onclick="filterCricTeam(this,'all')">All <span class="ct">${arts.length}</span></button>
+    ${teams.map(t=>`<button class="tf-chip" aria-pressed="false" onclick="filterCricTeam(this,'${t}')"><img src="${cricFlagUrl(code[t])}" alt="">${CRIC_NAMES[t]} <span class="ct">${counts[t]}</span></button>`).join('')}
+  </div>`;
+}
+function filterCricTeam(btn, team){
+  document.querySelectorAll('.team-filter .tf-chip').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  let n=0;
+  document.querySelectorAll('#hub-stories .g-card').forEach(c=>{ const show = team==='all' || (c.dataset.teams||'').split(',').includes(team); c.style.display = show?'':'none'; if(show) n++; });
+  document.querySelectorAll('.cric-recent').forEach(t=>{ t.style.display = (team==='all' || (t.dataset.teams||'').split(',').includes(team)) ? '' : 'none'; });
+  const ct = document.getElementById('hub-story-count'); if(ct) ct.textContent = `${n} ${n===1?'story':'stories'}${team==='all'?'':' · '+CRIC_NAMES[team]}`;
+  const em = document.getElementById('hub-story-empty'); if(em) em.hidden = n>0;
+}
 function renderLightHub(sport){
   const s = sportById(sport);
   const arts = ARTICLES.filter(a=>a.sport===sport);
@@ -7460,9 +7500,11 @@ function renderLightHub(sport){
     </div>
     ${sport==='cricket' ? renderCricketWidgets() : ''}
     ${gWatchRail(sport)}
-    ${arts.length ? `<section class="g-rail">
-      ${gSecHead('01','Latest','Every story.', `${arts.length} ${arts.length===1?'story':'stories'}`)}
+    ${arts.length ? `<section class="g-rail" id="hub-stories">
+      ${gSecHead('01','Latest','Every story.', `<span id="hub-story-count">${arts.length} ${arts.length===1?'story':'stories'}</span>`)}
+      ${sport==='cricket' ? gCricTeamBar(arts) : ''}
       <div class="g-grid">${[...arts].reverse().map(gStoryCard).join('')}</div>
+      <p class="g-empty" id="hub-story-empty" hidden>No stories for this team yet.</p>
     </section>` : ''}
     ${sport==='basketball' ? renderNBAStandings() : ''}
     ${sport==='cricket' ? renderCricketRankings() : ''}

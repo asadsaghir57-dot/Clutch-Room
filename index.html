@@ -1611,6 +1611,34 @@ a.g-score:hover .go{color:#fff;}
 .std-table:not(.expanded) .std-more{display:none;}
 .std-toggle{margin-top:12px;background:none;border:1px solid var(--line);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:999px;cursor:pointer;transition:border-color .15s ease;}
 .std-toggle:hover{border-color:var(--ink);}
+
+/* ---- sport hub header: visual ---- */
+.g-hub{position:relative;overflow:hidden;}
+.g-hub>.g-hub-main,.g-hub>.g-hub-latest{position:relative;z-index:1;}
+.g-hub-art{position:absolute;top:0;bottom:0;left:24%;width:42%;z-index:0;pointer-events:none;}
+.g-hub-art img{width:100%;height:100%;object-fit:cover;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%,#000 65%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 35%,#000 65%,transparent 100%);}
+.g-hub-art.cut img{object-fit:contain;object-position:50% 100% !important;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%);}
+.g-hub-art.crests{display:flex;align-items:center;justify-content:center;gap:22px;opacity:.9;}
+.g-hub-art.crests .d{width:120px;height:120px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.5);}
+.g-hub-art.crests .d img{width:66%;height:66%;object-fit:contain;}
+.g-hub::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0F0F0F 0,rgba(15,15,15,.55) 30%,rgba(15,15,15,.2) 45%,rgba(15,15,15,.85) 62%,#0F0F0F 72%);}
+.g-hub-latest a{flex-direction:row !important;align-items:center;gap:14px !important;}
+.g-hub-latest .tx{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.g-hub-latest .th{flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#1E1D1A;display:flex;align-items:center;justify-content:center;}
+.g-hub-latest .th img{width:100%;height:100%;object-fit:cover;}
+.g-hub-latest .th.cut img{object-fit:contain;object-position:50% 100%;}
+.g-hub-latest .th.logo{background:#fff;}
+.g-hub-latest .th.logo img{width:70%;height:70%;object-fit:contain;}
+.g-hub-latest .th.icon svg{width:30px;height:30px;}
+@media (max-width:860px){.g-hub-art{left:auto;right:0;width:60%;opacity:.5}.g-hub::before{background:linear-gradient(90deg,#0F0F0F 20%,rgba(15,15,15,.6) 100%);}.g-hub-art.crests .d{width:80px;height:80px;}}
+
+.g-hub-art.crests.flags .d{width:150px;height:auto;border-radius:10px;overflow:hidden;background:none;}
+.g-hub-art.crests.flags .d img{width:100%;height:auto;display:block;}
+.g-hub-latest .th.logo.flag{background:#1E1D1A;}
+.g-hub-latest .th.logo.flag img{width:100%;height:auto;object-fit:cover;border-radius:3px;}
+.g-hub-art{left:28%;}
+@media (max-width:860px){.g-hub-art.crests.flags .d{width:90px;}}
+@media (max-width:860px){.g-hub-art{top:0;bottom:auto;height:300px;left:auto;right:0;width:75%;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%);}.g-hub-art.cut img{opacity:.8}.g-hub::before{background:linear-gradient(90deg,#0F0F0F 15%,rgba(15,15,15,.45) 100%);height:300px;}}
 </style>
 </head>
 <body>
@@ -7226,16 +7254,35 @@ function gNotFound(kind){
     <div class="g-grid">${latest.map(gStoryCard).join('')}</div>
   </main>`;
 }
+function gHubArt(s){
+  /* The sport's lead visual: the headline's own photo/crests first, else the newest story's. */
+  const pick = im => im && (im.src || (im.crests&&im.crests.length) || (im.us&&im.us.length)) ? im : null;
+  let im = s.headline ? pick(gAutoMedia({headline:s.headline, sport:s.id})) : null;
+  if(!im) for(const a of [...ARTICLES].reverse().filter(a=>a.sport===s.id)){ im = pick(ARTICLE_IMG[a.id] || gAutoMedia(a)); if(im) break; }
+  if(!im) return '';
+  if(im.src) return `<div class="g-hub-art ${im.cut?'cut':''}" aria-hidden="true"><img src="${im.src}" alt="" style="object-position:${im.pos||'50% 20%'}"></div>`;
+  const logos = im.crests ? im.crests.slice(0,2).map(c=>teamLogo(s.id==='nfl'?'nfl':'football',c)).filter(Boolean) : im.us.slice(0,2).map(u=>u.logo);
+  const flags = im.us && im.us[0] && im.us[0].flag;
+  return `<div class="g-hub-art crests ${flags?'flags':''}" aria-hidden="true">${logos.map(l=>`<span class="d"><img src="${l}" alt=""></span>`).join('')}</div>`;
+}
+function gHubThumb(a){
+  const im = ARTICLE_IMG[a.id] || gAutoMedia(a);
+  if(im && im.src) return `<span class="th ${im.cut?'cut':''}"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></span>`;
+  const logo = im && im.crests ? teamLogo(a.sport==='nfl'?'nfl':'football', im.crests[0]) : im && im.us ? im.us[0].logo : null;
+  if(logo) return `<span class="th logo ${im.us&&im.us[0].flag?'flag':''}"><img src="${logo}" alt="" loading="lazy"></span>`;
+  return `<span class="th icon">${SPORT_ICONS[a.sport]||''}</span>`;
+}
 function gHubHead(s){
   const latest = [...ARTICLES].reverse().filter(a=>a.sport===s.id && a.cat!=='debate').slice(0,3);
   return `<div class="g-hub">
+    ${gHubArt(s)}
     <div class="g-hub-main">
       <nav class="g-crumb" aria-label="Breadcrumb"><a href="#/">Clutch Room</a><span>/</span><span>${s.name}</span></nav>
       <span class="g-eyebrow">${s.live?'<span class="pip" style="background:#E2453B"></span>Live · ':'<span class="pip"></span>'}${s.sub}</span>
       <h1>${s.name}</h1>
       ${s.headline ? `<p>${s.headline}</p>` : ''}
     </div>
-    ${latest.length ? `<div class="g-hub-latest"><span class="g-eyebrow">Latest</span>${latest.map(a=>`<a href="#/article/${a.id}"><span class="t">${a.headline}</span><span class="m">${(CAT[a.cat]&&CAT[a.cat].label)||a.cat} · ${a.time}</span></a>`).join('')}</div>` : ''}
+    ${latest.length ? `<div class="g-hub-latest"><span class="g-eyebrow">Latest</span>${latest.map(a=>`<a href="#/article/${a.id}">${gHubThumb(a)}<span class="tx"><span class="t">${a.headline}</span><span class="m">${(CAT[a.cat]&&CAT[a.cat].label)||a.cat} · ${a.time}</span></span></a>`).join('')}</div>` : ''}
   </div>`;
 }
 function renderHub(sport){

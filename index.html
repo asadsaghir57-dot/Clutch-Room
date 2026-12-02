@@ -1715,6 +1715,35 @@ a.g-score:hover .go{color:#fff;}
 .gm-p .pts{display:flex;flex-direction:column;align-items:flex-end;}
 .gm-p .pts b{font-family:var(--g-sans);font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;}
 .gm-p .pts span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-muted);}
+
+/* ---- NBA: last-night scores ---- */
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:26px;}
+.ln-card{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:12px;background:var(--paper-raised);border:1px solid var(--line);border-top:3px solid var(--w);color:inherit;text-decoration:none;transition:transform .15s ease,border-color .15s ease;}
+.ln-card:hover{transform:translateY(-2px);}
+.ln-top{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);}
+.ln-t{display:flex;justify-content:space-between;align-items:center;font-family:var(--g-sans);font-size:17px;font-weight:600;color:var(--ink-muted);}
+.ln-t.w{color:var(--ink);font-weight:800;}
+.ln-t .nm{display:flex;align-items:center;gap:10px;}
+.ln-t img{width:26px;height:26px;object-fit:contain;}
+.ln-t .pt{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+.ln-star{font-size:12.5px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:10px;}
+.ln-star b{color:var(--ink);font-family:var(--g-sans);font-size:15px;margin-right:4px;}
+/* ---- hub crests: inline beside the eyebrow, never over the title ---- */
+.g-hub-art.crests{display:none;}
+.g-hub-crests{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle;}
+.g-hub-crests .d{width:30px;height:30px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;}
+.g-hub-crests .d img{width:70%;height:70%;object-fit:contain;}
+.g-hub-crests.flags .d{width:34px;height:23px;border-radius:4px;overflow:hidden;background:none;}
+.g-hub-crests.flags .d img{width:100%;height:100%;object-fit:cover;}
+
+/* ---- fallback cover v2: crisp centred sport icon on a lit disc ---- */
+.g-media.g-fallback{background:radial-gradient(90% 80% at 50% 45%, color-mix(in srgb,var(--tone) 70%,#fff 18%) 0%, var(--tone) 45%, color-mix(in srgb,var(--tone) 55%,#000) 100%) !important;display:flex;align-items:center;justify-content:center;}
+.g-media.g-fallback::before{background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.18) 0 24%, transparent 24.5%),repeating-radial-gradient(circle at 50% 46%, rgba(255,255,255,.05) 0 1px, transparent 1px 22px) !important;}
+.g-media.g-fallback .wm{position:relative !important;right:auto !important;bottom:auto !important;width:30% !important;max-width:150px;opacity:1 !important;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45)) !important;transform:none !important;}
+.g-card:hover .g-media.g-fallback .wm{transform:scale(1.06) rotate(-6deg) !important;}
+.g-media.g-fallback .lbl .ic{display:none;}
+.g-media.g-fallback .lbl{left:18px;bottom:16px;}
+.g-media.g-fallback .nm{font-size:15px;}
 </style>
 </head>
 <body>
@@ -3448,7 +3477,7 @@ function renderNBAStandings(){
         <div class="nfl-std-table">
           <div class="nfl-std-row nfl-std-head"><span class="nfl-std-team">Team</span><span class="tnum">W</span><span class="tnum">L</span><span class="tnum">PCT</span></div>
           ${div.teams.map(team=>`<div class="nfl-std-row">
-            <span class="nfl-std-team">${stdTeamCell(team.abbr, team.name, 'basketball')}</span>
+            <span class="nfl-std-team" title="${team.name}">${stdTeamCell(team.abbr, team.name.replace('Trail Blazers','Blazers').split(' ').pop(), 'basketball')}</span>
             <span class="tnum">${team.w}</span><span class="tnum">${team.l}</span><span class="tnum">${team.pct}</span>
           </div>`).join('')}
         </div>
@@ -5929,6 +5958,18 @@ const ARTICLES = [
       'The result does not change the trophy. England won the series 3-2, having taken the second, third and fourth games after losing the opener, and Mitchell Marsh was named both player of the match and player of the series.',
     ],
   },
+  {id:'nba-dec1-siakam-pacers-barnes', sport:'basketball', league:'NBA', cat:'recap',
+    headline:'Siakam Scores 38 as the Pacers Beat the Cavaliers; Barnes\' 39 Not Enough Against the Rockets',
+    dek:'Pascal Siakam\'s 38 led Indiana to a 124-107 win in Cleveland on an eight-game Tuesday. Scottie Barnes scored 39 in a losing effort in Houston, and Chicago, Miami, Philadelphia, the Clippers, Utah and Minnesota also won.',
+    byline:'Clutch Room Basketball Desk', mins:3, time:'Dec 2, 2026',
+    qa:[['What were the results on December 1?','Pacers 124-107 Cavaliers, 76ers 103-97 Grizzlies, Heat 105-100 Hawks, Bulls 123-117 Knicks, Rockets 119-114 Raptors, Clippers 104-94 Suns, Jazz 114-110 Warriors and Timberwolves 113-104 Trail Blazers.'],
+        ['Who scored the most points?','Scottie Barnes, with 39 for Toronto in a 119-114 loss at Houston. Pascal Siakam had 38 for Indiana in a 124-107 win at Cleveland.']],
+    body:[
+      'Pascal Siakam had the night\'s best winning performance, scoring 38 points as the Pacers won 124-107 at Rocket Arena in Cleveland. Donovan Mitchell led the Cavaliers with 27.',
+      'The biggest individual total came in a defeat. Scottie Barnes scored 39 for Toronto in Houston, but the Rockets won 119-114, with Kevin Durant scoring 23. In Chicago, Matas Buzelis scored 26 as the Bulls beat the Knicks 123-117 despite 27 from Jalen Brunson.',
+      'Giannis Antetokounmpo scored 27 in the Heat\'s 105-100 win over Atlanta, edging out Jalen Johnson\'s 29 for the Hawks. Tyrese Maxey had 29 as Philadelphia beat Memphis 103-97. Darius Garland scored 28 in the Clippers\' 104-94 win in Phoenix, Ace Bailey scored 26 as Utah won 114-110 at Golden State, and Minnesota beat Portland 113-104 at the Moda Center, with Jonathan Kuminga leading the Timberwolves on 20.',
+    ],
+  },
 ];
 
 const SPORT_ICONS = {
@@ -6938,7 +6979,7 @@ const FEATURED_ID = null;
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 /* 'By the numbers' tiles for key stories — every figure is taken from that story's own text. */
-const ARTICLE_STATS = {"aus-eng-5th-t20i-canberra":[["33","Australia’s winning margin (runs)"],["8","Runs from England’s top five"],["44","Sam Curran, 29 balls"],["3-2","England’s series win"]],"sandpapergate-khawaja-bancroft-forum":[["8","Years since Cape Town"],["3","Players banned in 2018"],["4,000","Words in Bancroft’s statement"],["68","Minutes of Cummins’ press conference"]],"nz-ind-2nd-test-drawn":[["150/1","India’s final-day total"],["62*","KL Rahul, 185 balls"],["59*","Devdutt Padikkal, 156 balls"],["0-0","Series result"]],"nfl-watson-knee-injury-week12": [["29/85", "Browns games played since 2022"], ["6-3", "Record as a starter in 2026"], ["292", "Rushing yards, 3rd among QBs"], ["270", "Passing yards vs the Raiders"]], "laliga-md14-raphinha-hattrick-deportivo": [["3", "Raphinha goals after half-time"], ["<2′", "Until Yamal’s opener"], ["39", "Barça points from 14 games"], ["+5", "Clear of Atlético"]], "epl-mw12-arsenal-city-timber": [["2", "Times City led"], ["83′", "Timber’s equaliser"], ["29", "Arsenal points, top"], ["+6", "Clear of City"]], "laliga-md14-alaves-stun-madrid": [["22′", "Toni Martínez opener"], ["88′", "Bellingham sent off"], ["33", "Madrid points, 3rd"]], "epl-mw12-brentford-old-trafford": [["2", "Callum Wilson goals"], ["1", "United wins in 12 league games"], ["19th", "United in the table"], ["8", "United points"]], "nfl-week12-bears-lions-thanksgiving": [["0:03", "Left when Odunze scored"], ["345", "Caleb Williams passing yards"], ["205", "Jahmyr Gibbs rushing yards"], ["9-2", "Bears record"]], "nfl-week12-thu-fri-walkoffs": [["59", "Yards, Elliott’s winning kick"], ["57", "Yards, Bass’s winning kick"], ["200", "DeVonta Smith receiving yards"], ["27-5", "Steelers over Broncos"]]};
+const ARTICLE_STATS = {"nba-dec1-siakam-pacers-barnes":[["38","Siakam’s points at Cleveland"],["39","Barnes’ points in defeat"],["8","Games on Tuesday"],["124-107","Pacers over Cavaliers"]],"aus-eng-5th-t20i-canberra":[["33","Australia’s winning margin (runs)"],["8","Runs from England’s top five"],["44","Sam Curran, 29 balls"],["3-2","England’s series win"]],"sandpapergate-khawaja-bancroft-forum":[["8","Years since Cape Town"],["3","Players banned in 2018"],["4,000","Words in Bancroft’s statement"],["68","Minutes of Cummins’ press conference"]],"nz-ind-2nd-test-drawn":[["150/1","India’s final-day total"],["62*","KL Rahul, 185 balls"],["59*","Devdutt Padikkal, 156 balls"],["0-0","Series result"]],"nfl-watson-knee-injury-week12": [["29/85", "Browns games played since 2022"], ["6-3", "Record as a starter in 2026"], ["292", "Rushing yards, 3rd among QBs"], ["270", "Passing yards vs the Raiders"]], "laliga-md14-raphinha-hattrick-deportivo": [["3", "Raphinha goals after half-time"], ["<2′", "Until Yamal’s opener"], ["39", "Barça points from 14 games"], ["+5", "Clear of Atlético"]], "epl-mw12-arsenal-city-timber": [["2", "Times City led"], ["83′", "Timber’s equaliser"], ["29", "Arsenal points, top"], ["+6", "Clear of City"]], "laliga-md14-alaves-stun-madrid": [["22′", "Toni Martínez opener"], ["88′", "Bellingham sent off"], ["33", "Madrid points, 3rd"]], "epl-mw12-brentford-old-trafford": [["2", "Callum Wilson goals"], ["1", "United wins in 12 league games"], ["19th", "United in the table"], ["8", "United points"]], "nfl-week12-bears-lions-thanksgiving": [["0:03", "Left when Odunze scored"], ["345", "Caleb Williams passing yards"], ["205", "Jahmyr Gibbs rushing yards"], ["9-2", "Bears record"]], "nfl-week12-thu-fri-walkoffs": [["59", "Yards, Elliott’s winning kick"], ["57", "Yards, Bass’s winning kick"], ["200", "DeVonta Smith receiving yards"], ["27-5", "Steelers over Broncos"]]};
 const ARTICLE_IMG = {
   'nfl-week7-sunday-recap':{crests:['KC']},
   'nfl-week9-sunday-recap':{crests:['DEN']},
@@ -6990,7 +7031,6 @@ const G_PHOTO_NAMES = [
   ['Davidovich Fokina',{src:'assets/photos/davidovich.jpg', pos:'50% 20%'}],
   ['Mercedes',{src:'assets/photos/antonelli.jpg', pos:'50% 22%'}],
   ['Russell',{src:'assets/photos/russell.jpg', pos:'50% 20%'}],
-  ['Wembanyama',{src:'assets/photos/wembanyama.jpg', pos:'50% 15%'}],
 ];
 const G_TEAM_ALIASES = {football:{'Barça':'BAR','Man City':'MCI','Man Utd':'MUN','Atlético':'ATM','Spurs':'TOT','PSG':'PSG','Inter':'INT','Bayern':'BAY','Leeds':'LEE','Newcastle':'NEW','Brighton':'BHA','Tottenham':'TOT','Dortmund':'BVB','Leipzig':'RBL','Real Madrid':'RMA','Villa':'AVL','Forest':'NFO'}};
 let G_TEAM_INDEX = null;
@@ -7006,9 +7046,9 @@ function gTeamIndex(){
 }
 /* US leagues + cricket: team name in a headline -> real ESPN logo and brand colour. */
 const G_US_TEAMS = {
-  basketball:{'Hawks':['atl','#C8102E'],'Celtics':['bos','#007A33'],'Nets':['bkn','#1A1A1A'],'Hornets':['cha','#1D1160'],'Bulls':['chi','#CE1141'],'Cavaliers':['cle','#860038'],'Mavericks':['dal','#00538C'],'Nuggets':['den','#0E2240'],'Pistons':['det','#C8102E'],'Warriors':['gs','#1D428A'],'Rockets':['hou','#CE1141'],'Pacers':['ind','#002D62'],'Clippers':['lac','#C8102E'],'Lakers':['lal','#552583'],'Grizzlies':['mem','#5D76A9'],'Heat':['mia','#98002E'],'Bucks':['mil','#00471B'],'Timberwolves':['min','#0C2340'],'Pelicans':['no','#0C2340'],'Knicks':['ny','#006BB6'],'Thunder':['okc','#007AC1'],'Magic':['orl','#0077C0'],'76ers':['phi','#006BB6'],'Suns':['phx','#1D1160'],'Trail Blazers':['por','#E03A3E'],'Blazers':['por','#E03A3E'],'Portland':['por','#E03A3E'],'Kings':['sac','#5A2D81'],'Spurs':['sa','#1A1A1A'],'Raptors':['tor','#CE1141'],'Jazz':['utah','#002B5C'],'Wizards':['wsh','#002B5C'],'Miami':['mia','#98002E'],'Philadelphia':['phi','#006BB6'],'Dončić':['lal','#552583']},
+  basketball:{'Hawks':['atl','#C8102E'],'Celtics':['bos','#007A33'],'Nets':['bkn','#1A1A1A'],'Hornets':['cha','#1D1160'],'Bulls':['chi','#CE1141'],'Cavaliers':['cle','#860038'],'Mavericks':['dal','#00538C'],'Nuggets':['den','#0E2240'],'Pistons':['det','#C8102E'],'Warriors':['gs','#1D428A'],'Rockets':['hou','#CE1141'],'Pacers':['ind','#002D62'],'Clippers':['lac','#C8102E'],'Lakers':['lal','#552583'],'Grizzlies':['mem','#5D76A9'],'Heat':['mia','#98002E'],'Bucks':['mil','#00471B'],'Timberwolves':['min','#0C2340'],'Pelicans':['no','#0C2340'],'Knicks':['ny','#006BB6'],'Thunder':['okc','#007AC1'],'Magic':['orl','#0077C0'],'76ers':['phi','#006BB6'],'Suns':['phx','#1D1160'],'Trail Blazers':['por','#E03A3E'],'Blazers':['por','#E03A3E'],'Portland':['por','#E03A3E'],'Kings':['sac','#5A2D81'],'Spurs':['sa','#1A1A1A'],'Raptors':['tor','#CE1141'],'Jazz':['utah','#002B5C'],'Wizards':['wsh','#002B5C'],'Miami':['mia','#98002E'],'Philadelphia':['phi','#006BB6'],'Dončić':['lal','#552583'],'Flagg':['dal','#00538C'],'Durant':['hou','#CE1141'],'Wembanyama':['sas','#1A1A1A']},
   mlb:{'Dodgers':['lad','#005A9C'],'Brewers':['mil','#12284B'],'Milwaukee':['mil','#12284B'],'Guardians':['cle','#0C2340'],'Rays':['tb','#092C5C'],'Tampa Bay':['tb','#092C5C'],'White Sox':['chw','#27251F'],'Yankees':['nyy','#0C2340'],'Blue Jays':['tor','#134A8E'],'Mariners':['sea','#0C2C56'],'Phillies':['phi','#E81828'],'Padres':['sd','#2F241D'],'Cubs':['chc','#0E3386'],'Tigers':['det','#0C2340'],'Mets':['nym','#002D72'],'Red Sox':['bos','#BD3039'],'Astros':['hou','#002D62'],'Braves':['atl','#CE1141'],'Orioles':['bal','#DF4601'],'Twins':['min','#002B5C'],'Royals':['kc','#004687'],'Giants':['sf','#FD5A1E'],'Cardinals':['stl','#C41E3A'],'Reds':['cin','#C6011F'],'Pirates':['pit','#27251F'],'Rangers':['tex','#003278'],'Angels':['laa','#BA0021'],'Rockies':['col','#33006F'],'Diamondbacks':['ari','#A71930'],'Marlins':['mia','#00A3E0'],'Nationals':['wsh','#AB0003']},
-  cricket:{'England':['1','#0B2A5B'],'Australia':['2','#0B4A2E'],'South Africa':['3','#0A5A3A'],'West Indies':['4','#7A1F3D'],'New Zealand':['5','#101820'],'India':['6','#0B4EA2'],"India's":['6','#0B4EA2'],'Pakistan':['7','#0B5A2A'],'Sri Lanka':['8','#1B2F6B'],'Sri Lankan':['8','#1B2F6B'],'Bangladesh':['25','#006A4E']},
+  cricket:{'England':['1','#0B2A5B'],'Australia':['2','#0B4A2E'],'South Africa':['3','#0A5A3A'],'West Indies':['4','#7A1F3D'],'New Zealand':['5','#101820'],'India':['6','#0B4EA2'],"India's":['6','#0B4EA2'],'Pakistan':['7','#0B5A2A'],'Sri Lanka':['8','#1B2F6B'],'Sri Lankan':['8','#1B2F6B'],'Bangladesh':['25','#006A4E'],'Madushanka':['8','#1B2F6B']},
 };
 function gUsLogo(sport, code){
   return sport==='cricket' ? cricFlagUrl(code) : `https://a.espncdn.com/i/teamlogos/${sport==='basketball'?'nba':'mlb'}/500/${code}.png`;
@@ -7033,6 +7073,8 @@ function gAutoMedia(a){
     const hit = Object.keys(stars).find(k=>h.includes(stars[k]));
     if(hit){ const ph = teamHeroPhoto(a.sport, hit); if(ph) return {src:ph.src, cut:ph.cut, pos:ph.pos, bg:(a.sport==='nfl'?NFL_TEAM_COLORS[hit]:(TEAM_HERO_COLORS[hit]||TEAM_COLORS[hit]))||ph.bg||'#0F0F0F'}; }
   }
+  const clip = (typeof HIGHLIGHTS!=='undefined') && HIGHLIGHTS.find(v=>v.art===a.id);
+  if(clip) return {src:`https://i.ytimg.com/vi/${clip.vid}/maxresdefault.jpg`, pos:'50% 50%', clip:clip.vid};
   const us = gUsCrests(a); if(us) return us;
   if(a.sport==='football' && /Cl[aá]sico/.test(h) && !/Barcelona|Barça|Madrid/.test(h)) return {crests:['BAR','RMA']};
   const idx = gTeamIndex()[a.sport];
@@ -7076,7 +7118,7 @@ function gMedia(a){
     const bg = cols.length>1 ? `linear-gradient(102deg, ${cols[0]} 0 calc(50% - 1.5px), rgba(255,255,255,.55) calc(50% - 1.5px) calc(50% + 1.5px), ${cols[1]} calc(50% + 1.5px) 100%)` : `radial-gradient(120% 120% at 50% 0%, ${cols[0]}, #0F0F0F 85%)`;
     return `<div class="g-media crest${im.us[0].flag?' flags':''}" style="background:${bg}">${im.us.map(u=>`<span class="disc"><img src="${u.logo}" alt="" loading="lazy"></span>`).join('')}</div>`;
   }
-  if(im) return `<div class="g-media"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></div>`;
+  if(im) return `<div class="g-media"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"${im.clip?` onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.34)';this.src='https://i.ytimg.com/vi/${im.clip}/sddefault.jpg'}"`:''}></div>`;
   const sp = sportById(a.sport);
   const tone = SPORT_COVER[a.sport]||'#1A1A1A';
   return `<div class="g-media g-fallback" style="--tone:${tone}">
@@ -7324,6 +7366,14 @@ const HIGHLIGHTS = [
   {vid:'B4GJazslV4Q', date:'2026-10-28', sport:'mlb', ch:'MLB', title:'Brewers vs. Rays — World Series Game 5 highlights', when:'Game 5', art:'world-series-game5-recap'},
   {vid:'0oAF0n0vzrE', date:'2026-10-18', sport:'boxing', ch:'DAZN Boxing', title:'Dubois vs. Wardley 2 — highlights', when:'Rematch', art:'boxing-dubois-wardley-2'},
   {vid:'pkRezbbG2oo', date:'2026-10-17', sport:'ufc', ch:'UFC Brasil', title:'UFC Edmonton: Buckley vs. Malott — highlights', when:'Fight Night', art:'ufc-fight-night-buckley-malott'},
+  {vid:'5mRz0aZPSEU', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Top 10 plays of the night', when:'Dec 1'},
+  {vid:'N2wlTLvjpUk', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Pacers at Cavaliers — full game highlights', when:'Dec 1', art:'nba-dec1-siakam-pacers-barnes'},
+  {vid:'5-uuyvhKT4c', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Raptors at Rockets — full game highlights', when:'Dec 1'},
+  {vid:'ynF6lEkTwXo', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Knicks at Bulls — extended highlights', when:'Dec 1'},
+  {vid:'TXWn9UsRIw8', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Hawks at Heat — full game highlights', when:'Dec 1'},
+  {vid:'IzgxFRaXyvw', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Clippers at Suns — full game highlights', when:'Dec 1'},
+  {vid:'d1-ZX420MVc', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Jazz at Warriors — full game highlights', when:'Dec 1'},
+  {vid:'ZGDjOJXQ2Zg', date:'2026-12-01', sport:'basketball', ch:'NBA', title:'Timberwolves at Trail Blazers — full game highlights', when:'Dec 1'},
 ];
 HIGHLIGHTS.sort((a,b)=>b.date.localeCompare(a.date));
 const YT_PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M27 34.3 44.7 24 27 13.7z" fill="#fff"/></svg>';
@@ -7417,6 +7467,11 @@ function gHubArt(s){
   const flags = im.us && im.us[0] && im.us[0].flag;
   return `<div class="g-hub-art crests ${flags?'flags':''}" aria-hidden="true">${logos.map(l=>`<span class="d"><img src="${l}" alt=""></span>`).join('')}</div>`;
 }
+function gHubCrests(s){
+  const art = gHubArt(s); if(!/crests/.test(art)) return '';
+  const srcs = [...art.matchAll(/src="([^"]+)"/g)].map(m=>m[1]);
+  return `<span class="g-hub-crests ${/flags/.test(art)?'flags':''}" aria-hidden="true">${srcs.map(u=>`<span class="d"><img src="${u}" alt=""></span>`).join('')}</span>`;
+}
 function gHubThumb(a){
   const im = ARTICLE_IMG[a.id] || gAutoMedia(a);
   if(im && im.src) return `<span class="th ${im.cut?'cut':''}"><img src="${im.src}" alt="" loading="lazy" style="object-position:${im.pos||'50% 20%'}"></span>`;
@@ -7430,7 +7485,7 @@ function gHubHead(s){
     ${gHubArt(s)}
     <div class="g-hub-main">
       <nav class="g-crumb" aria-label="Breadcrumb"><a href="#/">Clutch Room</a><span>/</span><span>${s.name}</span></nav>
-      <span class="g-eyebrow">${s.live?'<span class="pip" style="background:#E2453B"></span>Live · ':'<span class="pip"></span>'}${s.sub}</span>
+      <span class="g-eyebrow">${s.live?'<span class="pip" style="background:#E2453B"></span>Live · ':'<span class="pip"></span>'}${s.sub}${gHubCrests(s)}</span>
       <h1>${s.name}</h1>
       ${s.headline ? `<p>${s.headline}</p>` : ''}
     </div>
@@ -7556,6 +7611,22 @@ function filterCricTeam(btn, team){
   const ct = document.getElementById('hub-story-count'); if(ct) ct.textContent = `${n} ${n===1?'story':'stories'}${team==='all'?'':' · '+CRIC_NAMES[team]}`;
   const em = document.getElementById('hub-story-empty'); if(em) em.hidden = n>0;
 }
+function gNBALastNight(){
+  const games = (GAMES.basketball && GAMES.basketball.games) || [];
+  if(!games.length) return '';
+  const day = (games[0].note||'').split(' · ')[0];
+  const list = games.filter(g=>(g.note||'').startsWith(day));
+  const card = g => {
+    const a=+g.away.record, hm=+g.home.record;
+    const m = (g.note||'').match(/Top scorers: (.+?) (\d+) \((\w+)\), (.+?) (\d+) \((\w+)\)/);
+    const top = m ? (+m[2] >= +m[5] ? [m[1],m[2],m[3]] : [m[4],m[5],m[6]]) : null;
+    const row = (t,pts,win) => { const lg=teamLogo('basketball',t.abbr); return `<span class="ln-t ${win?'w':''}"><span class="nm">${lg?`<img src="${lg}" alt="">`:''}${t.abbr}</span><span class="pt">${pts}</span></span>`; };
+    return `<a class="ln-card" href="${gameHref(g,'basketball')}" style="--w:${NBA_COLORS[(a>hm?g.away:g.home).abbr]||'#333'}">
+      <span class="ln-top">Final</span>${row(g.away,a,a>hm)}${row(g.home,hm,hm>a)}
+      ${top?`<span class="ln-star"><b>${top[1]}</b> ${top[0]}</span>`:''}</a>`;
+  };
+  return `<section class="g-rail ln-sec">${gSecHead('01','Scores',`Last night · ${day}.`, `${list.length} games`)}<div class="ln-grid">${list.map(card).join('')}</div></section>`;
+}
 function renderLightHub(sport){
   const s = sportById(sport);
   const arts = ARTICLES.filter(a=>a.sport===sport);
@@ -7566,9 +7637,10 @@ function renderLightHub(sport){
       ${gHubHead(s)}
     </div>
     ${sport==='cricket' ? renderCricketWidgets() : ''}
+    ${sport==='basketball' ? gNBALastNight() : ''}
     ${gWatchRail(sport)}
     ${arts.length ? `<section class="g-rail" id="hub-stories">
-      ${gSecHead('01','Latest','Every story.', `<span id="hub-story-count">${arts.length} ${arts.length===1?'story':'stories'}</span>`)}
+      ${gSecHead(sport==='basketball'?'02':'01','Latest','Every story.', `<span id="hub-story-count">${arts.length} ${arts.length===1?'story':'stories'}</span>`)}
       ${sport==='cricket' ? gCricTeamBar(arts) : ''}
       <div class="g-grid">${[...arts].reverse().map(gStoryCard).join('')}</div>
       <p class="g-empty" id="hub-story-empty" hidden>No stories for this team yet.</p>

@@ -1660,6 +1660,17 @@ a.g-score:hover .go{color:#fff;}
 .g-tile .tm{font-size:17px;}
 .g-tile .tm .pt{font-family:var(--g-sans);font-weight:800;font-size:22px;}
 .g-tile .res.r-w{background:#1F7A3F;color:#fff;}.g-tile .res.r-l{background:#C62828;color:#fff;}.g-tile .res.r-d{background:#6F6D66;color:#fff;}
+
+/* ---- fixtures as a card grid ---- */
+.fx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px;}
+.fx-cards .fx-row{border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper-raised);grid-template-columns:minmax(0,1fr) auto;gap:10px;}
+.fx-cards .fx-score-block{min-width:0;gap:10px;}
+.fx-cards .fx-score{font-family:var(--g-sans);font-weight:800;font-size:17px;}
+.fx-cards .fx-status{font-size:10px;}
+.fx-cards .fx-row:has(.fx-score-link):hover{border-color:var(--ink-muted);}
+.fx-group h4{margin-top:6px;}
+.fx-note{margin-top:8px;}
+.fx-cards .fx-teams{gap:8px;}.fx-cards .fx-teams .vs{margin:0 3px;}.fx-cards .fx-teams>*{flex:none;}.fx-cards .fx-status{white-space:normal;max-width:96px;text-align:right;line-height:1.3;}
 </style>
 </head>
 <body>
@@ -2749,7 +2760,7 @@ function fxRowMarkup(g, scope){
 function renderFxGroup(w, scope){
   return `<div class="fx-group">
     <h4>${w.week}</h4>
-    ${w.games.map(g=>fxRowMarkup(g, scope)).join('')}
+    <div class="fx-cards">${w.games.map(g=>fxRowMarkup(g, scope)).join('')}</div>
     ${w.note ? `<div class="fx-note">${w.note}</div>` : ''}
   </div>`;
 }
@@ -2948,14 +2959,14 @@ function renderStandingsTable(key){
 }
 function renderNFLStandings(){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">NFL standings.</h3><span class="sub">AFC &amp; NFC · Week 12</span></div>
+    <div class="div-section-head"><h3 class="disp">NFL standings.</h3><span class="sub">AFC &amp; NFC · through Week 12</span></div>
     <div class="div-grid">
       ${NFL_STANDINGS.map(div=>`<div class="div-col">
         <h4>${div.name}</h4>
         <div class="nfl-std-table">
           <div class="nfl-std-row nfl-std-head"><span class="nfl-std-team">Team</span><span class="tnum">W</span><span class="tnum">L</span><span class="tnum">T</span><span class="tnum">PCT</span></div>
           ${div.teams.map(team=>`<div class="nfl-std-row">
-            <a class="nfl-std-team" href="#/nfl-team/${team.abbr}">${stdTeamCell(team.abbr, team.name, 'nfl')}</a>
+            <a class="nfl-std-team" href="#/nfl-team/${team.abbr}" title="${team.name}">${stdTeamCell(team.abbr, team.name.split(' ').pop(), 'nfl')}</a>
             <span class="tnum">${team.w}</span><span class="tnum">${team.l}</span><span class="tnum">${team.t}</span><span class="tnum">${team.pct}</span>
           </div>`).join('')}
         </div>

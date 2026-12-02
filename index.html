@@ -1778,6 +1778,8 @@ a.g-score:hover .go{color:#fff;}
 @media (max-width:640px){.sc-head .sc-hub{display:none;}.sc-grid{grid-template-columns:1fr 1fr;}}
 @media (max-width:640px){.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px;}.sc-card{padding:12px;min-width:0;}.sc-t{font-size:14px;}.sc-page .g-head .g-note{white-space:normal;}.sc-head .g-note{display:none;}}
 .g-path-step:has(.opp){padding-right:84px;}
+:not(.f1-all)>.f1-result-item.f1-more{display:none;}
+.f1-toggle{margin-top:14px;}
 </style>
 </head>
 <body>
@@ -1807,7 +1809,7 @@ const SPORTS = [
     headline:'Siakam Scores 38 as the Pacers Beat the Cavaliers; Barnes\' 39 Not Enough Against the Rockets',
     status:'Dec 1: IND 124-107 CLE · HOU 119-114 TOR · CHI 123-117 NYK · MIA 105-100 ATL · UTA 114-110 GSW', deep:'light', sub:'NBA', live:false},
   {id:'f1', name:'F1', accent:'away', heat:93,
-    headline:'Antonelli Leads a Mercedes One-Two in Qatar; Abu Dhabi Finale Next',
+    headline:'Antonelli Leads a Mercedes One-Two in Qatar as Verstappen Climbs to Fourth',
     status:'Qatar GP: Antonelli wins, Russell 2nd, Piastri 3rd · Season finale in Abu Dhabi, Dec 6', deep:'none', sub:'Formula 1'},
   {id:'ufc', name:'UFC', accent:'away', heat:58,
     headline:'Navajo Stirling Finishes Jiří Procházka in Round 2 in Doha',
@@ -6004,6 +6006,32 @@ const ARTICLES = [
       'Giannis Antetokounmpo scored 27 in the Heat\'s 105-100 win over Atlanta, edging out Jalen Johnson\'s 29 for the Hawks. Tyrese Maxey had 29 as Philadelphia beat Memphis 103-97. Darius Garland scored 28 in the Clippers\' 104-94 win in Phoenix, Ace Bailey scored 26 as Utah won 114-110 at Golden State, and Minnesota beat Portland 113-104 at the Moda Center, with Jonathan Kuminga leading the Timberwolves on 20.',
     ],
   },
+  {id:'f1-qatar-race-recap', sport:'f1', league:'Formula 1', cat:'recap',
+    headline:'Antonelli Leads a Mercedes One-Two in Qatar as Verstappen Climbs to Fourth',
+    dek:'The new world champion won from second on the grid at Lusail, with polesitter George Russell completing a Mercedes one-two and Oscar Piastri third. One race remains: Abu Dhabi on December 6.',
+    byline:'Clutch Room F1 Desk', mins:3, time:'Nov 29, 2026',
+    qa:[['Who won the Qatar Grand Prix?','Kimi Antonelli, from second on the grid, ahead of Mercedes teammate George Russell, who started on pole, and McLaren\'s Oscar Piastri.'],
+        ['What is left in the season?','Only the Abu Dhabi Grand Prix at Yas Marina on December 6. Antonelli has already won the drivers\' title and Mercedes the constructors\'.']],
+    body:[
+      'Kimi Antonelli added another win to his championship season in Qatar, starting second and finishing first at the Lusail International Circuit. George Russell, who had taken pole, came home second to give Mercedes a one-two, and Oscar Piastri completed the podium for McLaren.',
+      'Max Verstappen recovered from sixth on the grid to finish fourth, a week after winning in Las Vegas from second on the grid. In Vegas, Antonelli had started on pole and finished fourth, with Lando Norris and Piastri joining Verstappen on the podium.',
+      'With both titles already settled, the standings now matter mostly for pride. Antonelli leads on 427 points, ahead of Verstappen on 316 and Russell on 282. The season ends at Yas Marina in Abu Dhabi on December 6.',
+    ],
+  },
+  {id:'f1-abu-dhabi-second-place-race', sport:'f1', league:'Formula 1', cat:'analysis',
+    headline:'Verstappen Has Second Locked Up. Abu Dhabi Decides Third Between Russell, Hamilton and Norris',
+    dek:'With one race left, second place in both championships is already settled. The real fights at Yas Marina are for third: three drivers inside eight points, and Red Bull and McLaren dead level.',
+    byline:'Clutch Room F1 Desk', mins:4, time:'Dec 2, 2026',
+    qa:[['Can anyone catch Max Verstappen for second?','No. Verstappen has 316 points and George Russell, in third, has 282. Abu Dhabi is a standard weekend with no sprint, so the most any driver can score is 25, less than the 34-point gap.'],
+        ['Who can finish third in the drivers\' championship?','George Russell (282), Lewis Hamilton (275) and Lando Norris (274). Charles Leclerc, on 256, can no longer reach Russell\'s total.'],
+        ['What about the constructors\'?','Mercedes are champions and Ferrari\'s 75-point lead over Red Bull is more than the 43 a team can score in one race, so Ferrari are second. Red Bull and McLaren are tied on 456 for third.']],
+    body:[
+      'The question going into the final weekend of the season was who would finish behind Kimi Antonelli. After Qatar, the answer for second place is already in: Max Verstappen has 316 points, 34 clear of George Russell. Abu Dhabi is a standard weekend with no sprint race, and with no bonus point for fastest lap the most a driver can take is 25. Verstappen is the runner-up whatever happens at Yas Marina.',
+      'Third is a different story. Russell has 282 points, Lewis Hamilton 275 and Lando Norris 274, so eight points cover the three of them. Hamilton needs to outscore Russell by at least eight to pass him, because Russell would win a tie on count-back (three wins to Hamilton\'s one). Norris needs at least nine more than Russell to be certain; finishing exactly level would mean a count-back, with both drivers on three wins. Charles Leclerc, on 256, is out of reach of third even with a win.',
+      'The constructors\' table follows the same pattern. Mercedes are champions on 709 points, and Ferrari\'s 531 is 75 more than Red Bull, beyond the 43 points a team can score with a one-two, so second place belongs to Ferrari. The fight is for third: Red Bull and McLaren are tied on 456. If they are still level after Sunday, the tie-break is most wins, and on this season\'s results Red Bull have four to McLaren\'s three.',
+      'The Abu Dhabi Grand Prix starts at 8:00 AM ET (5:00 PM local) on Sunday, December 6, with qualifying on Saturday. It is the last chance for Russell, Hamilton and Norris to finish the year on the podium of the championship, and for Red Bull or McLaren to finish behind Mercedes and Ferrari.',
+    ],
+  },
 ];
 
 const SPORT_ICONS = {
@@ -6565,12 +6593,14 @@ const F1_STANDINGS = [
   {pos:10, driver:'P. Gasly', team:'Alpine', pts:52},
 ];
 function renderF1Results(){
-  return [...F1_SEASON_RESULTS].reverse().map(r=>{
+  let shown = 0;
+  const html = [...F1_SEASON_RESULTS].reverse().map(r=>{
     if(!r.winner) return '';
+    const more = shown++ >= 6;
     const rows = r.results
       ? r.results.map(d=>`<div class="f1-podium-row"><span class="p ${d.pos<=3?'p'+d.pos:''}">P${d.pos}</span><span class="d">${d.driver}</span><span class="t">${d.team}</span><span class="g tnum">${d.gap}</span></div>`).join('')
       : r.podium.map((p,i)=>`<div class="f1-podium-row"><span class="p p${i+1}">P${i+1}</span><span class="d">${p.driver}</span><span class="t">${p.team}</span></div>`).join('');
-    return `<details class="f1-result-item">
+    return `<details class="f1-result-item${more?' f1-more':''}">
     <summary class="f1-result-row">
       <span class="rnd">R${r.round}</span>
       <span class="gp">${r.gp}</span>
@@ -6580,6 +6610,7 @@ function renderF1Results(){
     <div class="f1-podium">${rows}${r.note ? `<p class="f1-note">${r.note}</p>` : ''}</div>
   </details>`;
   }).join('');
+  return html + (shown>6 ? `<button class="std-toggle f1-toggle" type="button" onclick="const w=this.parentElement;const on=w.classList.toggle('f1-all');this.textContent=on?'Show latest 6 ↑':'Show all ${shown} rounds ↓';">Show all ${shown} rounds ↓</button>` : '');
 }
 function renderF1Standings(){
   const max = F1_STANDINGS[0].pts;
@@ -7013,7 +7044,7 @@ const FEATURED_ID = null;
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 /* 'By the numbers' tiles for key stories — every figure is taken from that story's own text. */
-const ARTICLE_STATS = {"nba-dec1-siakam-pacers-barnes":[["38","Siakam’s points at Cleveland"],["39","Barnes’ points in defeat"],["8","Games on Tuesday"],["124-107","Pacers over Cavaliers"]],"aus-eng-5th-t20i-canberra":[["33","Australia’s winning margin (runs)"],["8","Runs from England’s top five"],["44","Sam Curran, 29 balls"],["3-2","England’s series win"]],"sandpapergate-khawaja-bancroft-forum":[["8","Years since Cape Town"],["3","Players banned in 2018"],["4,000","Words in Bancroft’s statement"],["68","Minutes of Cummins’ press conference"]],"nz-ind-2nd-test-drawn":[["150/1","India’s final-day total"],["62*","KL Rahul, 185 balls"],["59*","Devdutt Padikkal, 156 balls"],["0-0","Series result"]],"nfl-watson-knee-injury-week12": [["29/85", "Browns games played since 2022"], ["6-3", "Record as a starter in 2026"], ["292", "Rushing yards, 3rd among QBs"], ["270", "Passing yards vs the Raiders"]], "laliga-md14-raphinha-hattrick-deportivo": [["3", "Raphinha goals after half-time"], ["<2′", "Until Yamal’s opener"], ["39", "Barça points from 14 games"], ["+5", "Clear of Atlético"]], "epl-mw12-arsenal-city-timber": [["2", "Times City led"], ["83′", "Timber’s equaliser"], ["29", "Arsenal points, top"], ["+6", "Clear of City"]], "laliga-md14-alaves-stun-madrid": [["22′", "Toni Martínez opener"], ["88′", "Bellingham sent off"], ["33", "Madrid points, 3rd"]], "epl-mw12-brentford-old-trafford": [["2", "Callum Wilson goals"], ["1", "United wins in 12 league games"], ["19th", "United in the table"], ["8", "United points"]], "nfl-week12-bears-lions-thanksgiving": [["0:03", "Left when Odunze scored"], ["345", "Caleb Williams passing yards"], ["205", "Jahmyr Gibbs rushing yards"], ["9-2", "Bears record"]], "nfl-week12-thu-fri-walkoffs": [["59", "Yards, Elliott’s winning kick"], ["57", "Yards, Bass’s winning kick"], ["200", "DeVonta Smith receiving yards"], ["27-5", "Steelers over Broncos"]]};
+const ARTICLE_STATS = {"f1-abu-dhabi-second-place-race":[["34","Verstappen’s lead over 3rd"],["25","Most points available Sunday"],["8","Points covering Russell, Hamilton, Norris"],["456","Red Bull and McLaren, level"]],"f1-qatar-race-recap":[["1-2","Mercedes finish"],["6→4","Verstappen, grid to flag"],["427","Antonelli’s points"],["1","Race left: Abu Dhabi"]],"nba-dec1-siakam-pacers-barnes":[["38","Siakam’s points at Cleveland"],["39","Barnes’ points in defeat"],["8","Games on Tuesday"],["124-107","Pacers over Cavaliers"]],"aus-eng-5th-t20i-canberra":[["33","Australia’s winning margin (runs)"],["8","Runs from England’s top five"],["44","Sam Curran, 29 balls"],["3-2","England’s series win"]],"sandpapergate-khawaja-bancroft-forum":[["8","Years since Cape Town"],["3","Players banned in 2018"],["4,000","Words in Bancroft’s statement"],["68","Minutes of Cummins’ press conference"]],"nz-ind-2nd-test-drawn":[["150/1","India’s final-day total"],["62*","KL Rahul, 185 balls"],["59*","Devdutt Padikkal, 156 balls"],["0-0","Series result"]],"nfl-watson-knee-injury-week12": [["29/85", "Browns games played since 2022"], ["6-3", "Record as a starter in 2026"], ["292", "Rushing yards, 3rd among QBs"], ["270", "Passing yards vs the Raiders"]], "laliga-md14-raphinha-hattrick-deportivo": [["3", "Raphinha goals after half-time"], ["<2′", "Until Yamal’s opener"], ["39", "Barça points from 14 games"], ["+5", "Clear of Atlético"]], "epl-mw12-arsenal-city-timber": [["2", "Times City led"], ["83′", "Timber’s equaliser"], ["29", "Arsenal points, top"], ["+6", "Clear of City"]], "laliga-md14-alaves-stun-madrid": [["22′", "Toni Martínez opener"], ["88′", "Bellingham sent off"], ["33", "Madrid points, 3rd"]], "epl-mw12-brentford-old-trafford": [["2", "Callum Wilson goals"], ["1", "United wins in 12 league games"], ["19th", "United in the table"], ["8", "United points"]], "nfl-week12-bears-lions-thanksgiving": [["0:03", "Left when Odunze scored"], ["345", "Caleb Williams passing yards"], ["205", "Jahmyr Gibbs rushing yards"], ["9-2", "Bears record"]], "nfl-week12-thu-fri-walkoffs": [["59", "Yards, Elliott’s winning kick"], ["57", "Yards, Bass’s winning kick"], ["200", "DeVonta Smith receiving yards"], ["27-5", "Steelers over Broncos"]]};
 const ARTICLE_IMG = {
   'nfl-week7-sunday-recap':{crests:['KC']},
   'nfl-week9-sunday-recap':{crests:['DEN']},
@@ -7385,8 +7416,8 @@ const HIGHLIGHTS = [
   {vid:'lEUIS0nPcZo', date:'2026-11-26', sport:'nfl', ch:'NFL', title:'Caleb Williams — every throw and run on Thanksgiving', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
   {vid:'a_DpQZHtyIQ', date:'2026-11-26', sport:'nfl', ch:'Chicago Bears', title:'Rome Odunze\'s best plays from his 2-TD game vs. Lions', when:'Week 12', art:'nfl-week12-bears-lions-thanksgiving'},
   {vid:'cEolhaIbpec', date:'2026-11-28', sport:'nfl', ch:'NFL', title:'Best plays from Thanksgiving week', when:'Week 12'},
-  {vid:'G_FfByX4QBI', date:'2026-11-29', sport:'f1', ch:'Formula 1', title:'Race highlights — 2026 Qatar Grand Prix', when:'Round 22'},
-  {vid:'DKdixNrWU4Q', date:'2026-11-29', sport:'f1', ch:'Formula 1', title:'Drivers react after the race — Qatar Grand Prix', when:'Round 22'},
+  {vid:'G_FfByX4QBI', date:'2026-11-29', sport:'f1', ch:'Formula 1', title:'Race highlights — 2026 Qatar Grand Prix', when:'Round 22', art:'f1-qatar-race-recap'},
+  {vid:'DKdixNrWU4Q', date:'2026-11-29', sport:'f1', ch:'Formula 1', title:'Drivers react after the race — Qatar Grand Prix', when:'Round 22', art:'f1-qatar-race-recap'},
   {vid:'Oc5YPaVODYU', date:'2026-11-29', sport:'football', league:'La Liga', ch:'FC Barcelona', title:'Deportivo 1–5 FC Barcelona — highlights', when:'Matchday 14', art:'laliga-md14-raphinha-hattrick-deportivo'},
   {vid:'QJ3Cj16Gl_U', date:'2026-11-28', sport:'football', league:'La Liga', ch:'Real Madrid', title:'Real Madrid 1–2 Alavés — highlights', when:'Matchday 14', art:'laliga-md14-alaves-stun-madrid'},
   {vid:'XDmHFmGl5zI', date:'2026-11-29', sport:'football', league:'Premier League', ch:'Arsenal', title:'Arsenal 2–2 Manchester City — highlights', when:'Matchweek 12', art:'epl-mw12-arsenal-city-timber'},

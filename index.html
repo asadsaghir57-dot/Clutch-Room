@@ -3132,7 +3132,7 @@ const NFL_QB = {
 function teamHeroPhoto(sport, abbr){
   if(sport==='football' && TEAM_PHOTO[abbr]) return TEAM_PHOTO[abbr];
   if(sport==='football' && FB_STAR[abbr]) return {src:`assets/photos/fb/${abbr}.webp`, cut:true, who:FB_STAR[abbr], role:'Star player'};
-  if(sport==='nfl' && NFL_QB[abbr]) return {src:`assets/photos/nfl/${abbr}.webp`, cut:true, who:NFL_QB[abbr], role:'Quarterback'+(NFL_QB_STATUS[abbr]?' · '+NFL_QB_STATUS[abbr]:'')};
+  if(sport==='nfl' && NFL_QB[abbr]) return {src:`assets/photos/nfl/${abbr}.webp`, cut:true, who:NFL_QB[abbr]+(NFL_QB_STATUS[abbr]?' · '+NFL_QB_STATUS[abbr]:''), role:'Quarterback'};
   return null;
 }
 const NFL_TEAM_COLORS = {

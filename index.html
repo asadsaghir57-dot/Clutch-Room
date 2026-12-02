@@ -7435,7 +7435,7 @@ function renderAbout(){
     </div>
 
     <div class="about-grid">
-      <div class="about-card"><div class="n">10</div><div class="l">Sports tracked, every one with a live hub</div></div>
+      <div class="about-card"><div class="n">10</div><div class="l">Sports tracked, each with its own hub</div></div>
       <div class="about-card"><div class="n">32</div><div class="l">NFL teams with their own season-stats page</div></div>
       <div class="about-card"><div class="n">5</div><div class="l">Article types per sport — recap, preview, analysis, injury, debate</div></div>
     </div>
@@ -7448,17 +7448,17 @@ function renderAbout(){
     <div class="about-section">
       <h2 class="disp" style="font-size:24px;">How a story gets made</h2>
       <div class="about-steps">
-        <div class="about-step"><div class="st">01</div><div class="sd"><h3>Live data in</h3><p>Scores, odds and injury news come in from licensed sports-data feeds and the public reporting of named outlets — never scraped from a platform's own terms-of-service-protected content.</p></div></div>
-        <div class="about-step"><div class="st">02</div><div class="sd"><h3>Heat, not habit</h3><p>Every sport is re-scored by what's actually in play right now, which is what decides its size and position on the homepage.</p></div></div>
-        <div class="about-step"><div class="st">03</div><div class="sd"><h3>First draft, fast</h3><p>A recap or preview draft is generated within minutes of a result or a lineup change, built around a direct, citable Quick-Answers block for search and AI answer engines.</p></div></div>
-        <div class="about-step"><div class="st">04</div><div class="sd"><h3>Human review</h3><p>A desk editor checks facts, tightens the voice, and signs off before anything publishes — every article is marked with its provenance.</p></div></div>
-        <div class="about-step"><div class="st">05</div><div class="sd"><h3>Live and indexed</h3><p>The piece goes live immediately, marked up with Article/SportsEvent schema so search engines and AI answer engines can cite it directly.</p></div></div>
+        <div class="about-step"><div class="st">01</div><div class="sd"><h3>Public sources</h3><p>Results, schedules, standings and stats come from ESPN and official league and club sites. Injuries come from Transfermarkt, player photos from Wikimedia Commons, and highlights from official YouTube channels.</p></div></div>
+        <div class="about-step"><div class="st">02</div><div class="sd"><h3>Ranked by the moment</h3><p>Each sport gets a heat score at every update, based on what's live, close or just finished. That score decides its order and size on the homepage.</p></div></div>
+        <div class="about-step"><div class="st">03</div><div class="sd"><h3>Written from the record</h3><p>Stories are written with AI assistance from that sourced material. Every score, stat and quote traces back to a named source, and nothing is invented.</p></div></div>
+        <div class="about-step"><div class="st">04</div><div class="sd"><h3>Checked against the source</h3><p>Figures are cross-checked before a story goes up. Claims that can't be verified are left out, and stories are corrected when a source changes.</p></div></div>
+        <div class="about-step"><div class="st">05</div><div class="sd"><h3>Refreshed in update runs</h3><p>This isn't a live feed. Scores, tables and stories are pulled and published each time an update runs, so the site is current as of the latest one.</p></div></div>
       </div>
     </div>
 
     <div class="about-section" style="border-bottom:1px solid var(--line);padding-bottom:40px;">
       <h2 class="disp" style="font-size:24px;">A note on this build</h2>
-      <p>This site is a working design preview, not a commercial product. Match facts, schedules, standings and player stats are researched from real public sources (ESPN, official league sites, team sites, etc.) — never fabricated — and kept current by scheduled automation that runs a full sweep across every sport once a day, with live, play-by-play score tracking available on demand during big games. The "takes" in debate-style pieces are Clutch Room's own invented editorial voice, not real quotes, and any outlet credited in the Insider Wire (ESPN, The Athletic) is cited as a source type, not implying a live partnership.</p>
+      <p>Clutch Room is a design preview, not a commercial product or a live news service. Facts come from real public sources and are never made up. The "takes" in debate pieces are Clutch Room's own editorial voice, not quotes from real people. Outlets and channels we credit are cited as sources; we have no partnership with them.</p>
     </div>
   </main>
   ${footer()}`;
@@ -9879,7 +9879,7 @@ function renderArticle(id){
           if(i===Math.min(2,a.body.length-1) && vids.length) out += `<div class="art-vid">${gVideoCard(vids[0])}</div>`;
           return out; }).join(''); })()}
       ${a.takes ? `<div class="takes">${a.takes.map(t=>`<div class="take-card ${t.side}"><span class="who">${t.who}</span><p>${t.text}</p></div>`).join('')}</div>` : ''}
-      <p class="g-art-prov">Auto-drafted from live data · edited by the desk</p>
+      <p class="g-art-prov">Facts from ESPN and official sources · written with AI assistance and checked against the source</p>
     </article>
 
     <aside class="g-art-side">

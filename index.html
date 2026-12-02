@@ -6811,6 +6811,15 @@ function filterLeague(league){
   document.querySelectorAll('#rail-fixtures > div[data-league], .div-section[data-league]').forEach(el=>{
     el.style.display = (league==='All' || el.dataset.league===league) ? '' : 'none';
   });
+  /* Highlight videos follow the same league filter; the strip hides when a league has none. */
+  const watch = document.getElementById('rail-watch');
+  if(watch){
+    let shown = 0;
+    watch.querySelectorAll('.g-vid').forEach(v=>{ const on = league==='All' || !v.dataset.league || v.dataset.league===league; v.style.display = on ? '' : 'none'; if(on) shown++; });
+    watch.style.display = shown ? '' : 'none';
+    const note = watch.querySelector('.g-vids-ctl .g-note'); if(note) note.textContent = `${shown} video${shown===1?'':'s'} · official channels`;
+    const row = watch.querySelector('.g-vids'); if(row){ row.scrollLeft = 0; gVidsEdges(row); }
+  }
 }
 
 function footer(){

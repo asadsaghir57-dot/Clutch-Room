@@ -1745,6 +1745,13 @@ a.g-score:hover .go{color:#fff;}
 .g-media.g-fallback .lbl{left:18px;bottom:16px;}
 .g-media.g-fallback .nm{font-size:15px;}
 .bento-secondary{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+
+/* ---- unify league / sport chips with the pill style ---- */
+.league-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.league-chips .chip{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px !important;border:1px solid var(--line) !important;background:var(--paper-raised) !important;color:var(--ink) !important;font-family:var(--g-sans) !important;font-weight:600 !important;font-size:14px !important;letter-spacing:0 !important;text-transform:none !important;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
+.league-chips .chip:hover{border-color:var(--ink-muted) !important;}
+.league-chips .chip.on{background:var(--ink) !important;color:var(--paper) !important;border-color:var(--ink) !important;}
+.league-chips .chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 </style>
 </head>
 <body>

@@ -1753,8 +1753,8 @@ const SPORTS = [
     headline:'Alycia Baumgardner Wins IBF Lightweight Title, Becomes Two-Division Champion',
     status:'Baumgardner won the IBF lightweight title · Foster unified the WBC, WBO and IBF super featherweight titles', deep:'light', sub:'Professional boxing'},
   {id:'cricket', name:'Cricket', accent:'away', heat:90,
-    headline:'Rahul and Padikkal Bat Out the Final Day as India Draw in Christchurch; Series Ends 0-0',
-    status:'NZ v IND drawn 0-0 · AUS v ENG 5th T20I today, England lead 3-1', deep:'light', sub:'International & league cricket', live:false},
+    headline:'Australia Beat England by 33 Runs in Canberra, but England Take the T20I Series 3-2',
+    status:'AUS 164 beat ENG 131 · England win series 3-2 · Next: SA v BAN 2nd ODI, Fri', deep:'light', sub:'International & league cricket', live:false},
 ];
 const sportById = id => SPORTS.find(s=>s.id===id);
 const tierOf = h => h>=85?1:h>=65?2:h>=45?3:4;
@@ -1943,8 +1943,9 @@ const GAMES = {
     {status:'FINAL', away:{abbr:'LV',record:'30'}, home:{abbr:'BUF',record:'33'}, note:'Week 7 · Bills hold off Raiders'},
     {status:'FINAL/OT', away:{abbr:'TB',record:'19'}, home:{abbr:'PIT',record:'26'}, note:'Week 7 · Steelers win in OT'},
   ]},
-  cricket:{context:'NEW ZEALAND V INDIA: 2ND TEST DRAWN AT HAGLEY OVAL — INDIA 150/1 CHASING 418, KL RAHUL 62* AND DEVDUTT PADIKKAL 59*; SERIES DRAWN 0-0, RACHIN RAVINDRA PLAYER OF THE MATCH, KL RAHUL PLAYER OF THE SERIES · AUSTRALIA V ENGLAND 5TH T20I TODAY AT MANUKA OVAL, ENGLAND LEAD 3-1 · SOUTH AFRICA BEAT BANGLADESH BY 6 WICKETS IN THE 1ST ODI', games:[
-    {status:'TODAY', away:{abbr:'ENG'}, home:{abbr:'AUS'}, note:'5th T20I · Manuka Oval, Canberra · 7:15 PM local (08:15 UTC) · England lead 3-1'},
+  cricket:{context:'AUSTRALIA BEAT ENGLAND BY 33 RUNS IN THE 5TH T20I AT MANUKA OVAL — ENGLAND STILL WIN THE SERIES 3-2, MITCHELL MARSH PLAYER OF THE MATCH AND SERIES · NZ V IND 2ND TEST DRAWN, SERIES 0-0 · NEXT: SOUTH AFRICA V BANGLADESH 2ND ODI, FRIDAY IN GQEBERHA (SA LEAD 1-0)', games:[
+    {status:'FRI', away:{abbr:'BAN'}, home:{abbr:'SA'}, note:"2nd ODI · St George's Park, Gqeberha · Fri Dec 4, 11:30 UTC · South Africa lead 1-0"},
+    {status:'FINAL', away:{abbr:'ENG',record:'131 (19.2)'}, home:{abbr:'AUS',record:'164'}, note:'5th T20I · Manuka Oval, Canberra · Australia won by 33 runs; England win the series 3-2 · Player of the match and series: Mitchell Marsh'},
     {status:'DRAW', away:{abbr:'IND',record:'246 & 150/1'}, home:{abbr:'NZ',record:'356 & 307/5d'}, note:'2nd Test · Hagley Oval, Christchurch · Match drawn, series drawn 0-0 · KL Rahul 62* and Devdutt Padikkal 59* · Player of the match: Rachin Ravindra'},
     {status:'FINAL', away:{abbr:'BAN',record:'245'}, home:{abbr:'SA',record:'249/4 (36.5)'}, note:'1st ODI · Buffalo Park · South Africa won by 6 wickets with 79 balls to spare'},
     {status:'FINAL', away:{abbr:'ENG',record:'181/7'}, home:{abbr:'AUS',record:'174/7'}, note:'4th T20I · Sydney Cricket Ground · England won by 7 runs and lead the series 3-1'},
@@ -2291,14 +2292,14 @@ const FIXTURES = {
 
 /* ---------------- cricket: live match card + full scorecards (real, verified data only) ---------------- */
 const CRICKET_LIVE_MATCH = {
-  series:'England tour of Australia 2026/27', matchLabel:'5th T20I',
-  venue:'Manuka Oval, Canberra', date:'Dec 2, 2026',
+  series:'Bangladesh tour of South Africa 2026/27', matchLabel:'2nd ODI',
+  venue:"St George's Park, Gqeberha", date:'Dec 4, 2026',
   status:'upcoming',
   teams:{
-    away:{abbr:'ENG', name:'England'},
-    home:{abbr:'AUS', name:'Australia'},
+    away:{abbr:'BAN', name:'Bangladesh'},
+    home:{abbr:'SA', name:'South Africa'},
   },
-  resultLine:'England lead the five-match series 3-1 after winning the last three games. First ball 7:15 PM local time in Canberra (08:15 UTC, 3:15 AM ET).',
+  resultLine:'South Africa lead the three-match series 1-0 after a six-wicket win in East London. First ball 1:30 PM local time (11:30 UTC, 6:30 AM ET) on Friday.',
 };
 /* Most recent completed Test scorecard (ESPN): every innings total plus the full final innings. */
 const CRICKET_LIVE_CARD = {"teams": ["IND", "NZ"], "title": "India vs New Zealand · 2nd Test scorecard", "innings": [{"team": "New Zealand", "abbr": "NZ", "line": "356 all out (116.3 ov)"}, {"team": "India", "abbr": "IND", "line": "246 all out (86.1 ov)"}, {"team": "New Zealand", "abbr": "NZ", "line": "307/5 dec (75 ov)"}, {"team": "India", "abbr": "IND", "line": "150/1 (65.4 ov) · target 418", "current": true}], "current": {"team": "India", "total": "150/1 (65.4 ov)", "extras": "(lb 4, w 1, nb 2)", "batting": [{"name": "YBK Jaiswal", "dismissal": "caught wk", "r": 22, "b": 55, "fours": 3, "sixes": 0}, {"name": "KL Rahul", "dismissal": "not out", "r": 62, "b": 185, "fours": 4, "sixes": 0}, {"name": "D Padikkal", "dismissal": "not out", "r": 59, "b": 156, "fours": 6, "sixes": 0}], "bowling": [{"name": "MJ Henry", "o": "17.0", "m": 5, "r": 42, "w": 0, "econ": 2.47}, {"name": "KA Jamieson", "o": "14.4", "m": 5, "r": 28, "w": 0, "econ": 1.9}, {"name": "NG Smith", "o": "13.0", "m": 4, "r": 27, "w": 1, "econ": 2.07}, {"name": "JA Duffy", "o": "15.0", "m": 5, "r": 28, "w": 0, "econ": 1.86}, {"name": "GD Phillips", "o": "6.0", "m": 0, "r": 21, "w": 0, "econ": 3.5}]}, "asOf": "Final · Match drawn · ESPN", "final": true};
@@ -5916,6 +5917,18 @@ const ARTICLES = [
       'Speaking on the Sky Sports Cricket Podcast on November 25, Khawaja said Cummins\' personal criticism hurt, though he still wants him to stay as captain. He also revealed that he had sent Greenberg the draft of a joint statement in which the 2018 squad would accept collective responsibility and thank Smith, Bancroft and Warner for the price they paid. Greenberg, Khawaja said, was not sure it would fly. For now the forum is the only process in place, and the board will decide whether anything it hears is made public.',
     ],
   },
+  {id:'aus-eng-5th-t20i-canberra', sport:'cricket', league:'England tour of Australia', cat:'recap',
+    headline:'Australia Beat England by 33 Runs in Canberra, but England Take the T20I Series 3-2',
+    dek:'Chasing 165 at Manuka Oval, England lost their top five for eight runs. Sam Curran and Liam Dawson dragged them to 131, and Mitchell Marsh was named player of the match and of the series.',
+    byline:'Clutch Room Cricket Desk', mins:3, time:'Dec 2, 2026',
+    qa:[['What was the result?','Australia made 164 and bowled England out for 131 in 19.2 overs to win the fifth T20I by 33 runs at Manuka Oval, Canberra.'],
+        ['Who won the series?','England, 3-2. They had already won the third and fourth games to lead 3-1 before Canberra. Mitchell Marsh was player of the match and player of the series.']],
+    body:[
+      'England arrived in Canberra with the series already won and lost the dead rubber heavily. Set 165 after Australia made 164, they were blown away at the top of the order: Salt, Donald, Banton, Rew and Tribe made eight runs between them.',
+      'Sam Curran and Liam Dawson put on the only meaningful resistance. Curran made 44 from 29 balls and Dawson 39 from 30, but England were all out for 131 with four balls left. Davies took 3 for 12 from three overs, Spencer Johnson 2 for 17 and Adam Zampa 2 for 26.',
+      'The result does not change the trophy. England won the series 3-2, having taken the second, third and fourth games after losing the opener, and Mitchell Marsh was named both player of the match and player of the series.',
+    ],
+  },
 ];
 
 const SPORT_ICONS = {
@@ -6925,7 +6938,7 @@ const FEATURED_ID = null;
 /* Real photography per article (official club/league photos). Articles without one get a
    typographic sport cover instead of an empty placeholder. */
 /* 'By the numbers' tiles for key stories — every figure is taken from that story's own text. */
-const ARTICLE_STATS = {"sandpapergate-khawaja-bancroft-forum":[["8","Years since Cape Town"],["3","Players banned in 2018"],["4,000","Words in Bancroft’s statement"],["68","Minutes of Cummins’ press conference"]],"nz-ind-2nd-test-drawn":[["150/1","India’s final-day total"],["62*","KL Rahul, 185 balls"],["59*","Devdutt Padikkal, 156 balls"],["0-0","Series result"]],"nfl-watson-knee-injury-week12": [["29/85", "Browns games played since 2022"], ["6-3", "Record as a starter in 2026"], ["292", "Rushing yards, 3rd among QBs"], ["270", "Passing yards vs the Raiders"]], "laliga-md14-raphinha-hattrick-deportivo": [["3", "Raphinha goals after half-time"], ["<2′", "Until Yamal’s opener"], ["39", "Barça points from 14 games"], ["+5", "Clear of Atlético"]], "epl-mw12-arsenal-city-timber": [["2", "Times City led"], ["83′", "Timber’s equaliser"], ["29", "Arsenal points, top"], ["+6", "Clear of City"]], "laliga-md14-alaves-stun-madrid": [["22′", "Toni Martínez opener"], ["88′", "Bellingham sent off"], ["33", "Madrid points, 3rd"]], "epl-mw12-brentford-old-trafford": [["2", "Callum Wilson goals"], ["1", "United wins in 12 league games"], ["19th", "United in the table"], ["8", "United points"]], "nfl-week12-bears-lions-thanksgiving": [["0:03", "Left when Odunze scored"], ["345", "Caleb Williams passing yards"], ["205", "Jahmyr Gibbs rushing yards"], ["9-2", "Bears record"]], "nfl-week12-thu-fri-walkoffs": [["59", "Yards, Elliott’s winning kick"], ["57", "Yards, Bass’s winning kick"], ["200", "DeVonta Smith receiving yards"], ["27-5", "Steelers over Broncos"]]};
+const ARTICLE_STATS = {"aus-eng-5th-t20i-canberra":[["33","Australia’s winning margin (runs)"],["8","Runs from England’s top five"],["44","Sam Curran, 29 balls"],["3-2","England’s series win"]],"sandpapergate-khawaja-bancroft-forum":[["8","Years since Cape Town"],["3","Players banned in 2018"],["4,000","Words in Bancroft’s statement"],["68","Minutes of Cummins’ press conference"]],"nz-ind-2nd-test-drawn":[["150/1","India’s final-day total"],["62*","KL Rahul, 185 balls"],["59*","Devdutt Padikkal, 156 balls"],["0-0","Series result"]],"nfl-watson-knee-injury-week12": [["29/85", "Browns games played since 2022"], ["6-3", "Record as a starter in 2026"], ["292", "Rushing yards, 3rd among QBs"], ["270", "Passing yards vs the Raiders"]], "laliga-md14-raphinha-hattrick-deportivo": [["3", "Raphinha goals after half-time"], ["<2′", "Until Yamal’s opener"], ["39", "Barça points from 14 games"], ["+5", "Clear of Atlético"]], "epl-mw12-arsenal-city-timber": [["2", "Times City led"], ["83′", "Timber’s equaliser"], ["29", "Arsenal points, top"], ["+6", "Clear of City"]], "laliga-md14-alaves-stun-madrid": [["22′", "Toni Martínez opener"], ["88′", "Bellingham sent off"], ["33", "Madrid points, 3rd"]], "epl-mw12-brentford-old-trafford": [["2", "Callum Wilson goals"], ["1", "United wins in 12 league games"], ["19th", "United in the table"], ["8", "United points"]], "nfl-week12-bears-lions-thanksgiving": [["0:03", "Left when Odunze scored"], ["345", "Caleb Williams passing yards"], ["205", "Jahmyr Gibbs rushing yards"], ["9-2", "Bears record"]], "nfl-week12-thu-fri-walkoffs": [["59", "Yards, Elliott’s winning kick"], ["57", "Yards, Bass’s winning kick"], ["200", "DeVonta Smith receiving yards"], ["27-5", "Steelers over Broncos"]]};
 const ARTICLE_IMG = {
   'nfl-week7-sunday-recap':{crests:['KC']},
   'nfl-week9-sunday-recap':{crests:['DEN']},

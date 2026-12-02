@@ -1554,7 +1554,7 @@ a.g-score:hover .go{color:#fff;}
 const SPORTS = [
   {id:'football', name:'Football', accent:'court', heat:92,
     headline:'Raphinha Hat-Trick Puts Barcelona Five Clear; Arsenal Hold Manchester City 2-2',
-    status:'Barça win 5-1 at Deportivo · Arsenal 2-2 Man City · Alavés win at Real Madrid', deep:'full',
+    status:'Midweek: Atlético at Barça and Real Madrid at Real Sociedad today · Arsenal at Brentford · Coventry 2-0 Ipswich', deep:'full',
     sub:'Premier League · Champions League · La Liga',
     leagues:['All','Champions League','Premier League','La Liga'], live:false},
   {id:'mlb', name:'MLB', accent:'court', heat:20,
@@ -1562,7 +1562,7 @@ const SPORTS = [
     status:'Offseason · Brewers won the World Series 4-1 · Cy Youngs: Cam Schlittler (AL), Jacob Misiorowski (NL)', deep:'full', sub:'Postseason coverage, pitching matchups and roster watch', live:false},
   {id:'nfl', name:'NFL', accent:'away', heat:76,
     headline:'Deshaun Watson Carted Off With a Season-Threatening Knee Injury as Raiders Beat Browns 16-13',
-    status:'Week 12 Sunday: NYG 34-30 IND · NE 35-10 LAC · HOU 26-23 BAL (OT) · LV 16-13 CLE · MNF: CAR at TB', deep:'none', sub:'National Football League', live:false},
+    status:'MNF: Panthers 38-20 at Bucs · Week 13 opens Thu: Chiefs at Rams, 8:15 PM ET', deep:'none', sub:'National Football League', live:false},
   {id:'tennis', name:'Tennis', accent:'court', heat:67,
     headline:'Carlos Alcaraz Beats Alexander Zverev 6-2, 7-6 to Win the ATP Finals in Turin',
     status:'ATP Finals: Alcaraz beat Zverev 6-2, 7-6 in the final after edging Shelton 3-6, 6-3, 7-6', deep:'full', sub:'ATP & WTA tour coverage, seeds, withdrawals and lines', live:false},
@@ -1570,8 +1570,8 @@ const SPORTS = [
     headline:'Qualifiers Manu Aragón and Albert Roglán Stun No. 4 Seeds Di Nenno/Navarro at the Dubai P1, Lucky Losers Gonzalez/García Also Reach the Round of 16',
     status:'Dubai P1: Lebrón/Augsburger reached the quarterfinals', deep:'light', sub:'Premier Padel tour'},
   {id:'basketball', name:'Basketball', accent:'away', heat:63,
-    headline:'Wembanyama Scores 40 as the Spurs Rout the Celtics 126-105',
-    status:'Nov 29: SAS 126-105 BOS · MIA 124-119 CLE · LAL 103-95 MEM · TOR 118-105 DEN · POR 112-109 NOP', deep:'light', sub:'NBA', live:false},
+    headline:'Siakam Scores 38 as the Pacers Win at Cleveland; Barnes\' 39 Not Enough Against Houston',
+    status:'Dec 1: IND 124-107 CLE · HOU 119-114 TOR · CHI 123-117 NYK · MIA 105-100 ATL · UTA 114-110 GSW', deep:'light', sub:'NBA', live:false},
   {id:'f1', name:'F1', accent:'away', heat:93,
     headline:'Antonelli Leads a Mercedes One-Two in Qatar; Abu Dhabi Finale Next',
     status:'Qatar GP: Antonelli wins, Russell 2nd, Piastri 3rd · Season finale in Abu Dhabi, Dec 6', deep:'none', sub:'Formula 1'},
@@ -1582,8 +1582,8 @@ const SPORTS = [
     headline:'Alycia Baumgardner Wins IBF Lightweight Title, Becomes Two-Division Champion',
     status:'Baumgardner won the IBF lightweight title · Foster unified the WBC, WBO and IBF super featherweight titles', deep:'light', sub:'Professional boxing'},
   {id:'cricket', name:'Cricket', accent:'away', heat:90,
-    headline:'India Need 303 More on the Final Day After New Zealand Set 418 in Christchurch',
-    status:'NZ v IND, Day 4 · India 246 & 115/1, need 303 to win', deep:'light', sub:'International & league cricket', live:true},
+    headline:'Rahul and Padikkal Bat Out the Final Day as India Draw in Christchurch; Series Ends 0-0',
+    status:'NZ v IND drawn 0-0 · AUS v ENG 5th T20I today, England lead 3-1', deep:'light', sub:'International & league cricket', live:false},
 ];
 const sportById = id => SPORTS.find(s=>s.id===id);
 const tierOf = h => h>=85?1:h>=65?2:h>=45?3:4;
@@ -1685,7 +1685,22 @@ const GAMES = {
     {status:'FINAL', away:{abbr:'GONZÁLEZ/CAMPAGNOLO'}, home:{abbr:'SINTES/ZAMORA'}, note:'Kuwait Major Round of 32 · Sintes/Zamora upset 8th seeds González/Campagnolo 6-4, 3-6, 7-5 to reach the Round of 16'},
     {status:'FINAL', away:{abbr:'LEBRÓN/AUGSBURGER'}, home:{abbr:'TAPIA/COELLO'}, note:'Milano P1 Final · Tapia/Coello win 4-6, 6-3, 6-2 for back-to-back P1 titles'},
   ]},
-  basketball:{context:'NOV 29: VICTOR WEMBANYAMA SCORES 40 AS SAN ANTONIO BEATS BOSTON 126-105 · GIANNIS ANTETOKOUNMPO SCORES 36 AS MIAMI WINS 124-119 AT CLEVELAND · LUKA DONČIĆ SCORES 38 IN THE LAKERS\' 103-95 WIN AT MEMPHIS · SCOTTIE BARNES SCORES 41 AS TORONTO BEATS DENVER 118-105 · PORTLAND EDGES NEW ORLEANS 112-109 · NOV 28: HOUSTON ROUTS PHILADELPHIA 131-93 · MILWAUKEE BEATS OKLAHOMA CITY 119-111 · NOV 27 (NBA CUP): MIAMI WINS 108-105 AT NEW YORK · ATLANTA EDGES BOSTON 87-86 · COOPER FLAGG SCORES 34 AS DALLAS BEATS PHOENIX 113-109', games:[
+  basketball:{context:'DEC 1: PASCAL SIAKAM SCORES 38 AS INDIANA WINS 124-107 AT CLEVELAND · SCOTTIE BARNES SCORES 39 BUT HOUSTON BEATS TORONTO 119-114 · CHICAGO BEATS NEW YORK 123-117 · MIAMI EDGES ATLANTA 105-100 · UTAH WINS 114-110 AT GOLDEN STATE · NOV 30: MILWAUKEE OUTSCORES SAN ANTONIO 132-125 · BOSTON ROUTS DALLAS 125-101 · HOUSTON BEATS THE LAKERS 110-105 · ZION WILLIAMSON SCORES 34 AS NEW ORLEANS WINS AT SACRAMENTO', games:[
+    {status:'FINAL', away:{abbr:'IND',record:'124'}, home:{abbr:'CLE',record:'107'}, note:'Dec 1 · Rocket Arena · Top scorers: Pascal Siakam 38 (IND), Donovan Mitchell 27 (CLE)'},
+    {status:'FINAL', away:{abbr:'MEM',record:'97'}, home:{abbr:'PHI',record:'103'}, note:'Dec 1 · Xfinity Mobile Arena · Top scorers: Cedric Coward 24 (MEM), Tyrese Maxey 29 (PHI)'},
+    {status:'FINAL', away:{abbr:'ATL',record:'100'}, home:{abbr:'MIA',record:'105'}, note:'Dec 1 · Kaseya Center · Top scorers: Jalen Johnson 29 (ATL), Giannis Antetokounmpo 27 (MIA)'},
+    {status:'FINAL', away:{abbr:'NYK',record:'117'}, home:{abbr:'CHI',record:'123'}, note:'Dec 1 · United Center · Top scorers: Jalen Brunson 27 (NYK), Matas Buzelis 26 (CHI)'},
+    {status:'FINAL', away:{abbr:'TOR',record:'114'}, home:{abbr:'HOU',record:'119'}, note:'Dec 1 · Toyota Center · Top scorers: Scottie Barnes 39 (TOR), Kevin Durant 23 (HOU)'},
+    {status:'FINAL', away:{abbr:'LAC',record:'104'}, home:{abbr:'PHX',record:'94'}, note:'Dec 1 · Mortgage Matchup Center · Top scorers: Darius Garland 28 (LAC), Dillon Brooks 25 (PHX)'},
+    {status:'FINAL', away:{abbr:'UTA',record:'114'}, home:{abbr:'GSW',record:'110'}, note:'Dec 1 · Chase Center · Top scorers: Ace Bailey 26 (UTA), Yaxel Lendeborg 22 (GSW)'},
+    {status:'FINAL', away:{abbr:'MIN',record:'113'}, home:{abbr:'POR',record:'104'}, note:'Dec 1 · Moda Center · Top scorers: Jonathan Kuminga 20 (MIN), Toumani Camara 26 (POR)'},
+    {status:'FINAL', away:{abbr:'WAS',record:'103'}, home:{abbr:'CHA',record:'115'}, note:'Nov 30 · Spectrum Center · Top scorers: Trae Young 26 (WAS), Coby White 32 (CHA)'},
+    {status:'FINAL', away:{abbr:'DEN',record:'99'}, home:{abbr:'DET',record:'112'}, note:'Nov 30 · Little Caesars Arena · Top scorers: Nikola Jokić 28 (DEN), John Collins 33 (DET)'},
+    {status:'FINAL', away:{abbr:'OKC',record:'109'}, home:{abbr:'BKN',record:'101'}, note:'Nov 30 · Barclays Center · Top scorers: Shai Gilgeous-Alexander 31 (OKC), Michael Porter Jr. 24 (BKN)'},
+    {status:'FINAL', away:{abbr:'LAL',record:'105'}, home:{abbr:'HOU',record:'110'}, note:'Nov 30 · Toyota Center · Top scorers: Luka Dončić 26 (LAL), Alperen Sengun 27 (HOU)'},
+    {status:'FINAL', away:{abbr:'BOS',record:'125'}, home:{abbr:'DAL',record:'101'}, note:'Nov 30 · American Airlines Center · Top scorers: Jayson Tatum 22 (BOS), Cooper Flagg 17 (DAL)'},
+    {status:'FINAL', away:{abbr:'SAS',record:'125'}, home:{abbr:'MIL',record:'132'}, note:'Nov 30 · Fiserv Forum · Top scorers: Stephon Castle 27 (SAS), Ryan Rollins 21 (MIL)'},
+    {status:'FINAL', away:{abbr:'NOP',record:'113'}, home:{abbr:'SAC',record:'105'}, note:'Nov 30 · Golden 1 Center · Top scorers: Zion Williamson 34 (NOP), Darius Acuff Jr. 32 (SAC)'},
     {status:'FINAL', away:{abbr:'MIA',record:'124'}, home:{abbr:'CLE',record:'119'}, note:'Nov 29 · Rocket Arena · Top scorers: Giannis Antetokounmpo 36 (MIA), Donovan Mitchell 27 (CLE)'},
     {status:'FINAL', away:{abbr:'LAL',record:'103'}, home:{abbr:'MEM',record:'95'}, note:'Nov 29 · FedExForum · Top scorers: Luka Dončić 38 (LAL), Cedric Coward 16 (MEM)'},
     {status:'FINAL', away:{abbr:'BOS',record:'105'}, home:{abbr:'SAS',record:'126'}, note:'Nov 29 · Frost Bank Center · Top scorers: Jayson Tatum 23 (BOS), Victor Wembanyama 40 (SAS)'},
@@ -1696,22 +1711,6 @@ const GAMES = {
     {status:'FINAL', away:{abbr:'NOP',record:'109'}, home:{abbr:'POR',record:'112'}, note:'Nov 29 · Moda Center · Top scorers: Trey Murphy III 30 (NOP), Ja Morant 24 (POR)'},
     {status:'FINAL', away:{abbr:'LAC',record:'103'}, home:{abbr:'GSW',record:'105'}, note:'Nov 29 · Chase Center · Top scorers: Rui Hachimura 19 (LAC), Yaxel Lendeborg 26 (GSW)'},
     {status:'FINAL', away:{abbr:'MIN',record:'116'}, home:{abbr:'SAC',record:'98'}, note:'Nov 29 · Golden 1 Center · Top scorers: Ayo Dosunmu 34 (MIN), Darius Acuff Jr. 31 (SAC)'},
-    {status:'FINAL', away:{abbr:'ORL',record:'116'}, home:{abbr:'WAS',record:'91'}, note:'Nov 28 · Capital One Arena · Top scorers: Franz Wagner 23 (ORL), Trae Young 19 (WAS)'},
-    {status:'FINAL', away:{abbr:'BKN',record:'118'}, home:{abbr:'CHA',record:'116'}, note:'Nov 28 · Spectrum Center · Top scorers: Julius Randle 28 (BKN), Coby White 37 (CHA)'},
-    {status:'FINAL', away:{abbr:'IND',record:'107'}, home:{abbr:'CHI',record:'108'}, note:'Nov 28 · United Center · Top scorers: Aaron Nesmith 19 (IND), Matas Buzelis 22 (CHI)'},
-    {status:'FINAL', away:{abbr:'OKC',record:'111'}, home:{abbr:'MIL',record:'119'}, note:'Nov 28 · Fiserv Forum · Top scorers: Shai Gilgeous-Alexander 31 (OKC), Kel\'el Ware 30 (MIL)'},
-    {status:'FINAL', away:{abbr:'PHI',record:'93'}, home:{abbr:'HOU',record:'131'}, note:'Nov 28 · Toyota Center · Top scorers: Tyrese Maxey 17 (PHI), Alperen Sengun 21 (HOU)'},
-    {status:'FINAL', away:{abbr:'MIA',record:'108'}, home:{abbr:'NYK',record:'105'}, note:'Nov 27 · NBA Cup · Madison Square Garden · Top scorers: Bam Adebayo 25 (MIA), Jalen Brunson 27 (NYK)'},
-    {status:'FINAL', away:{abbr:'MIL',record:'98'}, home:{abbr:'DET',record:'113'}, note:'Nov 27 · NBA Cup · Little Caesars Arena · Top scorers: Brayden Burries 23 (MIL), Isaiah Joe 22 (DET)'},
-    {status:'FINAL', away:{abbr:'PHI',record:'111'}, home:{abbr:'IND',record:'87'}, note:'Nov 27 · NBA Cup · Gainbridge Fieldhouse · Top scorers: LeBron James 21 (PHI), Jay Huff 18 (IND)'},
-    {status:'FINAL', away:{abbr:'BKN',record:'100'}, home:{abbr:'TOR',record:'124'}, note:'Nov 27 · NBA Cup · Scotiabank Arena · Top scorers: Julius Randle 21 (BKN), Scottie Barnes 34 (TOR)'},
-    {status:'FINAL', away:{abbr:'ATL',record:'87'}, home:{abbr:'BOS',record:'86'}, note:'Nov 27 · NBA Cup · TD Garden · Top scorers: Jalen Johnson 24 (ATL), Jayson Tatum 20 (BOS)'},
-    {status:'FINAL', away:{abbr:'MEM',record:'114'}, home:{abbr:'MIN',record:'109'}, note:'Nov 27 · NBA Cup · Target Center · Top scorers: Cedric Coward 22 (MEM), Ayo Dosunmu 27 (MIN)'},
-    {status:'FINAL', away:{abbr:'DAL',record:'113'}, home:{abbr:'PHX',record:'109'}, note:'Nov 27 · NBA Cup · Mortgage Matchup Center · Top scorers: Cooper Flagg 34 (DAL), Devin Booker 31 (PHX)'},
-    {status:'FINAL', away:{abbr:'LAL',record:'96'}, home:{abbr:'SAS',record:'99'}, note:'Nov 27 · NBA Cup · Frost Bank Center · Top scorers: Luka Dončić 31 (LAL), Stephon Castle 26 (SAS)'},
-    {status:'FINAL', away:{abbr:'DEN',record:'120'}, home:{abbr:'UTA',record:'107'}, note:'Nov 27 · NBA Cup · Delta Center · Top scorers: Jamal Murray 36 (DEN), Keyonte George 25 (UTA)'},
-    {status:'FINAL', away:{abbr:'NOP',record:'105'}, home:{abbr:'LAC',record:'104'}, note:'Nov 27 · NBA Cup · Intuit Dome · Top scorers: Zion Williamson 25 (NOP), Darius Garland 19 (LAC)'},
-    {status:'FINAL', away:{abbr:'GSW',record:'94'}, home:{abbr:'POR',record:'116'}, note:'Nov 27 · NBA Cup · Moda Center · Top scorers: Yaxel Lendeborg 18 (GSW), Deni Avdija 26 (POR)'},
   ]},
   ufc:{context:'UFC 333: VOLKANOVSKI KOs EVLOEV FOR FEATHERWEIGHT TITLE · YAN WINS BANTAMWEIGHT BELT · NEXT UP: UFC 334, CIRYL GANE (HEAVYWEIGHT TITLE, 1ST DEFENSE) VS. JOSH HOKIT, SAT NOV 14, MADISON SQUARE GARDEN · UFC FIGHT NIGHT DOHA, SAT NOV 21: PROCHÁZKA VS. STIRLING', games:[
     {status:'FINAL', away:{abbr:'EVLOEV'}, home:{abbr:'VOLKANOVSKI'}, note:'Volkanovski KOs Evloev at 4:54 of Round 2 to retain the featherweight title · Etihad Arena, Abu Dhabi · Performance of the Night'},
@@ -1773,11 +1772,12 @@ const GAMES = {
     {status:'FINAL', away:{abbr:'LV',record:'30'}, home:{abbr:'BUF',record:'33'}, note:'Week 7 · Bills hold off Raiders'},
     {status:'FINAL/OT', away:{abbr:'TB',record:'19'}, home:{abbr:'PIT',record:'26'}, note:'Week 7 · Steelers win in OT'},
   ]},
-  cricket:{context:'STUMPS, DAY 4 AT HAGLEY OVAL: NEW ZEALAND 356 & 307/5 DECL, INDIA 246 & 115/1 — KL RAHUL 50*, DEVDUTT PADIKKAL 36*, INDIA NEED 303 ON THE FINAL DAY TO WIN THE 2ND TEST · AUSTRALIA V ENGLAND: ENGLAND WIN THE 4TH T20I BY 7 RUNS AT THE SCG TO LEAD THE SERIES 3-1 · SOUTH AFRICA BEAT BANGLADESH BY AN INNINGS AND 219 RUNS IN THE 2ND TEST', games:[
-    {status:'LIVE', away:{abbr:'IND',record:'246 & 115/1'}, home:{abbr:'NZ',record:'356 & 307/5d'}, note:'2nd Test · Hagley Oval, Christchurch · Stumps, Day 4 · India need 303 to win'},
+  cricket:{context:'NEW ZEALAND V INDIA: 2ND TEST DRAWN AT HAGLEY OVAL — INDIA 150/1 CHASING 418, KL RAHUL 62* AND DEVDUTT PADIKKAL 59*; SERIES DRAWN 0-0, RACHIN RAVINDRA PLAYER OF THE MATCH, KL RAHUL PLAYER OF THE SERIES · AUSTRALIA V ENGLAND 5TH T20I TODAY AT MANUKA OVAL, ENGLAND LEAD 3-1 · SOUTH AFRICA BEAT BANGLADESH BY 6 WICKETS IN THE 1ST ODI', games:[
+    {status:'TODAY', away:{abbr:'ENG'}, home:{abbr:'AUS'}, note:'5th T20I · Manuka Oval, Canberra · 7:15 PM local (08:15 UTC) · England lead 3-1'},
+    {status:'DRAW', away:{abbr:'IND',record:'246 & 150/1'}, home:{abbr:'NZ',record:'356 & 307/5d'}, note:'2nd Test · Hagley Oval, Christchurch · Match drawn, series drawn 0-0 · KL Rahul 62* and Devdutt Padikkal 59* · Player of the match: Rachin Ravindra'},
+    {status:'FINAL', away:{abbr:'BAN',record:'245'}, home:{abbr:'SA',record:'249/4 (36.5)'}, note:'1st ODI · Buffalo Park · South Africa won by 6 wickets with 79 balls to spare'},
     {status:'FINAL', away:{abbr:'ENG',record:'181/7'}, home:{abbr:'AUS',record:'174/7'}, note:'4th T20I · Sydney Cricket Ground · England won by 7 runs and lead the series 3-1'},
     {status:'FINAL', away:{abbr:'ENG',record:'93/3 (8.5)'}, home:{abbr:'AUS',record:'108 (16.5)'}, note:'3rd T20I · The Gabba, Brisbane · England won by 7 wickets (DLS) in a rain-shortened game'},
-    {status:'FINAL', away:{abbr:'ENG',record:'188/2 (13.1)'}, home:{abbr:'AUS',record:'184/8'}, note:'2nd T20I · England won by 8 wickets with 41 balls to spare'},
     {status:'FINAL', away:{abbr:'BAN',record:'91 & 184'}, home:{abbr:'SA',record:'494/7d'}, note:'2nd Test · South Africa won by an innings and 219 runs'},
     {status:'DRAW', away:{abbr:'IND',record:'720/9d'}, home:{abbr:'NZ',record:'368 & 239/5'}, note:'1st Test · Match drawn after India declared on 720/9'},
   ]},
@@ -1785,7 +1785,7 @@ const GAMES = {
 
 /* ---------------- full fixture lists (sourced: ESPN scoreboards and league schedules) ---------------- */
 const FIXTURES = {
-  nfl: {label:'NFL — 2026 Season · Week 12', weeks:[
+  nfl: {label:'NFL — 2026 Season · Week 13', weeks:[
     {week:'Week 7 · Oct 22-26', games:[
       {away:'NE', home:'CHI', status:'FINAL', score:'24-30'},
       {away:'PIT', home:'NO', status:'FINAL', score:'16-10'},
@@ -1882,8 +1882,24 @@ const FIXTURES = {
       {away:'WSH', home:'ARI', status:'FINAL', score:'27-17'},
       {away:'SEA', home:'SF', status:'FINAL', score:'17-20'},
       {away:'LV', home:'CLE', status:'FINAL', score:'16-13'},
-      {away:'CAR', home:'TB', status:'MON · 8:15 PM ET'},
+      {away:'CAR', home:'TB', status:'FINAL', score:'38-20'},
     ], note:'Thanksgiving week — all 32 teams in action'},
+    {week:'Week 13 · Dec 3-7', games:[
+      {away:'KC', home:'LAR', status:'THU Dec 3 · 8:15 PM ET'},
+      {away:'DET', home:'ATL', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'JAX', home:'CHI', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'CIN', home:'CLE', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'WSH', home:'TEN', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'GB', home:'NO', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'SF', home:'NYG', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'LAC', home:'TB', status:'SUN Dec 6 · 1:00 PM ET'},
+      {away:'MIA', home:'DEN', status:'SUN Dec 6 · 4:05 PM ET'},
+      {away:'PHI', home:'ARI', status:'SUN Dec 6 · 4:05 PM ET'},
+      {away:'CAR', home:'MIN', status:'SUN Dec 6 · 4:25 PM ET'},
+      {away:'BUF', home:'NE', status:'SUN Dec 6 · 4:25 PM ET'},
+      {away:'HOU', home:'PIT', status:'SUN Dec 6 · 8:20 PM ET'},
+      {away:'DAL', home:'SEA', status:'MON Dec 7 · 8:15 PM ET'},
+    ], note:'Byes: Baltimore, Indianapolis, Las Vegas, New York Jets'},
   ]},
   ucl: {label:'UEFA Champions League — League Phase', weeks:[
     {week:'Matchday 2 · Tue Oct 13', games:[
@@ -2007,7 +2023,7 @@ const FIXTURES = {
       {away:'BAR', home:'DEP', status:'FINAL', score:'5-1'},
       {away:'VIL', home:'CEL', status:'FINAL', score:'2-1'},
       {away:'SEV', home:'SOC', status:'FINAL', score:'4-2'},
-      {away:'ESP', home:'GET', status:'MON Nov 30 · 3:00 PM ET'},
+      {away:'ESP', home:'GET', status:'FINAL', score:'0-0'},
     ]},
     {week:'Rescheduled · Wed Dec 2', games:[
       {away:'RMA', home:'SOC', status:'WED Dec 2 · 1:00 PM ET'},
@@ -2076,7 +2092,7 @@ const FIXTURES = {
       {away:'MCI', home:'ARS', status:'FINAL', score:'2-2'},
     ]},
     {week:'Matchweek 13 · Dec 1-3', games:[
-      {away:'IPS', home:'COV', status:'TUE Dec 1 · 3:00 PM ET'},
+      {away:'IPS', home:'COV', status:'FINAL', score:'0-2'},
       {away:'CRY', home:'CHE', status:'WED Dec 2 · 2:30 PM ET'},
       {away:'NFO', home:'HUL', status:'WED Dec 2 · 2:30 PM ET'},
       {away:'SUN', home:'LIV', status:'WED Dec 2 · 2:30 PM ET'},
@@ -2104,17 +2120,17 @@ const FIXTURES = {
 
 /* ---------------- cricket: live match card + full scorecards (real, verified data only) ---------------- */
 const CRICKET_LIVE_MATCH = {
-  series:'India tour of New Zealand 2026/27', matchLabel:'2nd Test',
-  venue:'Hagley Oval, Christchurch', date:'Nov 27 - Dec 1, 2026',
-  status:'live',
+  series:'England tour of Australia 2026/27', matchLabel:'5th T20I',
+  venue:'Manuka Oval, Canberra', date:'Dec 2, 2026',
+  status:'upcoming',
   teams:{
-    away:{abbr:'IND', name:'India', score:'246 & 115', wkts:1, overs:'52'},
-    home:{abbr:'NZ', name:'New Zealand', score:'356 & 307/5d', wkts:null, overs:''},
+    away:{abbr:'ENG', name:'England'},
+    home:{abbr:'AUS', name:'Australia'},
   },
-  resultLine:'Stumps, Day 4: New Zealand declared on 307/5 to set India 418 to win. India closed on 115/1 — KL Rahul 50* and Devdutt Padikkal 36* — needing another 303 on the final day.',
+  resultLine:'England lead the five-match series 3-1 after winning the last three games. First ball 7:15 PM local time in Canberra (08:15 UTC, 3:15 AM ET).',
 };
-/* Live scorecard for CRICKET_LIVE_MATCH: every innings total, plus the full card of the innings in progress (ESPN). */
-const CRICKET_LIVE_CARD = {"innings": [{"team": "New Zealand", "abbr": "NZ", "line": "356 all out (116.3 ov)"}, {"team": "India", "abbr": "IND", "line": "246 all out (86.1 ov)"}, {"team": "New Zealand", "abbr": "NZ", "line": "307/5 dec (75 ov)"}, {"team": "India", "abbr": "IND", "line": "115/1 (52 ov) · target 418", "current": true}], "current": {"team": "India", "total": "115/1 (52 ov)", "extras": "(lb 4, w 1, nb 2)", "batting": [{"name": "YBK Jaiswal", "dismissal": "caught wk", "r": 22, "b": 55, "fours": 3, "sixes": 0}, {"name": "KL Rahul", "dismissal": "not out", "r": 50, "b": 145, "fours": 3, "sixes": 0}, {"name": "D Padikkal", "dismissal": "not out", "r": 36, "b": 114, "fours": 3, "sixes": 0}, {"name": "Akash Deep", "dismissal": "", "r": 0, "b": 0, "fours": 0, "sixes": 0}, {"name": "M Prasidh Krishna", "dismissal": "", "r": 0, "b": 0, "fours": 0, "sixes": 0}], "bowling": [{"name": "MJ Henry", "o": "11.0", "m": 4, "r": 24, "w": 0, "econ": 2.18}, {"name": "KA Jamieson", "o": "14.0", "m": 5, "r": 28, "w": 0, "econ": 2.0}, {"name": "NG Smith", "o": "11.0", "m": 3, "r": 26, "w": 1, "econ": 2.36}, {"name": "JA Duffy", "o": "10.0", "m": 4, "r": 12, "w": 0, "econ": 1.2}, {"name": "GD Phillips", "o": "6.0", "m": 0, "r": 21, "w": 0, "econ": 3.5}]}, "asOf": "Stumps, Day 4 · ESPN"};
+/* Most recent completed Test scorecard (ESPN): every innings total plus the full final innings. */
+const CRICKET_LIVE_CARD = {"teams": ["IND", "NZ"], "title": "India vs New Zealand · 2nd Test scorecard", "innings": [{"team": "New Zealand", "abbr": "NZ", "line": "356 all out (116.3 ov)"}, {"team": "India", "abbr": "IND", "line": "246 all out (86.1 ov)"}, {"team": "New Zealand", "abbr": "NZ", "line": "307/5 dec (75 ov)"}, {"team": "India", "abbr": "IND", "line": "150/1 (65.4 ov) · target 418", "current": true}], "current": {"team": "India", "total": "150/1 (65.4 ov)", "extras": "(lb 4, w 1, nb 2)", "batting": [{"name": "YBK Jaiswal", "dismissal": "caught wk", "r": 22, "b": 55, "fours": 3, "sixes": 0}, {"name": "KL Rahul", "dismissal": "not out", "r": 62, "b": 185, "fours": 4, "sixes": 0}, {"name": "D Padikkal", "dismissal": "not out", "r": 59, "b": 156, "fours": 6, "sixes": 0}], "bowling": [{"name": "MJ Henry", "o": "17.0", "m": 5, "r": 42, "w": 0, "econ": 2.47}, {"name": "KA Jamieson", "o": "14.4", "m": 5, "r": 28, "w": 0, "econ": 1.9}, {"name": "NG Smith", "o": "13.0", "m": 4, "r": 27, "w": 1, "econ": 2.07}, {"name": "JA Duffy", "o": "15.0", "m": 5, "r": 28, "w": 0, "econ": 1.86}, {"name": "GD Phillips", "o": "6.0", "m": 0, "r": 21, "w": 0, "econ": 3.5}]}, "asOf": "Final · Match drawn · ESPN", "final": true};
 const CRICKET_SCORECARDS = {
   'pak-sl-1st-odi':{
     title:'Pakistan vs Sri Lanka', series:'Pakistan ODI Tri-Series 2026',
@@ -2693,9 +2709,9 @@ const FOOTBALL_STANDINGS = {
     {abbr:'CHE', team:'Chelsea', gp:12, w:5, d:1, l:6, gf:22, ga:23, pts:16},
     {abbr:'NEW', team:'Newcastle United', gp:12, w:4, d:4, l:4, gf:16, ga:18, pts:16},
     {abbr:'AVL', team:'Aston Villa', gp:12, w:3, d:6, l:3, gf:16, ga:19, pts:15},
+    {abbr:'COV', team:'Coventry City', gp:13, w:5, d:0, l:8, gf:15, ga:24, pts:15},
     {abbr:'NFO', team:'Nottingham Forest', gp:12, w:3, d:3, l:6, gf:12, ga:17, pts:12},
-    {abbr:'IPS', team:'Ipswich Town', gp:12, w:3, d:3, l:6, gf:17, ga:24, pts:12},
-    {abbr:'COV', team:'Coventry City', gp:12, w:4, d:0, l:8, gf:13, ga:24, pts:12},
+    {abbr:'IPS', team:'Ipswich Town', gp:13, w:3, d:3, l:7, gf:17, ga:26, pts:12},
     {abbr:'FUL', team:'Fulham', gp:12, w:2, d:5, l:5, gf:12, ga:15, pts:11},
     {abbr:'SUN', team:'Sunderland', gp:12, w:2, d:3, l:7, gf:8, ga:19, pts:9},
     {abbr:'MUN', team:'Manchester United', gp:12, w:1, d:5, l:6, gf:14, ga:27, pts:8},
@@ -2712,14 +2728,14 @@ const FOOTBALL_STANDINGS = {
     {abbr:'ATH', team:'Athletic Club', gp:13, w:5, d:4, l:4, gf:19, ga:15, pts:19},
     {abbr:'ALA', team:'Alavés', gp:14, w:5, d:4, l:5, gf:20, ga:19, pts:19},
     {abbr:'VIL', team:'Villarreal', gp:14, w:5, d:3, l:6, gf:21, ga:19, pts:18},
+    {abbr:'ESP', team:'Espanyol', gp:14, w:4, d:4, l:6, gf:14, ga:14, pts:16},
     {abbr:'OSA', team:'Osasuna', gp:14, w:4, d:4, l:6, gf:14, ga:24, pts:16},
-    {abbr:'ESP', team:'Espanyol', gp:13, w:4, d:3, l:6, gf:14, ga:14, pts:15},
     {abbr:'DEP', team:'Deportivo', gp:14, w:3, d:6, l:5, gf:17, ga:22, pts:15},
     {abbr:'RAY', team:'Rayo Vallecano', gp:13, w:4, d:3, l:6, gf:16, ga:22, pts:15},
     {abbr:'CEL', team:'Celta Vigo', gp:14, w:2, d:7, l:5, gf:12, ga:14, pts:13},
     {abbr:'VAL', team:'Valencia', gp:14, w:3, d:4, l:7, gf:10, ga:21, pts:13},
+    {abbr:'GET', team:'Getafe', gp:14, w:3, d:4, l:7, gf:8, ga:21, pts:13},
     {abbr:'LEV', team:'Levante', gp:14, w:2, d:6, l:6, gf:18, ga:25, pts:12},
-    {abbr:'GET', team:'Getafe', gp:13, w:3, d:3, l:7, gf:8, ga:21, pts:12},
     {abbr:'ELC', team:'Elche', gp:14, w:2, d:5, l:7, gf:17, ga:24, pts:11},
     {abbr:'MAL', team:'Málaga', gp:14, w:0, d:5, l:9, gf:12, ga:28, pts:5},
   ]},
@@ -2762,8 +2778,8 @@ const NFL_STANDINGS = [
     {abbr:'GB', name:'Green Bay Packers', w:6, l:5, t:0, pct:'.545'},
   ]},
   {name:'NFC South', teams:[
-    {abbr:'CAR', name:'Carolina Panthers', w:5, l:5, t:0, pct:'.500'},
-    {abbr:'TB', name:'Tampa Bay Buccaneers', w:3, l:7, t:0, pct:'.300'},
+    {abbr:'CAR', name:'Carolina Panthers', w:6, l:5, t:0, pct:'.545'},
+    {abbr:'TB', name:'Tampa Bay Buccaneers', w:3, l:8, t:0, pct:'.273'},
     {abbr:'ATL', name:'Atlanta Falcons', w:3, l:8, t:0, pct:'.273'},
     {abbr:'NO', name:'New Orleans Saints', w:3, l:8, t:0, pct:'.273'},
   ]},
@@ -3206,51 +3222,51 @@ function renderNFLTeamPage(abbr){
 }
 const BASKETBALL_STANDINGS = [
   {name:'Atlantic', teams:[
-    {abbr:'PHI', name:'Philadelphia 76ers', w:16, l:5, pct:'.762'},
-    {abbr:'BOS', name:'Boston Celtics', w:12, l:8, pct:'.600'},
-    {abbr:'NYK', name:'New York Knicks', w:12, l:8, pct:'.600'},
-    {abbr:'TOR', name:'Toronto Raptors', w:8, l:11, pct:'.421'},
-    {abbr:'BKN', name:'Brooklyn Nets', w:5, l:14, pct:'.263'},
+    {abbr:'PHI', name:'Philadelphia 76ers', w:17, l:5, pct:'.773'},
+    {abbr:'BOS', name:'Boston Celtics', w:13, l:8, pct:'.619'},
+    {abbr:'NYK', name:'New York Knicks', w:12, l:9, pct:'.571'},
+    {abbr:'TOR', name:'Toronto Raptors', w:8, l:12, pct:'.400'},
+    {abbr:'BKN', name:'Brooklyn Nets', w:5, l:15, pct:'.250'},
   ]},
   {name:'Central', teams:[
-    {abbr:'DET', name:'Detroit Pistons', w:12, l:7, pct:'.632'},
-    {abbr:'CLE', name:'Cleveland Cavaliers', w:9, l:11, pct:'.450'},
-    {abbr:'CHI', name:'Chicago Bulls', w:7, l:12, pct:'.368'},
-    {abbr:'IND', name:'Indiana Pacers', w:6, l:14, pct:'.300'},
-    {abbr:'MIL', name:'Milwaukee Bucks', w:3, l:18, pct:'.143'},
+    {abbr:'DET', name:'Detroit Pistons', w:13, l:7, pct:'.650'},
+    {abbr:'CLE', name:'Cleveland Cavaliers', w:9, l:12, pct:'.429'},
+    {abbr:'CHI', name:'Chicago Bulls', w:8, l:12, pct:'.400'},
+    {abbr:'IND', name:'Indiana Pacers', w:7, l:14, pct:'.333'},
+    {abbr:'MIL', name:'Milwaukee Bucks', w:4, l:18, pct:'.182'},
   ]},
   {name:'Southeast', teams:[
-    {abbr:'ATL', name:'Atlanta Hawks', w:13, l:6, pct:'.684'},
-    {abbr:'MIA', name:'Miami Heat', w:12, l:7, pct:'.632'},
+    {abbr:'MIA', name:'Miami Heat', w:13, l:7, pct:'.650'},
+    {abbr:'ATL', name:'Atlanta Hawks', w:13, l:7, pct:'.650'},
     {abbr:'ORL', name:'Orlando Magic', w:9, l:10, pct:'.474'},
-    {abbr:'WAS', name:'Washington Wizards', w:7, l:13, pct:'.350'},
-    {abbr:'CHA', name:'Charlotte Hornets', w:4, l:14, pct:'.222'},
+    {abbr:'WAS', name:'Washington Wizards', w:7, l:14, pct:'.333'},
+    {abbr:'CHA', name:'Charlotte Hornets', w:5, l:14, pct:'.263'},
   ]},
   {name:'Northwest', teams:[
-    {abbr:'MIN', name:'Minnesota Timberwolves', w:15, l:6, pct:'.714'},
-    {abbr:'POR', name:'Portland Trail Blazers', w:14, l:6, pct:'.700'},
-    {abbr:'DEN', name:'Denver Nuggets', w:11, l:7, pct:'.611'},
-    {abbr:'OKC', name:'Oklahoma City Thunder', w:10, l:10, pct:'.500'},
-    {abbr:'UTA', name:'Utah Jazz', w:4, l:17, pct:'.190'},
+    {abbr:'MIN', name:'Minnesota Timberwolves', w:16, l:6, pct:'.727'},
+    {abbr:'POR', name:'Portland Trail Blazers', w:14, l:7, pct:'.667'},
+    {abbr:'DEN', name:'Denver Nuggets', w:11, l:8, pct:'.579'},
+    {abbr:'OKC', name:'Oklahoma City Thunder', w:11, l:10, pct:'.524'},
+    {abbr:'UTA', name:'Utah Jazz', w:5, l:17, pct:'.227'},
   ]},
   {name:'Pacific', teams:[
-    {abbr:'LAL', name:'Los Angeles Lakers', w:16, l:4, pct:'.800'},
-    {abbr:'GSW', name:'Golden State Warriors', w:11, l:9, pct:'.550'},
-    {abbr:'PHX', name:'Phoenix Suns', w:9, l:10, pct:'.474'},
-    {abbr:'LAC', name:'LA Clippers', w:4, l:15, pct:'.211'},
-    {abbr:'SAC', name:'Sacramento Kings', w:2, l:17, pct:'.105'},
+    {abbr:'LAL', name:'Los Angeles Lakers', w:16, l:5, pct:'.762'},
+    {abbr:'GSW', name:'Golden State Warriors', w:11, l:10, pct:'.524'},
+    {abbr:'PHX', name:'Phoenix Suns', w:9, l:11, pct:'.450'},
+    {abbr:'LAC', name:'LA Clippers', w:5, l:15, pct:'.250'},
+    {abbr:'SAC', name:'Sacramento Kings', w:2, l:18, pct:'.100'},
   ]},
   {name:'Southwest', teams:[
-    {abbr:'SAS', name:'San Antonio Spurs', w:17, l:4, pct:'.810'},
-    {abbr:'HOU', name:'Houston Rockets', w:15, l:5, pct:'.750'},
-    {abbr:'MEM', name:'Memphis Grizzlies', w:15, l:6, pct:'.714'},
-    {abbr:'DAL', name:'Dallas Mavericks', w:12, l:7, pct:'.632'},
-    {abbr:'NOP', name:'New Orleans Pelicans', w:6, l:15, pct:'.286'},
+    {abbr:'HOU', name:'Houston Rockets', w:17, l:5, pct:'.773'},
+    {abbr:'SAS', name:'San Antonio Spurs', w:17, l:5, pct:'.773'},
+    {abbr:'MEM', name:'Memphis Grizzlies', w:15, l:7, pct:'.682'},
+    {abbr:'DAL', name:'Dallas Mavericks', w:12, l:8, pct:'.600'},
+    {abbr:'NOP', name:'New Orleans Pelicans', w:7, l:15, pct:'.318'},
   ]},
 ];
 function renderNBAStandings(){
   return `<div class="div-section">
-    <div class="div-section-head"><h3 class="disp">NBA standings.</h3><span class="sub">Eastern &amp; Western Conference · through Nov 29</span></div>
+    <div class="div-section-head"><h3 class="disp">NBA standings.</h3><span class="sub">Eastern &amp; Western Conference · through Dec 1</span></div>
     <div class="div-grid">
       ${BASKETBALL_STANDINGS.map(div=>`<div class="div-col">
         <h4>${div.name}</h4>
@@ -3503,11 +3519,11 @@ function renderCricketLiveCard(){
   const L = CRICKET_LIVE_CARD; if(!L) return '';
   const c = L.current;
   return `<div class="cric-report cric-live-report" id="cric-report">
-    <div class="cric-report-head"><h3 class="disp">${CRICKET_LIVE_MATCH.teams.away.name} vs ${CRICKET_LIVE_MATCH.teams.home.name} · live scorecard</h3><span class="sub">${L.asOf}</span></div>
+    <div class="cric-report-head"><h3 class="disp">${L.title || (CRICKET_LIVE_MATCH.teams.away.name+' vs '+CRICKET_LIVE_MATCH.teams.home.name+' · live scorecard')}</h3><span class="sub">${L.asOf}</span></div>
     <div class="cric-ledger">${L.innings.map((inn,i)=>`<div class="cric-ledger-row${inn.current?' on':''}"><span class="n">${i+1}</span>${cricFlag(inn.abbr)}<span class="tm">${inn.team}</span><span class="ln tnum">${inn.line}</span></div>`).join('')}</div>
     <div class="cric-innings">
       <div class="cric-bat-table">
-        <div class="cric-bat-row cric-bat-head"><span class="nm">${c.team} batting · in progress</span><span>R</span><span>B</span><span>4s</span><span>6s</span><span>SR</span></div>
+        <div class="cric-bat-row cric-bat-head"><span class="nm">${c.team} batting${L.final?'':' · in progress'}</span><span>R</span><span>B</span><span>4s</span><span>6s</span><span>SR</span></div>
         ${c.batting.filter(b=>b.b>0||b.dismissal).map(b=>`<div class="cric-bat-row ${/not out/i.test(b.dismissal)?'is-in':''}"><span class="nm">${b.name}${/not out/i.test(b.dismissal)?'<span class="in-dot" title="Not out"></span>':''}<span class="dismissal">${b.dismissal}</span></span><span class="tnum">${b.r}</span><span class="tnum">${b.b}</span><span class="tnum">${b.fours}</span><span class="tnum">${b.sixes}</span><span class="tnum">${b.b?(b.r*100/b.b).toFixed(2):'—'}</span></div>`).join('')}
         <div class="cric-bat-extras">Extras <span class="tnum">${c.extras}</span></div>
         <div class="cric-bat-total">Total <span class="tnum">${c.total}</span></div>
@@ -3547,10 +3563,11 @@ function renderCricketPastTile(id){
 function renderCricketWidgets(){
   const past = Object.keys(CRICKET_SCORECARDS).reverse();
   return `
-    ${renderCricketMatchCard(CRICKET_LIVE_MATCH, !!CRICKET_LIVE_CARD)}
-    ${renderCricketLiveCard()}
+    ${(()=>{ const L=CRICKET_LIVE_CARD; const m=CRICKET_LIVE_MATCH;
+      const same = L && m.status==='live' && (!L.teams || L.teams.slice().sort().join()===[m.teams.away.abbr,m.teams.home.abbr].sort().join());
+      return renderCricketMatchCard(m, !!same) + (same ? renderCricketLiveCard() : ''); })()}
     ${(()=>{ const code={ENG:'1',AUS:'2',SA:'3',WI:'4',NZ:'5',IND:'6',PAK:'7',SL:'8',BAN:'25'};
-      const recent = ((GAMES.cricket&&GAMES.cricket.games)||[]).filter(g=>!/^LIVE/i.test(g.status));
+      const recent = ((GAMES.cricket&&GAMES.cricket.games)||[]).filter(g=>/^(FINAL|DRAW|ABANDONED|NO RESULT|TIE)/i.test(g.status));
       if(!recent.length) return '';
       return `<div class="cric-past-head"><span class="g-eyebrow">Recent results</span><span class="sub">Tap a match for details</span></div>
       <div class="cric-past-list">${recent.map(g=>{ const parts=(g.note||'').split(' · ');
@@ -6398,7 +6415,7 @@ function renderGamePage(key){
   const teamHref = t => sport==='nfl' ? `#/nfl-team/${t.abbr}` : sport==='football' && TEAM_COLORS[t.abbr] ? `#/football-team/${t.abbr}` : null;
   const side = (t, ink) => { const href=teamHref(t); const inner=`<span class="gm-crest">${t.logo?`<img src="${t.logo}" alt="">`:`<b>${t.abbr}</b>`}</span><span class="gm-name">${t.name}</span>`;
     return `<div class="gm-side" style="color:${ink}">${href?`<a href="${href}">${inner}</a>`:inner}${t.score!==''?`<span class="gm-score tnum">${t.score}</span>`:''}</div>`; };
-  const cricLive = sport==='cricket' && live && typeof CRICKET_LIVE_MATCH!=='undefined' && [CRICKET_LIVE_MATCH.teams.away.abbr, CRICKET_LIVE_MATCH.teams.home.abbr].sort().join()===[A.abbr,H.abbr].sort().join();
+  const cricLive = sport==='cricket' && typeof CRICKET_LIVE_CARD!=='undefined' && CRICKET_LIVE_CARD && (CRICKET_LIVE_CARD.teams||[]).slice().sort().join()===[A.abbr,H.abbr].sort().join() && (live || (CRICKET_LIVE_CARD.final && /DRAW|FINAL/i.test(g.status) && /2nd Test/.test(g.note||'')));
   const noteParts = (g.note||'').split(' · ');
   return `
   ${masthead({sport})}

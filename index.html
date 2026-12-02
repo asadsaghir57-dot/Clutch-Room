@@ -1780,6 +1780,9 @@ a.g-score:hover .go{color:#fff;}
 .g-path-step:has(.opp){padding-right:84px;}
 :not(.f1-all)>.f1-result-item.f1-more{display:none;}
 .f1-toggle{margin-top:14px;}
+.tn-flag{width:24px;height:16px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(127,127,127,.3);flex:none;margin-right:10px;vertical-align:middle;}
+.tn-neutral{display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--ink-muted);font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;}
+.rank-team{display:flex;align-items:center;}
 </style>
 </head>
 <body>
@@ -3561,6 +3564,15 @@ const CRICKET_RANKINGS = {
     {abbr:'ZIM', team:'Zimbabwe', rating:17},
   ]},
 };
+/* Tennis rankings: national flags; players competing as neutral athletes get a neutral marker. */
+const TENNIS_ISO = {GER:'de',ITA:'it',ESP:'es',USA:'us',FRA:'fr',KAZ:'kz',UKR:'ua',CZE:'cz',POL:'pl',AUS:'au',GBR:'gb',CAN:'ca',SRB:'rs',NOR:'no',DEN:'dk',GRE:'gr',CHN:'cn',JPN:'jp',BRA:'br',ARG:'ar',CRO:'hr',BUL:'bg',NED:'nl',BEL:'be',SUI:'ch',AUT:'at',CHI:'cl',LAT:'lv',TUN:'tn'};
+const TENNIS_NEUTRAL = new Set(['RUS','BLR']);
+function tennisNationCell(code, name){
+  const iso = TENNIS_ISO[code];
+  const mark = iso ? `<img class="tn-flag" src="https://flagcdn.com/${iso}.svg" alt="" title="${code}" loading="lazy">`
+    : TENNIS_NEUTRAL.has(code) ? `<span class="tn-flag tn-neutral" title="Competes as a neutral athlete">N</span>` : `<span class="tn-flag tn-neutral">${code}</span>`;
+  return `${mark}<span class="std-name">${name}</span>`;
+}
 function renderRankGrid(cols, gridCls){
   return `<div class="rank-grid ${gridCls||''}">
     ${cols.map(c=>`<div class="div-col">
@@ -3568,7 +3580,7 @@ function renderRankGrid(cols, gridCls){
       <div class="rank-table">
         ${c.rows.map((r,i)=>`<div class="rank-row">
           <span class="rank-pos">${i+1}</span>
-          <span class="rank-team">${stdTeamCell(r.abbr, r.team, c.scope)}</span>
+          <span class="rank-team">${c.scope==='tennis' ? tennisNationCell(r.abbr, r.team) : stdTeamCell(r.abbr, r.team, c.scope)}</span>
           <span class="tnum rank-rating">${r.rating}</span>
         </div>`).join('')}
       </div>

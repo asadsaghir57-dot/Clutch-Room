@@ -1573,6 +1573,44 @@ a.g-score:hover .go{color:#fff;}
 .g-qa-d[open] summary::after{transform:rotate(45deg);}
 .g-qa-d p{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--ink-muted);}
 @media (max-width:720px){.art-score .s{font-size:36px;}.art-score .t img{width:48px;height:48px;}.art-stat .v{font-size:28px;}}
+
+/* ---- Sports News: magazine layout, less text ---- */
+.sn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+.sn-card{padding:0 0 20px;gap:10px;}
+.sn-card .sn-card-top,.sn-card h3,.sn-card .meta{padding:0 20px;}
+.sn-card .sn-media{margin:0 0 6px;}
+.sn-card .sn-media .g-media{aspect-ratio:16/10;}
+.sn-card h3{font-size:19px !important;line-height:1.22 !important;}
+.sn-card p{display:none;}
+.sn-card .meta{font-size:10.5px;}
+.sn-grid .sn-card:first-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:30px;padding:0;}
+.sn-grid .sn-card:first-child .sn-media{grid-row:1 / 5;margin:0;}
+.sn-grid .sn-card:first-child .sn-media .g-media{aspect-ratio:auto;height:100%;min-height:340px;}
+.sn-grid .sn-card:first-child .sn-card-top{padding:30px 28px 0 0;}
+.sn-grid .sn-card:first-child h3{font-size:32px !important;padding:0 28px 0 0;}
+.sn-grid .sn-card:first-child p{display:block;padding:0 28px 0 0;font-size:16px;}
+.sn-grid .sn-card:first-child .meta{padding:0 28px 28px 0;}
+@media (max-width:980px){.sn-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:640px){.sn-grid{grid-template-columns:1fr;}.sn-grid .sn-card:first-child{display:flex;}.sn-grid .sn-card:first-child .sn-media .g-media{aspect-ratio:16/10;min-height:0;}.sn-grid .sn-card:first-child>*:not(.sn-media){padding-left:20px;}.sn-grid .sn-card:first-child h3{font-size:24px !important;}}
+.sn-card .sn-card-top .pill-analysis{display:none;}
+
+/* ---- About: visual ---- */
+.about-sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px;}
+.about-sport{display:flex;flex-direction:column;gap:8px;padding:18px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper-raised);color:inherit;text-decoration:none;transition:transform .15s ease,border-color .15s ease;}
+.about-sport:hover{transform:translateY(-2px);border-color:var(--ink-muted);}
+.about-sport .ic{width:34px;height:34px;}
+.about-sport .ic svg{width:100%;height:100%;}
+.about-sport .nm{font-family:var(--g-sans);font-weight:800;font-size:17px;letter-spacing:-.01em;}
+.about-sport .sb{font-size:12px;color:var(--ink-muted);line-height:1.35;}
+.about-steps{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+.about-step{display:flex !important;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--paper-raised);}
+.about-step .st{font-family:var(--g-sans);font-weight:800;font-size:28px;letter-spacing:-.02em;color:var(--ink);}
+.about-step .sd h3{font-family:var(--g-sans);font-weight:700;font-size:16px;margin:0 0 6px;}
+.about-step .sd p{font-size:13.5px;line-height:1.5;color:var(--ink-muted);margin:0;}
+
+.std-table:not(.expanded) .std-more{display:none;}
+.std-toggle{margin-top:12px;background:none;border:1px solid var(--line);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:999px;cursor:pointer;transition:border-color .15s ease;}
+.std-toggle:hover{border-color:var(--ink);}
 </style>
 </head>
 <body>
@@ -2847,7 +2885,7 @@ function renderStandingsTable(key){
       ${t.rows.map((r,i)=>{
         const gd = r.gf - r.ga;
         const zone = stdZoneClass(t.zones, i+1);
-        return `<div class="std-row ${zone.cls}" title="${zone.label}">
+        return `<div class="std-row ${zone.cls}${i>=8?' std-more':''}" title="${zone.label}">
           <span class="std-pos">${i+1}</span>
           <a class="std-team std-team-link" href="#/football-team/${r.abbr}">${stdTeamCell(r.abbr, r.team, 'football')}</a>
           <span class="tnum std-col-gp">${r.gp}</span><span class="tnum std-col-wdl">${r.w}</span><span class="tnum std-col-wdl">${r.d}</span><span class="tnum std-col-wdl">${r.l}</span>
@@ -2855,6 +2893,7 @@ function renderStandingsTable(key){
         </div>`;
       }).join('')}
     </div>
+    ${t.rows.length>8 ? `<button class="std-toggle" type="button" onclick="const tb=this.previousElementSibling;const on=tb.classList.toggle('expanded');this.textContent=on?'Show top 8 ↑':'Show full table (${t.rows.length}) ↓';">Show full table (${t.rows.length}) ↓</button>` : ''}
     ${zoneLabels.length ? `<div class="std-legend">${zoneLabels.map(l=>`<span class="std-legend-item"><span class="std-legend-swatch ${STD_ZONE_CLASS[l]}"></span>${l}</span>`).join('')}</div>` : ''}
   </div>`;
 }
@@ -7403,17 +7442,17 @@ function renderAbout(){
 
     <div class="about-section">
       <h2 class="disp" style="font-size:24px;">What we cover</h2>
-      <p>Football (Premier League, Champions League and La Liga), MLB, Tennis, NFL, NBA, Padel, Cricket, UFC, Boxing and F1 — recaps the morning after, previews and odds before kickoff, injury watches as news breaks, long-form analysis for the stories big enough to earn it, and debate-style takes on the stories worth arguing about. MLB, F1 and NFL get bespoke hubs built around how each sport is actually followed — a World Series path tracker, a race-weekend countdown and track map, a full standings grid with a dedicated stats page for every team; the rest get a lighter hub tuned to how much is in play for that sport right now.</p>
+      <div class="about-sports">${SPORTS.map(sp=>`<a class="about-sport" href="#/sport/${sp.id}" style="--accent:var(--${sp.accent})"><span class="ic">${SPORT_ICONS[sp.id]||''}</span><span class="nm">${sp.name}</span><span class="sb">${sp.sub||''}</span></a>`).join('')}</div>
     </div>
 
     <div class="about-section">
       <h2 class="disp" style="font-size:24px;">How a story gets made</h2>
       <div class="about-steps">
-        <div class="about-step"><div class="st">01 · Feed</div><div class="sd"><h3>Live data in</h3><p>Scores, odds and injury news come in from licensed sports-data feeds and the public reporting of named outlets — never scraped from a platform's own terms-of-service-protected content.</p></div></div>
-        <div class="about-step"><div class="st">02 · Rank</div><div class="sd"><h3>Heat, not habit</h3><p>Every sport is re-scored by what's actually in play right now, which is what decides its size and position on the homepage.</p></div></div>
-        <div class="about-step"><div class="st">03 · Draft</div><div class="sd"><h3>First draft, fast</h3><p>A recap or preview draft is generated within minutes of a result or a lineup change, built around a direct, citable Quick-Answers block for search and AI answer engines.</p></div></div>
-        <div class="about-step"><div class="st">04 · Edit</div><div class="sd"><h3>Human review</h3><p>A desk editor checks facts, tightens the voice, and signs off before anything publishes — every article is marked with its provenance.</p></div></div>
-        <div class="about-step"><div class="st">05 · Publish</div><div class="sd"><h3>Live and indexed</h3><p>The piece goes live immediately, marked up with Article/SportsEvent schema so search engines and AI answer engines can cite it directly.</p></div></div>
+        <div class="about-step"><div class="st">01</div><div class="sd"><h3>Live data in</h3><p>Scores, odds and injury news come in from licensed sports-data feeds and the public reporting of named outlets — never scraped from a platform's own terms-of-service-protected content.</p></div></div>
+        <div class="about-step"><div class="st">02</div><div class="sd"><h3>Heat, not habit</h3><p>Every sport is re-scored by what's actually in play right now, which is what decides its size and position on the homepage.</p></div></div>
+        <div class="about-step"><div class="st">03</div><div class="sd"><h3>First draft, fast</h3><p>A recap or preview draft is generated within minutes of a result or a lineup change, built around a direct, citable Quick-Answers block for search and AI answer engines.</p></div></div>
+        <div class="about-step"><div class="st">04</div><div class="sd"><h3>Human review</h3><p>A desk editor checks facts, tightens the voice, and signs off before anything publishes — every article is marked with its provenance.</p></div></div>
+        <div class="about-step"><div class="st">05</div><div class="sd"><h3>Live and indexed</h3><p>The piece goes live immediately, marked up with Article/SportsEvent schema so search engines and AI answer engines can cite it directly.</p></div></div>
       </div>
     </div>
 

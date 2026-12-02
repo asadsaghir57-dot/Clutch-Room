@@ -3093,6 +3093,8 @@ const FB_STAR = {
   VFB:'Deniz Undav',
   VIL:'Gerard Moreno',
 };
+/* Starter status notes shown on team pages (sourced: Browns statement, ESPN/NFL Network, Nov 30). */
+const NFL_QB_STATUS = {CLE:'Out, knee injury'};
 const NFL_QB = {
   ARI:'Carson Beck',
   ATL:'Michael Penix Jr.',
@@ -3130,7 +3132,7 @@ const NFL_QB = {
 function teamHeroPhoto(sport, abbr){
   if(sport==='football' && TEAM_PHOTO[abbr]) return TEAM_PHOTO[abbr];
   if(sport==='football' && FB_STAR[abbr]) return {src:`assets/photos/fb/${abbr}.webp`, cut:true, who:FB_STAR[abbr], role:'Star player'};
-  if(sport==='nfl' && NFL_QB[abbr]) return {src:`assets/photos/nfl/${abbr}.webp`, cut:true, who:NFL_QB[abbr], role:'Quarterback'};
+  if(sport==='nfl' && NFL_QB[abbr]) return {src:`assets/photos/nfl/${abbr}.webp`, cut:true, who:NFL_QB[abbr], role:'Quarterback'+(NFL_QB_STATUS[abbr]?' · '+NFL_QB_STATUS[abbr]:'')};
   return null;
 }
 const NFL_TEAM_COLORS = {

@@ -7279,10 +7279,10 @@ function renderHome(){
   };
   let hero = FEATURED_ID ? articleById(FEATURED_ID) : null;
   /* Auto: the newest story that has a full-bleed real photo (not a cut-out or crests). */
-  if(!hero) hero = [...ARTICLES].reverse().find(a=>{ if(a.cat==='debate') return false; const im = ARTICLE_IMG[a.id] || gAutoMedia(a); return im && im.src && !im.cut; }) || null;
+  if(!hero) hero = [...ARTICLES].reverse().find(a=>{ if(a.cat==='debate') return false; const im = ARTICLE_IMG[a.id] || gAutoMedia(a); return im && im.src && !im.cut && !im.clip; }) || null;
   if(!hero) for(const s of ranked){ hero = heroFor(s.id); if(hero) break; }
   const forTake = debate ? debate.takes.find(t=>t.side==='for') : null;
-  const heroImg = (()=>{ const im = ARTICLE_IMG[hero.id] || gAutoMedia(hero); return im && im.src && !im.cut ? im : null; })();
+  const heroImg = (()=>{ const im = ARTICLE_IMG[hero.id] || gAutoMedia(hero); return im && im.src && !im.cut && !im.clip ? im : null; })();
 
   const latest = [...ARTICLES].reverse().filter(a=>a.id!==hero.id && a.cat!=='debate');
   const tabSports = SPORTS.filter(s=>latest.some(a=>a.sport===s.id)).sort((a,b)=>b.heat-a.heat).slice(0,7);
@@ -7495,6 +7495,7 @@ function gHubArt(s){
   let im = s.headline ? pick(gAutoMedia({headline:s.headline, sport:s.id})) : null;
   if(!im) for(const a of [...ARTICLES].reverse().filter(a=>a.sport===s.id)){ im = pick(ARTICLE_IMG[a.id] || gAutoMedia(a)); if(im) break; }
   if(!im) return '';
+  if(im.src && im.clip) return '';
   if(im.src) return `<div class="g-hub-art ${im.cut?'cut':''}" aria-hidden="true"><img src="${im.src}" alt="" style="object-position:${im.pos||'50% 20%'}"></div>`;
   const logos = im.crests ? im.crests.slice(0,2).map(c=>teamLogo(s.id==='nfl'?'nfl':'football',c)).filter(Boolean) : im.us.slice(0,2).map(u=>u.logo);
   const flags = im.us && im.us[0] && im.us[0].flag;
